@@ -2,7 +2,7 @@
 
 Push one end of a stick and the whole stick starts to turn. It looks instant, but it isn't: the push reaches the far end only as a deformation wave, travelling at the speed of sound in the material. Until the wave gets there, the far end doesn't know anything has happened.
 
-This project shows, with simulations, that rigid-body rotation is what's left once that deformation has settled. Starting, stopping or changing a rotation needs the body to deform; steady rotation doesn't. The familiar equations of rotation, ω = J·d / I and τ = Iα, come out as the slow limit of a body whose parts can only push each other through bonds.
+This project shows, with simulations, that rigid-body rotation is what's left once that deformation has settled. Starting, stopping or changing a rotation needs a deformation that has to travel through the body; steady rotation needs only a fixed stretch, which grows as ω². The familiar equations of rotation, ω = J·d / I and τ = Iα, come out as the slow limit of a body whose parts can only push each other through bonds.
 
 ## Why this is true in our universe
 

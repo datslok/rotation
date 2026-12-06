@@ -4,7 +4,7 @@ The physics the simulations rest on, as decided. Each decision carries who made 
 
 ## The claim
 
-With a finite signal speed, starting, stopping or changing an object's rotation requires the object to deform. Steady rotation needs no deformation; changes in rotation do. Rigid rotation is the end state of deformation dying out, not an assumption (the user's brief, Dec 6 2026).
+With a finite signal speed, starting, stopping or changing an object's rotation requires the object to deform. Steady rotation needs only a fixed stretch, which grows as ω²; every change of rotation needs a deformation that has to travel through the body. Rigid rotation is the end state of deformation dying out, not an assumption (the user's brief, Dec 6 2026; the wording of steady rotation the user's choice, Dec 6 2026, as a body of springs spun steadily holds a centrifugal stretch, below).
 
 ## The derivation
 

@@ -1,6 +1,6 @@
 # Roadmap
 
-Rotation from deformation: simulations showing that rigid-body rotation is what's left once deformation has settled. A push reaches the far side of a body only as a wave at the sound speed; steady rotation needs no deformation, but every change of rotation does. Python first, then ported to Caracal.
+Rotation from deformation: simulations showing that rigid-body rotation is what's left once deformation has settled. A push reaches the far side of a body only as a wave at the sound speed; steady rotation needs only a fixed stretch, but every change of rotation needs a deformation that travels. Python first, then ported to Caracal.
 
 Each phase ends with a **milestone**: a figure or a test you can look at. A phase is done when its milestone works, has tests, and the user has looked at it. Each phase closes with the `docs-review` skill.
 
