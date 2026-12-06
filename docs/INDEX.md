@@ -1,0 +1,13 @@
+# Docs
+
+| Doc | What it holds |
+|---|---|
+| [THEORY.md](THEORY.md) | The physics as decided: the claim, the model, each prediction with its formula, what's still open |
+| [BUILDLOG.md](BUILDLOG.md) | When each roadmap item was built, why, and what was measured |
+| [MISTAKES.md](MISTAKES.md) | Mistakes in Claude's work, each counted; at 3, a rule, skill or hook against it |
+| [architecture/testing.md](architecture/testing.md) | The suite's runner and how tests are written |
+| [architecture/docs-check.md](architecture/docs-check.md) | The docs check: budgets, roadmap lines, paths, the index, coverage, repeats |
+| [architecture/personal-check.md](architecture/personal-check.md) | Git's hooks keeping personal details out of commits |
+| [architecture/hooks.md](architecture/hooks.md) | Claude Code's hooks: branch flow, the roadmap line, heredocs, backups, low priority, docs reminders |
+
+The user's first brief is [project.md](../project.md), at the root.

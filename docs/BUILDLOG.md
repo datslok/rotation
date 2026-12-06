@@ -1,0 +1,17 @@
+# Build log
+
+When each roadmap item was built, why, what was measured, and what was tried and dropped, grouped by phase. At most 10 bullets a branch; when this file passes 30 KB, a finished phase moves to a part of its own in `docs/buildlog/`, listed here.
+
+---
+
+## Phase 0: Setup
+
+### `repo-setup` (Dec 6 2026)
+
+- The workflow copied from Caracal and ClowderOS: CLAUDE.md in their sections, the docs rules, the skills, git's personal check, the docs check and Claude Code's hooks, so this project works the same way from the first commit.
+- The docs check lost what only C++ needs: the include layers, the OS-clock scan, Caracal's cheat sheet and lessons. Its folders are now `rotation/`, `sims/`, `tests/`, `tools/`; `out/` is generated output.
+- The hooks lost the forbidden compiler flags, clang-format and Caracal's run tag. Low priority now means a Python run of `sims/` or `tests/` (or `-m unittest`) needs `nice`; the suite's runner lowers its own.
+- A quoted script path read as empty, since the hooks mask quoted text in a command's words: the Python target is read from the command's text instead, past `timeout` and `nice`.
+- New: `tools/run_tests.py`, the suite in one Python process, discovering each test folder on its own and running the docs check last. Caracal's `visible_tests.ps1` was not ported: there's no build to show progress for.
+- `docs/research/` may be named before its first file, as `docs/buildlog/` may: the rules point to it from the start.
+- Tests: the docs check 47, the personal check 17, the hooks 48, the runner 4. Plants caught: a code folder left out of coverage, `out/` read as a repo path, research not planned, `sims/` not heavy, the target read from masked words, the runner forgetting an early failure, every email passing. Missed: dropping the hook's `-c` case, which no test could see; it let `python -c` run a simulation at normal priority, so it was removed, with a test of that case.
