@@ -97,6 +97,7 @@ Milestone: the error of τ = Iα against T / t_force, its slope measured and rep
 - [ ] Simulation 6, the wrong force law: "copy the force" breaks L; its test asserts it does
   - [x] Three universes, one animation (brought forward): the lattice, Newton's rigid body, the shared push: `three-universes`
   - [x] Push arrows and spring forces on each panel; the invented law no longer called causal: `universe-forces`
+  - [x] The invented law named "fully rigid relativity": `fully-rigid-name`
 
 ## Phase 6: The least a body must bend to start turning
 
