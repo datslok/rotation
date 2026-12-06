@@ -109,6 +109,17 @@ A scratch script, not kept in the repo: a 20 × 4 triangular strip, a sideways i
 
 A halves with dt (first order); B and C quarter (second order). A is first order because its second half-kick uses the half-step velocity for the dashpot, not the new one.
 
+**C's order at strong damping** (measured Dec 6 2026 with the built `rotation/integrator.py`; an 8 × 4 strip, an impulse of 0.1 on a corner, 10 time units). The ratio is the gap between the end positions at dt and dt/2, over the gap between dt/2 and dt/4, as dt halves from 0.05:
+
+| c | ratios | c·dt at the first ratio's finer step |
+|---|---|---|
+| 0.5 | 4.00, 4.00, 4.00, 4.00 | 0.0125 |
+| 5 | 3.92, 3.98, 4.00, 4.00 | 0.125 |
+| 50 | 2.18, 3.15, 3.73, 3.93 | 1.25 |
+
+- **Second order only once c·dt is small,** below about 0.1: at c = 50 that is dt below about 0.006, well under the brief's 0.05. Above it the error falls more slowly, as is usual when one part of a split step is much faster than the step *(from memory: "order reduction" of splitting methods with a stiff part)*.
+- **What it costs:** at c = 50 the path through the settling is less accurate at dt = 0.05 than the order suggests. The settled ω doesn't depend on it, since L is exact; the brief's check that halving dt changes the final ω by less than 1e-6 will say whether it matters.
+
 **Strong damping:**
 - **c = 10:** A blew up at dt = 0.05 and 0.1, and was stable at 0.025; the single-mode limit is 0.033.
 - **c = 50:** A blew up at dt ≥ 0.01 and was stable at 0.005; the limit is 0.0066.

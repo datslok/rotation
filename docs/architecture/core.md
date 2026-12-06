@@ -1,6 +1,6 @@
 # The shared core
 
-Covers: `rotation/lattice.py`, `tests/test_lattice.py`, `rotation/forces.py`, `rotation/vectors.py`, `tests/test_forces.py`
+Covers: `rotation/lattice.py`, `tests/test_lattice.py`, `rotation/forces.py`, `rotation/vectors.py`, `tests/test_forces.py`, `rotation/integrator.py`, `tests/test_integrator.py`, `tests/helpers.py`
 
 The package `rotation/` holds the physics every simulation shares, as plain functions on numpy arrays, so each one ports to Caracal function for function. This file grows with phase 2: the lattices now; forces, the integrator and the measurements as they are built.
 
@@ -29,7 +29,21 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 
 `rotation/vectors.py` has the one 2D cross product, `cross(a, b)` = a_x b_y − a_y b_x, on single vectors or row by row; every torque and angular momentum uses it.
 
+## The integrator
+
+`rotation/integrator.py` steps a body in time, scheme C of [research/INTEGRATOR.md](../research/INTEGRATOR.md).
+
+- **`step(positions, velocities, spring, masses, bonds, rest, k, c, dt, groups, outside_now, outside_next)`:** half a dashpot step over the groups; velocity Verlet for the springs and the outside force; the other half dashpot step, the groups in reverse order, which makes the step symmetric in time and so second order. It returns the new positions, velocities and spring forces; the caller hands the forces back next step, so each step works them out once, and nothing is kept between steps.
+- **The outside force** comes in at the step's start and end, as two arrays, and velocity Verlet averages them. A pulse's shape is a named function in its simulation, which fills the arrays; with no outside force both are zeros.
+- **`dashpot_groups(bonds)`:** each bond goes into the first group holding neither of its particles, in the bonds' listed order. Fixed by the bonds alone, and works for any body, one with broken bonds too. The 40 × 6 rod gets 6 groups, the fewest possible, as each particle inside has 6 bonds.
+- **`impulse(velocities, masses, particle, J)`:** Δv = J / m on one particle, between two steps, as the physics rules ask.
+- **Second order only once c·dt is small** (below about 0.1; measured in [research/INTEGRATOR.md](../research/INTEGRATOR.md)). L stays exact at any c and dt.
+
 ## Tests
+
+`tests/helpers.py` holds what several test files need: momentum, angular momentum about the origin and about the centre of mass, the centre of mass, computed there directly so the tests don't lean on the measurements they will later check.
+
+`tests/test_integrator.py`: the groups (every bond once, no shared particle, 6 for the rod, the listed order kept); the impulse, and L = (r − R) × J right after it; a force growing in a straight line giving P = at²/2 to rounding; a step changing nothing it is given; one step's damping exactly the dashpot's factor; P and L kept to 1e-10 through a push at c = 0.5 and 50; halving dt quartering the error at c = 0.5 and 5; and a spinning rod's strain growing as ω² and staying under twice its steady stretch ω²N²/8 (the user's reading of "rigid stays rigid").
 
 `tests/test_forces.py`: the cross product; strain; no force in the starting shape; a stretched dumbbell pulling with k × stretch and a squeezed one pushing; no net force or torque about two points on a jiggled rod (a fixed seed); a dashpot kick keeping momentum and angular momentum to rounding, slowing the stretching by exactly the predicted factor, unequal masses included, and leaving sideways motion and a rigid spin alone; a group with a shared particle refused.
 

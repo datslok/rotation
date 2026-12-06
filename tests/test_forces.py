@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from rotation import forces, lattice  # noqa: E402
 from rotation.vectors import cross  # noqa: E402
+from tests.helpers import angular_momentum, momentum  # noqa: E402
 
 # Sums of a few hundred terms of size about 1 cancel to rounding, a few times 1e-16 each; 1e-12 leaves room.
 ROUNDING_TOLERANCE = 1e-12
@@ -34,14 +35,6 @@ def jiggled_rod():
 # Bonds sharing no particle, as dashpot_kick requires: every other bond along the bottom row.
 def bottom_row_group(n_along):
     return np.array([[column, column + 1] for column in range(0, n_along - 1, 2)], dtype=np.int64)
-
-
-def momentum(velocities, masses):
-    return np.sum(masses[:, None] * velocities, axis=0)
-
-
-def angular_momentum(positions, velocities, masses):
-    return np.sum(masses * cross(positions, velocities))
 
 
 def stretching_speeds(positions, velocities, bonds):
