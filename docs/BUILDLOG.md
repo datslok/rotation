@@ -6,6 +6,13 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 2: The shared core
 
+### `measurements` (Dec 6 2026)
+
+- `rotation/measure.py`: centre of mass, P, L and I about it, the best-fit slide and turn, and the energies (kinetic, spring, rigid, wobble). `lattice.last_columns` gives the far end's patch. The fit is in closed form, V = P / M and ω = L / I, checked against numpy's general least squares.
+- `tests/helpers.py` is gone: the force and integrator tests now use `rotation/measure.py`, checked by hand values first, so each formula lives in one function.
+- Changed from the plan: "with damping, the total energy never rises from step to step" was dropped before it was run. The measured energy of a Verlet step wobbles up and down even without damping, so weak damping can't stop it rising for a step. It became "a dashpot kick never raises the kinetic energy", the part that is exact.
+- Tests: 10, in 0.3 s. Plants caught: I about the origin, ω as L / M, the rigid energy missing its ½, the patch taking the first columns.
+
 ### `spin-up-measure` (Dec 6 2026)
 
 - Found while planning the measurements: the brief's best-fit ω, a least-squares fit of slide and turn to every velocity weighted by mass, is exactly L / I in 2D at every instant. So the spin-up time as first decided ("the measured ω first reaches J·d / I") would always be 0. A scratch run on the 40 × 6 rod confirmed it to every digit printed, with the far end still at rest.
