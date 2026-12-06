@@ -6,6 +6,13 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 1: Research and the derivation
 
+### `sources-checked` (Dec 6 2026)
+
+- Three parallel searches (Trachenko et al., the causal limit, measured sound speeds), then the key quotes checked on their own pages. Notes in `docs/research/SOUND_SPEED.md`.
+- Trachenko's 36 km/s is approximate by the authors' own words ("may affect the numerical factor"), leaves pressure out, and their metallic hydrogen exceeds it above about 600 GPa: a scale, not the law the brief's wording suggested.
+- v_s ≤ c is a requirement on matter models, not a theorem from the energy conditions; what is strict is the signal front. Simulation 7's argument needs only the front.
+- Open for the derivation: shear (12.8 km/s in diamond) or compression (17.5–18.3) as the crossing speed.
+
 ### `prior-work-elastic` (Dec 6 2026)
 
 - Cavalleri 1968, McCrea 1971 and Dewan & Beran 1959 read in full from the user's library copies: each treats the body as a material and each sets the spin-up aside on purpose, so none holds a bound in α.
