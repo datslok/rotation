@@ -3,6 +3,7 @@
 | Doc | What it holds |
 |---|---|
 | [THEORY.md](THEORY.md) | The physics as decided: the claim, the model, each prediction with its formula, what's still open |
+| [SHOWING.md](SHOWING.md) | How each simulation shows the physics, as the user chose: pushes, figures, animations, simulation 6's invented law |
 | [research/PRIOR_WORK.md](research/PRIOR_WORK.md) | The prior work on spin-up and rigidity: Born, Herglotz–Noether, Ehrenfest, Grøn, the rigid rod; whether simulation 7's bound is known |
 | [research/SOUND_SPEED.md](research/SOUND_SPEED.md) | How fast a push can travel: the causal limit c, Trachenko's 36 km/s, real materials' sound speeds |
 | [research/MINIMUM_STRAIN.md](research/MINIMUM_STRAIN.md) | Simulation 7's bound derived three ways (causality, the wave, the contact), checked in a 1D chain |

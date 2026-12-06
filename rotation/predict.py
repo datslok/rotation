@@ -4,7 +4,8 @@ value come from the same place (docs/THEORY.md, "Predictions the simulations tes
 
 import numpy as np
 
-from rotation.vectors import cross
+from rotation import measure
+from rotation.vectors import cross, rotate
 
 # Newton's method stops once a step moves the length by less than this many roundings of it.
 NEWTON_ROUNDINGS = 4.0
@@ -17,12 +18,22 @@ def omega_from_impulse(lever, J, I):
     return cross(lever, J) / I
 
 
+# Newton's ideal rigid body after an impulse J on one particle: it slides at J / M and turns at J·d / I from the
+# instant of the push, every distance kept. An idealisation, the limit of ever-stiffer springs with no speed limit,
+# drawn beside the simulations for comparison (docs/SHOWING.md, "three universes"); never a result.
+def rigid_body_after_impulse(rest, masses, pushed, J, t):
+    centre = measure.centre_of_mass(rest, masses)
+    offsets = rest - centre
+    omega = omega_from_impulse(offsets[pushed], J, measure.moment_of_inertia(rest, masses))
+    return centre + J / np.sum(masses) * t + rotate(offsets, omega * t)
+
+
 def reduced_mass(masses):
     return masses[0] * masses[1] / (masses[0] + masses[1])
 
 
 # A spinning dumbbell stretches until its spring pulls each mass round its circle: k (ℓ − ℓ₀) = μ ω² ℓ, with
-# L = μ ℓ² ω fixed, so k (ℓ − ℓ₀) ℓ³ = L² / μ (docs/THEORY.md, simulation 1). That quartic is solved by Newton's
+# L = μ ℓ² ω fixed, so k (ℓ − ℓ₀) ℓ³ = L² / μ (docs/SHOWING.md, simulation 1). That quartic is solved by Newton's
 # method from the rest length: the left side is convex past ℓ₀, so the first step overshoots and the rest come back
 # down to the root, the same steps every run.
 def dumbbell_settled_length(L, masses, k, rest):

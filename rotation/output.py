@@ -1,5 +1,5 @@
 """What a run leaves behind: CSVs of its numbers, figures and animations, in out/<simulation>/, and the figures the
-README shows also in docs/figures/ (docs/THEORY.md, "Figures").
+README shows also in docs/figures/ (docs/SHOWING.md, "Figures").
 
 Matplotlib draws off screen: the Agg backend is set here, before pyplot is imported, so no window ever opens and
 blocks a run (CLAUDE.md rule 11). Simulations import pyplot from this module, so the order can't go wrong.

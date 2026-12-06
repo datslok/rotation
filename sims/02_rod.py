@@ -4,7 +4,7 @@ README.md).
 What it shows, so far: two animations of the bonds' strain after the push. The deformation wave crosses the rod,
 the far end whips, and the body starts to turn. One animation is the small push the measurements use, its motion
 drawn magnified; the other is a push 100 times harder at true scale, which a linear body would draw exactly like the
-first, so where they differ is the nonlinearity (docs/THEORY.md, "Simulation 2 is animated twice").
+first, so where they differ is the nonlinearity (docs/SHOWING.md, "Simulation 2 is animated twice").
 
 Run from the repo root: python -I tools/visible_run.py --timeout 300 sims/02_rod.py
 Writes out/02_rod/: the two animations, and a few of their frames as PNGs to look at.
@@ -18,7 +18,7 @@ from matplotlib.collections import LineCollection
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from rotation import forces, integrator, lattice, measure, output  # noqa: E402
+from rotation import integrator, lattice, output, runs  # noqa: E402
 from rotation.progress import report_progress, start_progress  # noqa: E402
 
 SIMULATION = "02_rod"
@@ -52,32 +52,13 @@ STILLS = (0.0, 20.0, 40.0, 70.0, 150.0, 320.0)
 STRAIN_QUANTILE = 0.995
 
 
-# Steps the rod from the push until `until`, keeping the positions and the bonds' strain every `every` time units.
+# Steps the rod from the push on its corner until `until`, keeping the positions and the bonds' strain every `every`
+# time units.
 def run_wave(J, c, until, every, progress_label):
     positions, masses, bonds = lattice.triangular_rod(N_ALONG, N_ACROSS)
-    rest_positions = positions.copy()
-    rest = forces.rest_lengths(positions, bonds)
     velocities = integrator.impulse(np.zeros_like(positions), masses, PUSHED, J * DIRECTION)
-    groups = integrator.dashpot_groups(bonds)
-    spring = forces.spring_forces(positions, bonds, rest, K)
-    no_force = np.zeros_like(positions)
-    steps_per_frame = round(every / DT)
-    n_frames = round(until / every) + 1
-    times = np.arange(n_frames) * every
-    frames = np.zeros((n_frames, len(positions), 2))
-    strains = np.zeros((n_frames, len(bonds)))
-    progress = start_progress(n_frames - 1)
-    for frame in range(n_frames):
-        frames[frame] = positions
-        strains[frame] = forces.bond_strain(positions, bonds, rest)
-        report_progress(progress, frame, progress_label)
-        if frame == n_frames - 1:
-            break
-        for _ in range(steps_per_frame):
-            positions, velocities, spring = integrator.step(
-                positions, velocities, spring, masses, bonds, rest, K, c, DT, groups, no_force, no_force)
-    return {"times": times, "frames": frames, "strains": strains, "rest": rest_positions, "masses": masses,
-            "bonds": bonds}
+    wave = runs.run_frames(positions, velocities, masses, bonds, K, c, DT, until, every, progress_label)
+    return wave | {"rest": positions, "masses": masses, "bonds": bonds}
 
 
 def bond_segments(positions, bonds):

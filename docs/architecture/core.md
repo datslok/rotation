@@ -1,6 +1,6 @@
 # The shared core
 
-Covers: `rotation/lattice.py`, `tests/test_lattice.py`, `rotation/forces.py`, `rotation/vectors.py`, `tests/test_forces.py`, `rotation/integrator.py`, `tests/test_integrator.py`, `rotation/measure.py`, `tests/test_measure.py`, `rotation/output.py`, `tests/test_output.py`, `rotation/modes.py`, `tests/test_modes.py`, `rotation/predict.py`, `tests/test_predict.py`, `tests/test_checks.py`
+Covers: `rotation/lattice.py`, `tests/test_lattice.py`, `rotation/forces.py`, `rotation/vectors.py`, `tests/test_forces.py`, `rotation/integrator.py`, `tests/test_integrator.py`, `rotation/measure.py`, `tests/test_measure.py`, `rotation/output.py`, `tests/test_output.py`, `rotation/modes.py`, `tests/test_modes.py`, `rotation/predict.py`, `tests/test_predict.py`, `rotation/runs.py`, `tests/test_runs.py`, `tests/test_checks.py`
 
 The package `rotation/` holds the physics every simulation shares, as plain functions on numpy arrays, so each one ports to Caracal function for function: the lattices, the forces, the integrator, the measurements, the modes and the output.
 
@@ -65,10 +65,19 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 - **`dumbbell_settled_length(L, masses, k, rest)`:** the stretched length where the spring holds each mass on its circle, k (ℓ − ℓ₀) ℓ³ = L² / μ with μ the reduced mass. Newton's method from the rest length: the left side is convex past ℓ₀, so the first step overshoots and the rest come back down, the same steps every run; it stops once a step moves ℓ by under 4 roundings, and raises after 100 steps. The quartic's closed form was left out: long, and it loses digits to cancellation.
 - **`dumbbell_settled_omega`:** L / (μ ℓ²) of that length, below the rest shape's J·d / I.
 - **`dumbbell_far_force_early(J, m_pushed, k, length, t)`:** the far mass's force just after the push, along the rod k v²t² / (2ℓ) and sideways k v³t³ / (2ℓ²), v = J / m; valid for t well below √(m/k).
+- **`rigid_body_after_impulse(rest, masses, pushed, J, t)`:** Newton's ideal rigid body, sliding at J / M and turning at J·d / I from the instant of the push. An idealisation drawn beside the simulations for comparison, never a result.
+
+## The runs
+
+`rotation/runs.py` holds what animating simulations share.
+
+- **`run_frames(positions, velocities, masses, bonds, k, c, dt, until, every, progress_label)`:** steps a body from its start, a push already in its velocities, and keeps its positions, every bond's strain and its L each `every` time units. The rest lengths come from the start, which must be unstressed.
+- **`load_simulation(file_name)`:** a script in `sims/` as a module, so tests and other scripts can use its constants and functions; its name starts with a digit, which an import can't name.
+- **Tests** (`tests/test_runs.py`): a frame at the start and one each interval; each frame's strain its bonds' strain; L the push's in every frame, to 1e-10; the last frame equal, bit for bit, to stepping by hand.
 
 ## The output
 
-`rotation/output.py` is what a run leaves behind, in `out/<simulation>/` (git-ignored); the figures the README shows also go to docs/figures/, made by the first run that saves one ([THEORY.md](../THEORY.md), "Figures").
+`rotation/output.py` is what a run leaves behind, in `out/<simulation>/` (git-ignored); the figures the README shows also go to docs/figures/, made by the first run that saves one ([SHOWING.md](../SHOWING.md), "Figures").
 
 - **Off screen:** the module sets matplotlib's `Agg` backend before importing pyplot, and simulations take pyplot from it (`from rotation.output import pyplot`), so no window opens and blocks a run.
 - **`write_csv(path, columns)`:** columns as (name, unit, values); the header reads `t [sqrt(m/k)]`. Numbers in `%.17g`, which always read back as the same float and which C's printf writes the same way, so a Caracal run compares value by value. LF endings everywhere, so the same numbers give the same bytes. Columns of different lengths are refused.
@@ -85,7 +94,7 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 
 `tests/test_checks.py`, the brief's checks on a settled body, as the user chose to read them: an 8 × 4 rod pushed on its first corner at c = 50 settles with its far end's ω, the last 2 columns, within 0.1 % of J·d / I; and halving dt changes the whole body's ω by less than 1e-6 at t = 200, past settling. A run that hasn't settled by t = 400 fails rather than hangs. The brief's other checks sit with the code they test, in `tests/test_integrator.py`.
 
-`tests/test_predict.py`: J·d / I by hand for a dumbbell (exactly −J / ℓ) and equal to L / I after a push on a rod; the settled length balancing the spring against the circling, to 8 roundings of k ℓ (the stretch is a small difference, so it is not checked relative to itself), and keeping L, for equal and unequal masses; a gentle spin's stretch at its first-order L² / (μ k ℓ₀³); the settled ω below the rest shape's; the far mass's force zero at the push, then within 1 % of the t² and t³ laws over five steps at c = 0.1.
+`tests/test_predict.py`: Newton's rigid body starting at its rest shape, sliding at J / M and turning at J·d / I (by the best-fit turn, to 1e-13), keeping every bond's length; J·d / I by hand for a dumbbell (exactly −J / ℓ) and equal to L / I after a push on a rod; the settled length balancing the spring against the circling, to 8 roundings of k ℓ (the stretch is a small difference, so it is not checked relative to itself), and keeping L, for equal and unequal masses; a gentle spin's stretch at its first-order L² / (μ k ℓ₀³); the settled ω below the rest shape's; the far mass's force zero at the push, then within 1 % of the t² and t³ laws over five steps at c = 0.1.
 
 `tests/test_modes.py`: a dumbbell's one wobble at √(k (1/m₁ + 1/m₂)), exact; the 40 × 6 rod's slowest at the research's 0.01955; four times stiffer, half the period.
 
