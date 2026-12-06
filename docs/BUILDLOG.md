@@ -6,6 +6,10 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 2: The shared core
 
+### `claim-wording` (Dec 6 2026)
+
+- The claim "steady rotation needs no deformation" reworded in THEORY, the README and the roadmap's opening, as the user chose: steady rotation needs only a fixed stretch, growing as ω²; every change of rotation needs a deformation that travels. Why: the integrator's spin test showed a spinning body of springs must stretch. The brief, `project.md`, keeps the user's words.
+
 ### `integrator` (Dec 6 2026)
 
 - `rotation/integrator.py`: the step of scheme C, the bond groups, the impulse; the outside force passed in at a step's two ends. `tests/helpers.py` now holds the momentum helpers the force tests had.
