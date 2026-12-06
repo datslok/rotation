@@ -6,6 +6,15 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 2: The shared core
 
+### `brief-checks` (Dec 6 2026)
+
+- `tests/test_checks.py`: the brief's last two checks, as the user chose to read them: the far end's ω within 0.1 % of J·d / I once settled, and halving dt changing the whole body's ω by less than 1e-6. Halving dt moved the far end's ω by 3.3e-4 at t = 120, too much for 1e-6, while it still wobbles.
+- The first run never settled: the wobble energy, then the total minus the rigid kinetic energy, levelled off at 1.3e-6 of the push's energy (7.2e-7 pushing the other corner), the steady centrifugal stretch. The user chose the kinetic part alone, held below the line for half the slowest period.
+- The second run settled at t = 66 with the far end 0.30 % off. A trace showed its error is about 2.7·√(wobble / rotation energy); the user chose a line of 1e-9 for every run. Now: settled at t = 165 in 1.2 s, the far end 5.7e-5 off, the whole body −3.6e-5 (its I grew with the stretch).
+- `rotation/modes.py`: the slowest wobble's period from the stiffness matrix; the 40 × 6 rod's matches the research's 0.01955. `measure.wobble_energy` lost its spring term; `measure.time_below_line` is the settled clock.
+- Seen on the way: on the 8 × 4 rod, c = 5 crossed the old line sooner than c = 50 (t = 47 against 120), strong damping making the wobble creep out. To time on the 40 × 6 rod before simulation 2.
+- Tests: 2 checks (5.6 s), 3 modes, 3 more in `tests/test_measure.py`. Plants caught: the push losing a factor 2, the dashpots off (fails at t = 400, not a hang), the far end as the whole body, a single dip counting as settled, the wobble counting the rigid motion, the period from the second-slowest wobble.
+
 ### `output` (Dec 6 2026)
 
 - `rotation/output.py`: CSVs with a name and unit per column, figures off screen, animations as `.mp4` with ffmpeg (found here, 9.0.2 from winget) or `.gif` through Pillow. README figures are copied to docs/figures/.

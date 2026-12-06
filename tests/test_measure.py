@@ -66,6 +66,17 @@ class ByHand(unittest.TestCase):
         self.assertEqual(measure.kinetic_energy(velocities, masses), 3.5)
         self.assertEqual(measure.rigid_energy(positions, velocities, masses), 3.125)
 
+    # The wobble is the kinetic energy the rigid slide and turn don't account for: 3.5 − 3.125.
+    def test_the_wobble_energy_is_the_kinetic_energy_left_over(self):
+        positions, velocities, masses = hand_dumbbell()
+        self.assertEqual(measure.wobble_energy(positions, velocities, masses), 0.375)
+
+    # A stretched body at rest holds spring energy, but nothing wobbles: the steady stretch is not wobble.
+    def test_a_stretch_alone_is_no_wobble(self):
+        positions, masses, bonds = lattice.dumbbell(2.0)
+        positions[1, 0] = 2.5
+        self.assertEqual(measure.wobble_energy(positions, np.zeros_like(positions), masses), 0.0)
+
     # Rest length 2 stretched to 2.5 with k = 3: ½·3·0.5² = 0.375.
     def test_the_spring_energy(self):
         positions, _, bonds = lattice.dumbbell(2.0)
@@ -90,13 +101,12 @@ class TheRigidFit(unittest.TestCase):
         self.assertLess(np.max(np.abs(np.append(V, omega) - expected)), ROUNDING_TOLERANCE)
 
     def test_a_rigid_motion_comes_back_exactly_with_no_wobble(self):
-        positions, masses, bonds = lattice.triangular_rod(8, 4)
-        rest = forces.rest_lengths(positions, bonds)
+        positions, masses, _ = lattice.triangular_rod(8, 4)
         velocities = rigid_motion(positions, masses, np.array([0.3, -0.2]), 0.07)
         V, omega = measure.rigid_fit(positions, velocities, masses)
         self.assertLess(np.max(np.abs(V - np.array([0.3, -0.2]))), ROUNDING_TOLERANCE)
         self.assertLess(abs(omega - 0.07), ROUNDING_TOLERANCE)
-        self.assertLess(abs(measure.wobble_energy(positions, velocities, masses, bonds, rest, 1.0)), ROUNDING_TOLERANCE)
+        self.assertLess(abs(measure.wobble_energy(positions, velocities, masses)), ROUNDING_TOLERANCE)
 
     # The case that misled the first definition of the spin-up time (docs/THEORY.md): the whole body's ω is
     # J·d / I at once, while the far end has not moved.
@@ -120,6 +130,16 @@ class TheFarEnd(unittest.TestCase):
         self.assertEqual(patch.tolist(), [8, 9, 18, 19, 28, 29])
         self.assertEqual(patch.dtype, np.int64)
         self.assertTrue(np.all(positions[patch, 0] >= 8.0))
+
+
+class TheSettledClock(unittest.TestCase):
+    # The clock remembers when the wobble went below the line, and forgets it the moment the wobble rises again.
+    def test_it_keeps_the_time_the_wobble_went_below_and_resets_above(self):
+        below_since = measure.time_below_line(None, 1.0, 5e-7, 1e-6)
+        self.assertEqual(below_since, 1.0)
+        self.assertEqual(measure.time_below_line(below_since, 2.0, 3e-7, 1e-6), 1.0)
+        self.assertIsNone(measure.time_below_line(below_since, 3.0, 2e-6, 1e-6))
+        self.assertIsNone(measure.time_below_line(None, 4.0, 1e-6, 1e-6))
 
 
 class TheEnergy(unittest.TestCase):

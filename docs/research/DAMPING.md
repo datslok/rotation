@@ -8,7 +8,7 @@ Research for phase 1's sixth step (`ROADMAP.md`, branch `damping-strength`). The
   - the compression pulse stays a sharp travelling front only for c up to about 0.5 to 2;
   - the bending wobble settles to 1e-3 of the energy put in within a few crossings only for c near 50.
 - **It isn't the rod's thin shape.** Squatter bodies narrow the gap but never close it (table below). Each crossing damps the slowest wobble by about (the front's spread / the body's size)², so a sharp front means slow settling for any shape.
-- **"Settled" can be one number for every run:** the wobble energy, meaning the total energy minus that of the best-fit rigid slide and turn, as a fraction of the energy the push put in.
+- **"Settled" can be one number for every run:** the wobble energy as a fraction of the energy the push put in. As first proposed here, the total energy minus that of the best-fit rigid slide and turn; revised to the kinetic part alone, held below the line for half the slowest period, as a spinning body's steady stretch never decays ([THEORY.md](../THEORY.md)).
 - **The user chose B** (Dec 6 2026, recorded in `THEORY.md`), as Claude recommended: c set by each simulation's purpose, weak (about 0.5) to show the wave, strong (about 50) for the settled state, printed on each figure. The user also chose "settled" as wobble energy below 1e-6 of the energy put in.
 
 ## Why bond dashpots are a viscous solid
@@ -72,7 +72,7 @@ A one-number pulse width (the spread of strain²) was tried and dropped: the rin
 
 ## What "settled" means
 
-- **The wobble energy:** the total energy minus the kinetic energy of the best-fit rigid slide and turn (the measurement phase 2 builds). In the linear picture each mode's energy can only fall once the push is over, since the dashpots only remove it, so the threshold is crossed once.
+- **The wobble energy,** as first proposed: the total energy minus the kinetic energy of the best-fit rigid slide and turn. In the linear picture each mode's energy can only fall once the push is over, since the dashpots only remove it, so the threshold is crossed once. What the linear picture misses: a spinning body holds a steady stretch, whose energy never falls, so the definition was revised ([THEORY.md](../THEORY.md)).
 - **The threshold sets the precision.** A wobble holding a fraction f of the energy moves ω by roughly √f of itself *(an estimate, not derived)*: f = 1e-6 puts ω within about 0.1 % of L / I.
 - **It is measurable in every simulation,** for any c and any body.
 

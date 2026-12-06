@@ -1,6 +1,6 @@
 # The shared core
 
-Covers: `rotation/lattice.py`, `tests/test_lattice.py`, `rotation/forces.py`, `rotation/vectors.py`, `tests/test_forces.py`, `rotation/integrator.py`, `tests/test_integrator.py`, `rotation/measure.py`, `tests/test_measure.py`, `rotation/output.py`, `tests/test_output.py`
+Covers: `rotation/lattice.py`, `tests/test_lattice.py`, `rotation/forces.py`, `rotation/vectors.py`, `tests/test_forces.py`, `rotation/integrator.py`, `tests/test_integrator.py`, `rotation/measure.py`, `tests/test_measure.py`, `rotation/output.py`, `tests/test_output.py`, `rotation/modes.py`, `tests/test_modes.py`, `tests/test_checks.py`
 
 The package `rotation/` holds the physics every simulation shares, as plain functions on numpy arrays, so each one ports to Caracal function for function. This file grows with phase 2: the lattices now; forces, the integrator and the measurements as they are built.
 
@@ -46,7 +46,15 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 - **`centre_of_mass`, `momentum`, `angular_momentum`, `moment_of_inertia`:** L and I about the centre of mass of the particles given.
 - **`rigid_fit(positions, velocities, masses)` returns V and ω:** the least-squares slide and turn, weighted by mass, which works out to V = P / M and ω = L / I exactly, so no solver is needed. That is why the whole body's ω is L / I at every instant, and why the spin-up time uses the far end's ω instead ([THEORY.md](../THEORY.md)).
 - **`lattice.last_columns(n_along, n_across, n_columns)`:** the far end's patch, the particles of a rod's last columns in index order; 5 columns for the spin-up time.
-- **The energies:** `kinetic_energy`; `spring_energy`, ½k(ℓ − ℓ₀)² over the bonds; `rigid_energy`, ½MV² + ½Iω² from the fit; `wobble_energy`, the total minus the rigid part, the "settled" measure.
+- **The energies:** `kinetic_energy`; `spring_energy`, ½k(ℓ − ℓ₀)² over the bonds; `rigid_energy`, ½MV² + ½Iω² from the fit; `wobble_energy`, the kinetic energy minus the rigid part. The springs' energy is left out of the wobble on purpose: a spinning body's steady stretch never decays.
+- **`time_below_line(below_since, t, wobble, line)`:** the clock for "settled" ([THEORY.md](../THEORY.md)): the time the wobble went below the line and stayed below, or None while above. A run carries it from check to check and has settled once it is half the slowest period old, so a single dip, as kinetic energy swaps with the springs', doesn't count.
+
+## The modes
+
+`rotation/modes.py` gives a body's undamped ways of wobbling.
+
+- **`stiffness_matrix(positions, bonds, k)`:** the 2N × 2N matrix of how the springs push back on a small motion; each bond adds k e eᵀ along its unit vector e.
+- **`slowest_wobble_period(positions, masses, bonds, k)`:** from the eigenvalues of M^(−1/2) K M^(−1/2), skipping the 3 rigid motions at frequency 0. The 40 × 6 rod's is 2π / 0.01955, as in [research/LATTICE.md](../research/LATTICE.md). Half of it is how long "settled" waits; it is also simulation 2's bending time.
 
 ## The output
 
@@ -61,9 +69,13 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 
 ## Tests
 
+`tests/test_checks.py`, the brief's checks on a settled body, as the user chose to read them: an 8 × 4 rod pushed on its first corner at c = 50 settles (at t ≈ 165, in about a second) with its far end's ω, the last 2 columns, within 0.1 % of J·d / I; and halving dt changes the whole body's ω by less than 1e-6 at t = 200, past settling. A run that hasn't settled by t = 400 fails rather than hangs. The brief's other checks sit with the code they test, in `tests/test_integrator.py`.
+
+`tests/test_modes.py`: a dumbbell's one wobble at √(k (1/m₁ + 1/m₂)), exact; the 40 × 6 rod's slowest at the research's 0.01955; four times stiffer, half the period.
+
 `tests/test_output.py`, in a temporary folder: awkward numbers (0.1 + 0.2, 1/3, 1e-300) reading back exactly; the header with units; the same numbers giving the same bytes, no carriage returns; unequal columns refused; a figure a real PNG (its first 8 bytes), in `out/` only or also in the README's folder, and closed; ffmpeg or Pillow chosen; an animation an `.mp4` with ffmpeg (skipped where it is missing) and a `.gif` without.
 
-`tests/test_measure.py`: a two-mass body worked by hand (R, P, L, I, the kinetic, rigid and spring energies, exact); the closed-form fit against numpy's general least squares on a random body with unequal masses; a rigid motion coming back exactly with no wobble energy; right after a push, the whole body's ω already J·d / I and the far end's 0; the far end's patch; without damping, the energy error quartering when dt halves; a dashpot kick never raising the kinetic energy. The other test files use `rotation/measure.py` for P and L, now that it is checked by hand.
+`tests/test_measure.py`: a two-mass body worked by hand (R, P, L, I, the kinetic, rigid and spring energies, exact); the closed-form fit against numpy's general least squares on a random body with unequal masses; a rigid motion coming back exactly with no wobble energy; right after a push, the whole body's ω already J·d / I and the far end's 0; the far end's patch; the wobble as the kinetic energy left over, 0 for a stretch alone; the settled clock keeping its time and resetting above the line; without damping, the energy error quartering when dt halves; a dashpot kick never raising the kinetic energy. The other test files use `rotation/measure.py` for P and L, now that it is checked by hand.
 
 `tests/test_integrator.py`: the groups (every bond once, no shared particle, 6 for the rod, the listed order kept); the impulse, and L = (r − R) × J right after it; a force growing in a straight line giving P = at²/2 to rounding; a step changing nothing it is given; one step's damping exactly the dashpot's factor; P and L kept to 1e-10 through a push at c = 0.5 and 50; halving dt quartering the error at c = 0.5 and 5; and a spinning rod's strain growing as ω² and staying under twice its steady stretch ω²N²/8 (the user's reading of "rigid stays rigid").
 
