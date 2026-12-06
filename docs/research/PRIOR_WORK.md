@@ -9,7 +9,8 @@ Research for phase 1's first step (`ROADMAP.md`, branch `prior-work`). Its quest
   - **Medina (2006):** the same crossing-time argument, made for a straight-line push. It gives a < c² / 2R, but no strain and no rotation.
   - **The Born-rigid rod:** it holds together only for a front acceleration below c² / L.
   - **Engineering's "acceleration stresses" in disks:** these give the Newtonian twin's scaling with no causality argument at all (see "What this means for simulation 7").
-- **The one gap:** Grøn (1979) could not be read in full; it is paywalled. What the papers citing it say makes a bound there unlikely, but not ruled out.
+- **Grøn (1979), read in full, says the opposite:** in his spin-up the stresses "are independent of the angular acceleration". His program is imposed from outside and leaves the material out.
+- **Still unread:** the papers that treat the spinning disc as an elastic body (Clark 1947, Cavalleri 1968, McCrea 1971). Grøn's summaries put them on the final speed, not on α.
 
 ## Born rigidity and the Herglotz–Noether theorem
 
@@ -25,10 +26,15 @@ Research for phase 1's first step (`ROADMAP.md`, branch `prior-work`). Its quest
 
 ## Grøn (1979) and Pascual-Sánchez et al. (2004)
 
-- **Grøn,** "Relativistic description of a rotating disk with angular acceleration", *Found. Phys.* 9, 353–369 (1979), [doi:10.1007/BF00708527](https://doi.org/10.1007/BF00708527). **Not read in full** (paywalled). From fragments of the abstract in search results, it describes how a non-Euclidean geometry develops in the disc's rest frame "as the disk gets an angular velocity". It discusses "Dewan–Beran stresses" from the angular acceleration.
-- **What citing papers say Grøn did** (read in full):
-  - **The program is imposed from outside:** every point of the rim gets the same angular acceleration at the same time in the lab frame. That leaves no room for a signal crossing the body.
-  - **The rim stretches,** by the factor γ of the final speed, and stays stretched. Rizzi & Ruggiero, "Space geometry of rotating platforms: an operational approach", *Found. Phys.* 32, 1525 (2002), [gr-qc/0207104](https://arxiv.org/abs/gr-qc/0207104), §2.2: no acceleration program "which keeps the rest length of every element of the disk periphery constant" exists.
+- **Grøn,** "Relativistic description of a rotating disk with angular acceleration", *Found. Phys.* 9, 353–369 (1979), [doi:10.1007/BF00708527](https://doi.org/10.1007/BF00708527). **Read in full** (Dec 6 2026, a library copy).
+  - **No Born-rigid spin-up, §3.1:** neighbouring rim points would each have to start later than the one behind, which, around the whole rim, contradicts itself, so "special relativistic kinematics alone forbids a transition of the disk from rest to rotation while maintaining a Born rigid motion".
+  - **The program is imposed from outside, §3.2:** "all points of the periphery have identical motion as observed in I" (I is the lab frame), driven by tangential blows given simultaneously, with α constant. That leaves no room for a signal crossing the body.
+  - **The rim stretches by γ, eqs. 11 and 13:** its proper length is γ·2πa (a is the radius, γ that of the rim speed). Grøn calls this "a purely kinematical result of the acceleration program": "In order to tell what would happen with a real disk during angular acceleration, one would have to know the elastic properties of the disk."
+  - **Against α, twice:** the geometry "depends on the angular velocity only, being independent of the angular acceleration" (p. 359); the tangential Dewan–Beran stresses "are independent of the angular acceleration, depending on the velocity of the elements, as observed in I, only" (p. 362).
+  - **A speed limit, not an acceleration limit:** γ turns imaginary at a rim speed of c, so ω < c / a (p. 360).
+  - **His dynamical leads,** not read: Clark, *Proc. R. Soc. Ed.* 62A, 434 (1947), who found that a dilatation can't travel faster than c; Cavalleri, *Nuovo Cimento* 53B, 415 (1968), the disc breaking up as its rim nears c "independent of its elastic properties"; McCrea, *Nature* 234, 399 (1971). Grøn summarises all three as about the final speed.
+- **What citing papers add:**
+  - **The rim stays stretched** after the spin-up. Rizzi & Ruggiero, "Space geometry of rotating platforms: an operational approach", *Found. Phys.* 32, 1525 (2002), [gr-qc/0207104](https://arxiv.org/abs/gr-qc/0207104), §2.2: no acceleration program "which keeps the rest length of every element of the disk periphery constant" exists.
   - **Pascual-Sánchez, San Miguel & Vicente,** "Geometry of an accelerated rotating disk", *Gen. Rel. Grav.* 36, 2075–2083 (2004), [gr-qc/0312087](https://arxiv.org/abs/gr-qc/0312087): they integrate the motion of neighbouring rim points numerically for Grøn's program and find "complete agreement" with him. The motion "is not Born-rigid in the acceleration period". The paper has no material, no sound speed, no breaking and no bound.
 - **What this means:** in this line of work, α sets how *fast* the rim's strain builds, not how *much* there is in the end. That is a different mechanism from ours, which is causality inside the body.
 - **Not read:** Grøn's earlier "Relativistic description of a rotating disk", *Am. J. Phys.* 43, 869–876 (1975), and his review "Space geometry in rotating reference frames: a historical appraisal", in Rizzi & Ruggiero (eds.), *Relativity in Rotating Frames*, Kluwer (2004), 285–333. Nor Dewan & Beran (1959), below.
@@ -60,7 +66,7 @@ This section is Claude's reasoning, not a source. It is to be derived properly i
 
 ## Still to read, and how
 
-- **Grøn (1979)** in full: the one paper that might hold the bound. Paywalled at Springer; a library copy or Grøn's 2004 review would settle it.
+- **Clark (1947), Cavalleri (1968), McCrea (1971):** the elastic treatments of the spinning disc, the likeliest remaining home for a bound in α. The user has library access for paywalled papers.
 - **Dewan & Beran (1959)** and **Grøn (1975),** for whether either quantifies strain against acceleration.
 - **Toller (1990):** its abstract, to confirm the snippet.
 - **Kolsky or Graff,** for the v / v_s strain of a bar.

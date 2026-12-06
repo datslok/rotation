@@ -10,10 +10,10 @@ With a finite signal speed, starting, stopping or changing an object's rotation 
 
 What the sources say, read Dec 6 2026: [research/PRIOR_WORK.md](research/PRIOR_WORK.md).
 
-- **Known:** a Born-rigid body can't be set rotating (Herglotz and Noether, 1910); the strain this forces is computed only for programs imposed from outside, and depends on the final rim speed, not on α (Grøn 1979, as described by the papers citing it).
+- **Known:** a Born-rigid body can't be set rotating (Herglotz and Noether, 1910); the strain this forces is computed only for programs imposed from outside, and depends on the final rim speed, not on α (Grøn 1979: "independent of the angular acceleration").
 - **The straight-line twin is known:** a pushed body stays near-rigid only for a well below c² / 2R (Medina 2006, by the same crossing-time argument); a Born-rigid rod's front below c² / L.
 - **The Newtonian twin's scaling is known:** angular acceleration strains a disc by about αR² / v_s² quasi-statically (Reid 1972, "acceleration stresses"); simulation 7 measures the prefactor.
-- **Not found in the sources checked:** the strain bound αR² / 2c² for every material, and α_max ≈ c² / R². Grøn 1979 is unread in full.
+- **Not found in the sources checked:** the strain bound αR² / 2c² for every material, and α_max ≈ c² / R². The elastic treatments of the spinning disc Grøn cites (Clark 1947, Cavalleri 1968, McCrea 1971) are unread.
 
 ## Decided so far
 
@@ -51,5 +51,5 @@ Each waits for its phase-1 research, then the user's choice:
 - **What "settled" means:** a threshold on the wobble's energy, measurable in every simulation.
 - **The triangular lattice's sound speeds,** longitudinal and shear: derived, not guessed.
 - **Breaking bonds** (simulation 7) change the model: the breaking strain ε_break, whether a broken bond stays broken, and whether it lives in the shared package or in simulation 7 alone.
-- **The minimum-strain argument:** derived properly from the first crossing time R / v_s. The prior work shows the same scaling from slow loading alone (above), so the derivation must say what the crossing time adds: a prefactor that holds for every push. Grøn 1979, unread in full, may still hold it.
+- **The minimum-strain argument:** derived properly from the first crossing time R / v_s. The prior work shows the same scaling from slow loading alone (above), so the derivation must say what the crossing time adds: a prefactor that holds for every push.
 - **Where the figures live:** committed in `out/`, or chosen ones copied into the docs.

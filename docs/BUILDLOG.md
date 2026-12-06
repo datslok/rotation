@@ -6,6 +6,11 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 1: Research and the derivation
 
+### `prior-work-gron` (Dec 6 2026)
+
+- Grøn 1979 read in full from the user's library copy: its stresses are "independent of the angular acceleration", its program imposed from outside, so it holds no bound in α. The gap `prior-work` left is closed.
+- Its dynamical leads (Clark 1947, Cavalleri 1968, McCrea 1971) went on the note's reading list.
+
 ### `prior-work` (Dec 6 2026)
 
 - Four parallel searches, then the key quotes checked on their own pages: Giulini (Herglotz–Noether), Pascual-Sánchez et al., Rizzi & Ruggiero, Natário, Medina, Reid's abstract. Notes in `docs/research/PRIOR_WORK.md`.
