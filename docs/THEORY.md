@@ -35,6 +35,7 @@ From the brief (the user's, Dec 6 2026), open to change, since the brief is a st
 - **The dashpots are stepped by splitting** (the user's choice, Dec 6 2026; scheme C in [research/INTEGRATOR.md](research/INTEGRATOR.md)). Each step is half a dashpot step, velocity Verlet for the springs alone, then the other half dashpot step. In a dashpot step the positions stay fixed, and each bond's stretching speed decays exactly, as exp(−c(1/mᵢ + 1/mⱼ)τ). The bonds are updated in groups that share no particle, in a fixed order, reversed for the second half. Why: second order, stable at any damping, the dashpot part only removes energy, cheap, and plain loops for Caracal. L stays exact to rounding in it, as in any step built of kicks along bonds and straight drifts.
 - **The damping strength c is chosen by each simulation's purpose and printed on its figure** (the user's choice, Dec 6 2026; option B in [research/DAMPING.md](research/DAMPING.md)). Weak, about c = 0.5, where the wave is the point (simulation 2's animation, the arrival time); strong, about c = 50, where only the settled state counts (the final ω). Why: no single c both keeps the front sharp and settles the wobble within a few crossings, for any body and any damping that keeps L. The settled state doesn't depend on c, since L is exact, and runs stay short.
 - **"Settled" means the wobble energy has fallen below 1e-6 of the energy the push put in** (the user's choice, Dec 6 2026; [research/DAMPING.md](research/DAMPING.md)). The wobble energy is the total energy minus the kinetic energy of the best-fit rigid slide and turn. Why: once the push is over it can only fall, so the line is crossed once; it is measurable in any run; it doesn't use the predicted ω to decide when to measure ω; and it leaves ω within about 0.1 % of L / I (an estimate, not derived).
+- **Two times, each against its own prediction** (the user's choice, Dec 6 2026; [research/LATTICE.md](research/LATTICE.md)). The **arrival time** is the far end's first motion above a small threshold, against the first signal, L / v_L. The **spin-up time** is when the measured ω first reaches J·d / I, against the bending time, set by the slowest bending wobble (0.01955 in the 40 × 6 rod, 9 % below beam theory; period about 321, 9 crossings). Why: a sideways push is felt at the far end almost at once, but the turning takes several crossings because the body has to bend, and the figures should show both. "First reaches" barely depends on weak damping, so it also defines simulation 3's spin-up time.
 - **Dimensionless units:** m = 1, spacing a = 1, k = 1 as the base case; one unit of time is √(m/k).
 - **The stretch goal** (the relativistic limit) starts only with the user's go, and never as a clamp on the wave speed.
 - **Simulation 7 tests the causality argument** with the sound speed v_s in the role of c: the Newtonian twin of a possibly new relativistic bound.
@@ -48,7 +49,9 @@ Each is derived here, then measured; the README reports both, even when they dis
 |---|---|---|
 | Angular momentum enters at the instant of the push | dL/dt = (rₖ − R) × F | 1, 2 |
 | The final spin | ω = J·d / I | 1 to 4 |
-| Spin-up time against stiffness | t ≈ size / v_s, slope −1 on log-log axes | 3 |
+| The first signal reaches the far end | arrival = L / v_L, v_L = √(9/8)·a√(k/m) | 2 |
+| Spin-up takes bending time | ω first reaches J·d / I at a fixed fraction of 2π / ω_bend, the fraction derived before simulation 2 is built | 2 |
+| Both times against stiffness | each ∝ 1 / v_s, slope −1 on log-log axes, the shape fixed | 3 |
 | The error of τ = Iα against how fast the force changes | ∝ (T / t_force)², slope about 2 | 5 |
 | A non-central "copy the force" rule breaks L | L not conserved | 6 |
 | The least a body must bend to start turning: a lower bound, not an equality; α = τ / I, the push through the surface | peak strain ≥ K·αR² / v², K and v set by the route ([research/MINIMUM_STRAIN.md](research/MINIMUM_STRAIN.md)): ½ with the fastest wave (causal), ⅛ with shear (a disc pushed evenly round its rim); which one to test is still open | 7 |
@@ -58,8 +61,6 @@ Each is derived here, then measured; the README reports both, even when they dis
 
 Each waits for its phase-1 research, then the user's choice:
 
-- **What "spin-up time" means in simulation 3,** so that it doesn't depend on c (phase 4).
-- **Which wave sets the rod's times** ([research/LATTICE.md](research/LATTICE.md)): a sideways push is mostly bending, which has no single speed and is slow in a thin rod. Simulation 2's "arrival" could mean the first motion above a threshold (at v_L) or the far end's turning peak (bending). Simulation 3's slope −1 holds either way; only its prefactor depends on the choice.
 - **Breaking bonds** (simulation 7) change the model: the breaking strain ε_break, whether a broken bond stays broken, and whether it lives in the shared package or in simulation 7 alone.
 - **Which minimum-strain bound simulation 7 tests, and how it pushes** ([research/MINIMUM_STRAIN.md](research/MINIMUM_STRAIN.md)): the contact route (exact, textbook, shear speed) or the causal route (the brief's ½, the fastest wave, the one that carries over to c); a push on one particle (its peak grows as αR³) or spread over the rim (αR²). The bound needs the push to come through the surface: a torque on every particle spins a body up with no strain.
 - **Where the figures live:** committed in `out/`, or chosen ones copied into the docs.
