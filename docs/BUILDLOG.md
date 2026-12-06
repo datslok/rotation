@@ -6,6 +6,12 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 0: Setup
 
+### `docs-review-phase0` (Dec 6 2026)
+
+- The phase closed: marked done, phase 1 current in the roadmap and CLAUDE.md. Nothing stale found; the one claim *(from memory)*, on Verlet with dashpots, is under "Still open" in `docs/THEORY.md`.
+- The report's three warnings are example names in the rules (`bond_strain`, a test's name, `assertAlmostEqual`), kept as style examples. Claude's memory for the project was empty.
+- A duplicate cut: Caracal's phase numbers lived in `CLAUDE.local.md` as well as the roadmap; the roadmap keeps them.
+
 ### `brief-sim7` (Dec 6 2026)
 
 - The user's updated brief adds simulation 7, the least a body must bend to start turning, and a "What's known and what might be new" section. Simulation 7 got its own phase (6) before the write-up; the later phases moved down by one.
