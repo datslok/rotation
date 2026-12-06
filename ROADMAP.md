@@ -55,6 +55,7 @@ Milestone: `docs/THEORY.md` holds the derivation with sources, each prediction t
 
 Milestone: in tests, L is kept to 1e-10 through a push, and a rigid rotation fed in stays rigid.
 
+- [ ] The project's own Python: `.venv`, numpy and matplotlib pinned in `requirements.txt`: `project-venv`
 - [ ] Lattices: the dumbbell and the triangular rod, bonds as index pairs
 - [ ] Forces: springs and dashpots along bonds, pure functions
 - [ ] Velocity Verlet, the impulse, a force over time
