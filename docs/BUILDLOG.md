@@ -6,6 +6,12 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 2: The shared core
 
+### `forces` (Dec 6 2026)
+
+- `rotation/forces.py`: rest lengths, strain, Hooke springs along bonds, and the dashpot kick of the splitting scheme. `rotation/vectors.py`: the one 2D cross product. The user chose springs linear in length and one k for the whole body.
+- The dashpot kick works on a group of bonds that share no particle, vectorised, and refuses any other group; making the groups waits for the integrator step. A Python loop over the rod's 629 bonds one by one would cost milliseconds a step (an estimate, not timed), too slow for runs of seconds.
+- Tests: 14, in 0.15 s. Plants caught: a sideways piece on every spring force (caught by the torque, since it still adds to no force), the spring's sign flipped, damping as drag on velocities (4 failures, angular momentum among them), the kick's impulse on one end only, and one Euler step in place of the exact factor.
+
 ### `lattices` (Dec 6 2026)
 
 - `rotation/lattice.py`: `dumbbell(length)` and `triangular_rod(n_along, n_across)`, returning positions, masses and bonds as index pairs. Bonds are built by construction rather than found by distance, so their order is fixed and the code has no search to port.
