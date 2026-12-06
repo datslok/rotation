@@ -12,7 +12,8 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from rotation import output  # noqa: E402
+from rotation import measure, output  # noqa: E402
+from rotation.vectors import rotate  # noqa: E402
 from rotation.output import pyplot  # noqa: E402  (pyplot as output set it up, off screen)
 
 # Every PNG file starts with these 8 bytes.
@@ -75,6 +76,36 @@ class TheCsv(unittest.TestCase):
     def test_columns_of_different_lengths_are_refused(self):
         with self.assertRaises(ValueError):
             output.write_csv(self.path, [("t", "s", np.zeros(3)), ("x", "a", np.zeros(2))])
+
+
+class TheMagnifiedPicture(unittest.TestCase):
+    # A body of unequal masses at random places (a fixed seed).
+    def body(self):
+        generator = np.random.default_rng(20261206)
+        rest = generator.normal(size=(6, 2))
+        masses = generator.uniform(0.5, 2.0, size=6)
+        return rest, masses, measure.centre_of_mass(rest, masses)
+
+    def test_a_factor_of_one_draws_the_body_where_it_is(self):
+        rest, masses, centre = self.body()
+        moved = centre + np.array([0.3, 0.1]) + rotate(1.02 * (rest - centre), 0.2) + 0.01 * rest[::-1]
+        drawn = output.magnified_positions(rest, moved, masses, 1.0)
+        self.assertLess(np.max(np.abs(drawn - moved)), 1e-12)
+
+    def test_a_slide_and_turn_are_magnified_as_a_slide_and_a_turn(self):
+        rest, masses, centre = self.body()
+        moved = centre + np.array([0.001, -0.002]) + rotate(rest - centre, 0.0005)
+        drawn = output.magnified_positions(rest, moved, masses, 100.0)
+        expected = centre + np.array([0.1, -0.2]) + rotate(rest - centre, 0.05)
+        self.assertLess(np.max(np.abs(drawn - expected)), 1e-12)
+
+    def test_a_deformation_is_magnified_in_the_bodys_own_frame(self):
+        # An even stretch by 1 + ε, turned: drawn as a stretch by 1 + 100ε, turned by 100 times the angle.
+        rest, masses, centre = self.body()
+        moved = centre + rotate(1.0001 * (rest - centre), 0.001)
+        drawn = output.magnified_positions(rest, moved, masses, 100.0)
+        expected = centre + rotate(1.01 * (rest - centre), 0.1)
+        self.assertLess(np.max(np.abs(drawn - expected)), 1e-12)
 
 
 class TheFiguresAndAnimations(unittest.TestCase):

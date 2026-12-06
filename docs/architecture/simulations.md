@@ -19,6 +19,15 @@ Each simulation is a short script in `sims/`, numbered as in the brief, built on
 - **Every step kept:** t, L, ω (the whole-body fit, which for a dumbbell is also the bond's turning rate), the bond's length, the spring's force on the far mass along the rod's rest direction and across it, the wobble energy.
 - **Three figures:** `dumbbell_L` (L against J·d), `dumbbell_omega` (ω against the rest shape's J·d / I and the settled shape's L / I), `dumbbell_far_force` (log-log, the first unit of time after the push, against the t² and t³ laws).
 
+## Simulation 2, the rod
+
+`sims/02_rod.py`, so far its two animations ([THEORY.md](../THEORY.md), "Simulation 2 is animated twice"): the 40 × 6 rod pushed straight up on particle 0, the lower left corner, at c = 0.5, dt = 0.05, to t = 330, about one slowest bending period.
+
+- **`run_wave(J, c, until, every, label)`** keeps the positions and every bond's strain once per time unit.
+- **`animate`** draws the bonds coloured by their true strain on a fixed blue–grey–red scale, ending at the 99.5 % quantile of the strain over the whole run, so the corner's first jolt doesn't wash out the wave. A dotted line marks the first signal, v_L·t from the pushed end. Six frames are saved as PNGs to check by eye.
+- **Two runs:** J = 0.01 drawn 100× larger, and J = 1 at true scale. The factor is their ratio, so a linear body would look the same in both: what differs is the nonlinearity.
+- **About 1.5 minutes** in the visible window (`python -I tools/visible_run.py --timeout 300 sims/02_rod.py`), most of it drawing the 662 frames. The animations stay in `out/02_rod/` until the README's way of showing them is chosen.
+
 ## Tests
 
 `tests/test_dumbbell.py` runs the script's `run()` once: L zero before the push and J·d after it to 1e-10; L equal to J ℓ / 2 by hand; it settles; the final ω within 1e-5 of the settled shape's, a bound derived in the test from the settled line (the breathing left at 1e-9 of the push's energy moves ω by at most 6.3e-6), and far from the rest shape's. Plants caught: the far mass pushed, a global drag on velocities, ω from the rest shape's I, no wait before "settled", a line it never gets under.

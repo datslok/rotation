@@ -6,6 +6,14 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 3: The dumbbell and the rod
 
+### `rod-animation` (Dec 6 2026)
+
+- The user chose both animations ("one of each"): J = 0.01 magnified and J = 1 at true scale, recorded in `docs/THEORY.md`.
+- The magnification is J_hard / J_small = 100, so a linear body would draw the same in both. They look almost the same (at t = 70 the shapes match, the colour scale 100 times larger): the hard push is less nonlinear than first warned, which the true-scale caption says by pointing at the comparison.
+- New, tested: `vectors.rotate`, `measure.best_fit_turn` (the least-squares angle, weighted by mass), `output.magnified_positions` (slide and turn magnified as such, the deformation in the body's frame), `output.strain_colormap`. Plants caught 6 of 6, after a test for the weighting was added: the best-fit angle without the masses first passed, as a rigid turn and an even stretch give the same angle under any weights.
+- The run takes about 1.5 minutes in the visible window, mostly drawing 662 frames. The animations stay out of `docs/figures/`: about 0.8 MB each per change in git, and GitHub's README can't play an `.mp4` from the repo; how the README shows them waits for its substep.
+- Seen in the frames: the front at v_L leads a faint stretch; the bending bulge travels behind it; by t = 320 the rod has turned clockwise, the push's way.
+
 ### `spin-up-decision` (Dec 6 2026)
 
 - The user chose B: the spin-up time is the last time the far end's ω is more than 10 % from J·d / I, predicted from the modes with the dashpots. THEORY's "Two times", step 3 of the derivation and the predictions table rewritten; the open item closed.

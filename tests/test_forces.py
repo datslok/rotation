@@ -12,7 +12,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from rotation import forces, lattice  # noqa: E402
-from rotation.vectors import cross  # noqa: E402
+from rotation.vectors import cross, rotate  # noqa: E402
 from rotation.measure import angular_momentum, momentum  # noqa: E402
 
 # Sums of a few hundred terms of size about 1 cancel to rounding, a few times 1e-16 each; 1e-12 leaves room.
@@ -53,6 +53,18 @@ class TheCrossProduct(unittest.TestCase):
         a = np.array([[1.0, 2.0], [3.0, 4.0]])
         b = np.array([[5.0, 6.0], [7.0, 8.0]])
         self.assertEqual(cross(a, b).tolist(), [1.0 * 6.0 - 2.0 * 5.0, 3.0 * 8.0 - 4.0 * 7.0])
+
+
+class TheRotation(unittest.TestCase):
+    def test_a_quarter_turn_takes_x_to_y_and_y_to_minus_x(self):
+        turned = rotate(np.array([[1.0, 0.0], [0.0, 1.0]]), np.pi / 2.0)
+        self.assertLess(np.max(np.abs(turned - np.array([[0.0, 1.0], [-1.0, 0.0]]))), 1e-15)
+
+    def test_it_keeps_lengths_and_turns_by_the_angle(self):
+        v = np.array([[3.0, 4.0]])
+        turned = rotate(v, 0.4)
+        self.assertLess(abs(np.linalg.norm(turned) - 5.0), 1e-14)
+        self.assertLess(abs(np.arctan2(turned[0, 1], turned[0, 0]) - np.arctan2(4.0, 3.0) - 0.4), 1e-14)
 
 
 class TheStrain(unittest.TestCase):

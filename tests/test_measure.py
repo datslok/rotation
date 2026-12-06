@@ -13,6 +13,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from rotation import forces, integrator, lattice, measure, predict  # noqa: E402
+from rotation.vectors import rotate  # noqa: E402
 
 # Sums of a few hundred terms of size about 1 cancel to rounding.
 ROUNDING_TOLERANCE = 1e-12
@@ -130,6 +131,41 @@ class TheFarEnd(unittest.TestCase):
         self.assertEqual(patch.tolist(), [8, 9, 18, 19, 28, 29])
         self.assertEqual(patch.dtype, np.int64)
         self.assertTrue(np.all(positions[patch, 0] >= 8.0))
+
+
+class TheBestFitTurn(unittest.TestCase):
+    # A body of unequal masses at random places (a fixed seed), slid and turned as a whole.
+    def body(self):
+        generator = np.random.default_rng(SEED)
+        return generator.normal(size=(7, 2)), generator.uniform(0.5, 2.0, size=7)
+
+    def test_a_rigid_slide_and_turn_comes_back_exactly(self):
+        rest, masses = self.body()
+        shift, angle = np.array([2.0, -1.0]), 0.3
+        centre = measure.centre_of_mass(rest, masses)
+        moved = centre + shift + rotate(rest - centre, angle)
+        found_shift, found_angle = measure.best_fit_turn(rest, moved, masses)
+        self.assertLess(np.max(np.abs(found_shift - shift)), ROUNDING_TOLERANCE)
+        self.assertLess(abs(found_angle - angle), ROUNDING_TOLERANCE)
+
+    def test_an_even_stretch_does_not_turn_it(self):
+        # Growing every distance from the centre by the same factor is pure deformation, with no turn in it.
+        rest, masses = self.body()
+        centre = measure.centre_of_mass(rest, masses)
+        moved = centre + rotate(1.01 * (rest - centre), -0.2)
+        _, found_angle = measure.best_fit_turn(rest, moved, masses)
+        self.assertLess(abs(found_angle + 0.2), ROUNDING_TOLERANCE)
+
+    def test_it_is_the_least_squares_angle_weighted_by_mass(self):
+        # For an uneven deformation the weighting matters. At the best angle, the misfit Σ m |b − R(θ) a|² has zero
+        # slope: Σ m b · R(θ + π/2) a = 0.
+        rest, masses = self.body()
+        moved = rest + 0.3 * np.random.default_rng(SEED + 1).normal(size=rest.shape)
+        _, angle = measure.best_fit_turn(rest, moved, masses)
+        a = rest - measure.centre_of_mass(rest, masses)
+        b = moved - measure.centre_of_mass(moved, masses)
+        slope = np.sum(masses * np.sum(b * rotate(a, angle + np.pi / 2.0), axis=1))
+        self.assertLess(abs(slope), ROUNDING_TOLERANCE)
 
 
 class TheSettledClock(unittest.TestCase):

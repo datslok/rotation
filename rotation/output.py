@@ -13,6 +13,9 @@ matplotlib.use("Agg")
 
 from matplotlib import animation, pyplot  # noqa: E402  (after the backend is set)
 
+from rotation import measure  # noqa: E402
+from rotation.vectors import rotate  # noqa: E402
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 OUT = REPO_ROOT / "out"
 README_FIGURES = REPO_ROOT / "docs" / "figures"
@@ -35,6 +38,18 @@ MEASURED_STYLE = {"linestyle": "-", "linewidth": 1.6}
 PREDICTED_STYLE = {"linestyle": "--", "linewidth": 1.6}
 
 
+# Strain is coloured on a diverging scale: squeezed blue, unstrained grey, stretched red (the palette's diverging
+# pair), so the eye reads the sign before the size.
+STRAIN_SQUEEZED = "#257de0"
+STRAIN_NONE = "#efefef"
+STRAIN_STRETCHED = "#ec4647"
+
+
+def strain_colormap():
+    return matplotlib.colors.LinearSegmentedColormap.from_list(
+        "strain", [STRAIN_SQUEEZED, STRAIN_NONE, STRAIN_STRETCHED])
+
+
 # A figure with one plot, quiet axes: a light grid behind, no box on the top and right.
 def new_figure():
     figure, axes = pyplot.subplots(figsize=FIGURE_SIZE, dpi=FIGURE_DPI, layout="constrained")
@@ -52,6 +67,18 @@ def new_figure():
 # own x label, the layout makes room for it below the axes' label.
 def add_settings_note(figure, text):
     figure.supxlabel(text, x=0.01, ha="left", color=TEXT_SECONDARY, fontsize=8)
+
+
+# Where to draw a body whose motion is too small to see, magnified by a factor (docs/THEORY.md, simulation 2's
+# animations). The best-fit slide is magnified as a slide and the turn as a turn, so the rod doesn't look stretched
+# by its own rotation; what is left over, the deformation, is magnified in the body's own frame. A factor of 1
+# draws the body where it is.
+def magnified_positions(rest, positions, masses, factor):
+    shift, angle = measure.best_fit_turn(rest, positions, masses)
+    rest_centre = measure.centre_of_mass(rest, masses)
+    offsets = rest - rest_centre
+    deformation = rotate(positions - rest_centre - shift, -angle) - offsets
+    return rest_centre + factor * shift + rotate(offsets + factor * deformation, factor * angle)
 
 
 def run_folder(simulation, out_root=OUT):
@@ -96,13 +123,15 @@ def animation_writer(ffmpeg_available):
     return "pillow", ".gif"
 
 
-def save_animation(movie, figure, simulation, name, fps, for_readme=False, ffmpeg_available=None, out_root=OUT,
+# progress_callback(frame, n_frames), if given, is called as each frame is written, so a long one can show its bar.
+def save_animation(movie, figure, simulation, name, fps, for_readme=False, progress_callback=None,
+                   ffmpeg_available=None, out_root=OUT,
                    figures_root=README_FIGURES):
     if ffmpeg_available is None:
         ffmpeg_available = animation.writers.is_available("ffmpeg")
     writer, suffix = animation_writer(ffmpeg_available)
     path = run_folder(simulation, out_root) / f"{name}{suffix}"
-    movie.save(path, writer=writer, fps=fps)
+    movie.save(path, writer=writer, fps=fps, progress_callback=progress_callback)
     pyplot.close(figure)
     if for_readme:
         copy_to_readme(path, figures_root)
