@@ -16,4 +16,5 @@ Each of these cost a failed run or lost work in one of the user's projects (Oct-
 - **Low priority:** in Bash, `nice -n 10 python -I sims/…`; the hook blocks a simulation or test at normal priority. The suite's runner lowers its own.
 - **Long runs:** a timeout on every run (`timeout 600` in Bash); a run that may pass two minutes goes in the background, and the docs are written meanwhile.
 - **Hooks:** the Bash hook runs before a command, so a branch made in it counts for a commit only when joined by `&&` (`git switch -c x && git commit`).
+- **On a commit older than the hook script** (the first one, the brief alone), Python exits 2 for the missing file and every shell call is blocked: Write a one-line stub at its path, and remove it in the same command that leaves (`rm … && git switch main`).
 - **Git:** merging a branch that untracks a file deletes the working copy; no `rm` on a path built from shell variables.
