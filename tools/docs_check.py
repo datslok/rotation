@@ -35,8 +35,9 @@ SKIPPED_FOLDERS = {"out", "__pycache__", ".git"}
 # Files that are code or docs: a bare name with one of these is looked for in the repo.
 CODE_EXTENSIONS = (".md", ".py", ".ps1")
 
-# Generated output a doc may name: it need not exist (out/ is git-ignored, made by the simulations).
-UNVERSIONED_PREFIXES = ("out/",)
+# Generated, git-ignored folders a doc may name: they need not exist (out/ is made by the simulations, .venv/ once
+# per clone from requirements.txt).
+UNVERSIONED_PREFIXES = ("out/", ".venv/")
 
 # Characters no repo path holds: placeholders (<name>), wildcards, commands, Windows paths, links, assignments, home
 # folders (~/).

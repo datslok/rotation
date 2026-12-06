@@ -28,7 +28,7 @@ Every limit is a named constant at the top of the script.
 
 ## What counts as a path
 
-A code span is a path when it names a repo file or folder: it has a `/`, or it is a bare name ending in `.md`, `.py` or `.ps1`, and it holds a letter. Not paths: placeholders (`<name>`), wildcards, commands (spaces, leading `-`), Windows paths, home folders (`~/`), links, and generated output under `out/`.
+A code span is a path when it names a repo file or folder: it has a `/`, or it is a bare name ending in `.md`, `.py` or `.ps1`, and it holds a letter. Not paths: placeholders (`<name>`), wildcards, commands (spaces, leading `-`), Windows paths, home folders (`~/`), links, and the generated, git-ignored folders `out/` and `.venv/`.
 
 - **Found** from the repo root or the doc's own folder, with or without `.py` (a module by its stem); a bare name anywhere in the repo.
 - **Planned folders:** the folders the check reads (`rotation/`, `sims/`, `tests/`, `tools/`) and the doc folders the rules name before their first file (`docs/buildlog/`, `docs/research/`) may be named before they exist; a file inside them may not.

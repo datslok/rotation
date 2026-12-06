@@ -30,11 +30,18 @@ None are built yet. The work order is in [ROADMAP.md](ROADMAP.md), the physics i
 
 ## Running it
 
-Python 3 with numpy and matplotlib; ffmpeg for `.mp4` animations (without it they're saved as `.gif`).
+Python 3 with numpy and matplotlib, their versions pinned in `requirements.txt`; ffmpeg for `.mp4` animations (without it they're saved as `.gif`). The project keeps its own copy of these in `.venv`, made once:
 
 ```
-python -I tools/run_tests.py           # every test, then the docs check
-python -I sims/01_dumbbell.py          # one simulation, once it exists; output goes to out/
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements.txt     # .venv/bin/python on Linux and macOS
+```
+
+Then:
+
+```
+.venv/Scripts/python -I tools/run_tests.py     # every test, then the docs check
+.venv/Scripts/python -I sims/01_dumbbell.py    # one simulation, once it exists; output goes to out/
 ```
 
 Later, the same simulations will be rewritten in Caracal, a language that reads like Python and runs like C++, and checked against these numbers value by value.

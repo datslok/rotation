@@ -4,6 +4,14 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ---
 
+## Phase 2: The shared core
+
+### `project-venv` (Dec 6 2026)
+
+- This PC's numpy lives in the user's own site-packages, which `python -I` hides, so the first simulation would have failed. The user chose a project `.venv` over installing into the main Python, for pinned versions (rule 10) and nothing shared.
+- Pinned: numpy 2.5.5, matplotlib 3.11.2 and their nine dependencies, on Python 3.13. Simulations, `tests/` and the suite's runner use `.venv/Scripts/python`; the tools stay on plain `python`, as they need only the standard library and run before a `.venv` exists.
+- The docs check now lets docs name `.venv/` paths that don't exist, as it does `out/`. The hooks' tests gained `.venv` cases. Plant caught: dropping the folder-stripping from a program's name failed three hook tests.
+
 ## Phase 1: Research and the derivation
 
 ### `minimum-strain` (Dec 6 2026)
