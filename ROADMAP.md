@@ -49,7 +49,8 @@ Milestone: `docs/THEORY.md` holds the derivation with sources, each prediction t
 - [x] The triangular lattice: why central springs make it rigid; its sound speeds, derived: `triangular-lattice` ([LATTICE](docs/research/LATTICE.md))
 - [x] Velocity Verlet with dashpots: what stays exact for L when forces depend on velocity: `verlet-dashpots` ([INTEGRATOR](docs/research/INTEGRATOR.md))
 - [x] Damping strength: c by each simulation's purpose (0.5 wave, 50 settle); "settled" at 1e-6 wobble energy: `damping-strength` ([DAMPING](docs/research/DAMPING.md))
-- [ ] The derivation written in `docs/THEORY.md`; the open choices decided by the user, one at a time
+- [x] The derivation written in `docs/THEORY.md`; the open choices decided by the user, one at a time: `derivation`
+- [ ] Docs review closes the phase (`docs-review` skill)
 
 ## Phase 2: The shared core
 
@@ -69,7 +70,7 @@ Milestone: in tests, L is kept to 1e-10 through a push, and a rigid rotation fed
 Milestone: the deformation wave seen crossing the rod, and ω settling at J·d / I.
 
 - [ ] Simulation 1, the dumbbell: L steps, ω wobbles and settles, no sideways force at first
-- [ ] Simulation 2, the rod: strain animation, L, ω, the energy split; the wave's arrival against v_s
+- [ ] Simulation 2, the rod: strain animation, L, ω, energy split; arrival vs v_L, spin-up vs bending (derived first)
 
 ## Phase 4: The limit
 
