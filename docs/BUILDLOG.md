@@ -6,6 +6,11 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 2: The shared core
 
+### `spin-up-measure` (Dec 6 2026)
+
+- Found while planning the measurements: the brief's best-fit ω, a least-squares fit of slide and turn to every velocity weighted by mass, is exactly L / I in 2D at every instant. So the spin-up time as first decided ("the measured ω first reaches J·d / I") would always be 0. A scratch run on the 40 × 6 rod confirmed it to every digit printed, with the far end still at rest.
+- The user chose the far end's own ω, the same fit on the last 5 columns alone (`docs/THEORY.md`). Simulation 5's measure of ω is left for phase 5.
+
 ### `claim-wording` (Dec 6 2026)
 
 - The claim "steady rotation needs no deformation" reworded in THEORY, the README and the roadmap's opening, as the user chose: steady rotation needs only a fixed stretch, growing as ω²; every change of rotation needs a deformation that travels. Why: the integrator's spin test showed a spinning body of springs must stretch. The brief, `project.md`, keeps the user's words.
