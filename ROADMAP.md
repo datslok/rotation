@@ -113,7 +113,7 @@ Milestone: the README tells the whole story, figure by figure, in the user's voi
 
 ## Phase 8: The relativistic limit (stretch, only with the user's go)
 
-- [ ] Research first: a 1D relativistic chain, or the sound-speed bound against real materials' sound speeds
+- [x] Research first: honest relativistic models, started early: `relativity-research` ([RELATIVITY](docs/research/RELATIVITY.md))
 - [ ] The minimum strain with c in place of v_s (about αR² / 2c²): new only if the prior work doesn't have it
 - [ ] The user decides whether and how; no wave-speed clamp passed off as relativity
 
