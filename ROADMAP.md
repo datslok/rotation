@@ -13,7 +13,7 @@ Each step is one short line: what it builds, its branch names (for `git log`) an
 - Caracal-ready: plain functions on arrays, every number also written to CSV.
 - Measure before optimising.
 
-**Status:** phase 0, setup, is current.
+**Status:** phase 0 done; **phase 1, research and the derivation, is current.**
 
 ---
 
@@ -24,9 +24,9 @@ Each step is one short line: what it builds, its branch names (for `git log`) an
 - **Tests first:** each check in `project.md` ("Checks") becomes a test before the code it guards.
 - Each phase gets its detailed steps when it starts.
 
-## Phase 0: Setup ← current
+## Phase 0: Setup (done, Dec 6 2026)
 
-Milestone: the suite passes, and each check catches a planted bug.
+Milestone ✔: the suite passes, and each check catches a planted bug.
 
 - [x] Repo, `.gitattributes` (LF), `.gitignore`, README, ROADMAP, CLAUDE.md in Caracal's sections: `repo-setup`
 - [x] Docs skeleton: `docs/INDEX.md`, `THEORY.md`, `BUILDLOG.md`, `MISTAKES.md`; rules `docs`, `working`, `tooling`, `physics`: `repo-setup`
@@ -36,8 +36,10 @@ Milestone: the suite passes, and each check catches a planted bug.
 - [x] Claude hooks: branch flow, roadmap line, heredocs, backups, low priority, docs reminders: `repo-setup`
 - [x] The suite's runner, `tools/run_tests.py`, at low priority: `repo-setup`
 - [x] The repo on GitHub, private, `main` pushed: `github-repo`
+- [x] The updated brief: simulation 7 and the prior work in the plan: `brief-sim7`
+- [x] Docs review closes the phase (`docs-review` skill): `docs-review-phase0`
 
-## Phase 1: Research and the derivation
+## Phase 1: Research and the derivation ← current
 
 Milestone: `docs/THEORY.md` holds the derivation with sources, each prediction the simulations test with its formula, and the model the user chose.
 
