@@ -6,6 +6,14 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 2: The shared core
 
+### `lattices` (Dec 6 2026)
+
+- `rotation/lattice.py`: `dumbbell(length)` and `triangular_rod(n_along, n_across)`, returning positions, masses and bonds as index pairs. Bonds are built by construction rather than found by distance, so their order is fixed and the code has no search to port.
+- Positions aren't centred: particle 0 sits at the origin, and the measurements step will find the centre of mass.
+- Tests: 10, in under a tenth of a second. The 40 × 6 rod gives 240 particles, 629 bonds, all of length 1, and 3 zero modes, matching the count in `docs/research/LATTICE.md`.
+- Plants caught: every upper-right diagonal dropped (4 failures, the zero modes among them), the odd rows shifted the wrong way (lengths, positions, the distance cross-check), the dumbbell's length ignored.
+- One planted bond missing was caught by the counts and the cross-check, but not by the zero modes. That is right: the strip has 629 bonds against the 477 needed (2N − 3), so it stays rigid without one. The plan had predicted 4 zero modes for it.
+
 ### `visible-runs` (Dec 6 2026)
 
 - The user asked to see what runs, as in their other projects' tests, after a scratch check ran minutes with nothing to watch. `tools/visible_run.py` opens a window of its own, below normal and without taking the keyboard, and runs any script there with a progress bar.

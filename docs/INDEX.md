@@ -11,6 +11,7 @@
 | [research/DAMPING.md](research/DAMPING.md) | How strong the dashpots are: settling against a sharp wave, why no one c does both, what "settled" means |
 | [BUILDLOG.md](BUILDLOG.md) | When each roadmap item was built, why, and what was measured |
 | [MISTAKES.md](MISTAKES.md) | Mistakes in Claude's work, each counted; at 3, a rule, skill or hook against it |
+| [architecture/core.md](architecture/core.md) | The shared package `rotation/`: the arrays, the lattices, and the rest of phase 2 as it is built |
 | [architecture/testing.md](architecture/testing.md) | The suite's runner and how tests are written |
 | [architecture/visible-runs.md](architecture/visible-runs.md) | A run in a window of its own, with a progress bar, so the user can watch it |
 | [architecture/docs-check.md](architecture/docs-check.md) | The docs check: budgets, roadmap lines, paths, the index, coverage, repeats |
