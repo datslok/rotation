@@ -24,6 +24,15 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 1: Research and the derivation
 
+### `damping-strength` (Dec 6 2026)
+
+- Derived in `docs/research/DAMPING.md`: bond dashpots make a Kelvin–Voigt solid; only wavelengths above π·c·v travel, and a front spreads as √(c·v·x). Each crossing damps the slowest wobble by about (σ/L)²·(ω₀L/v)², so a sharp front means slow settling for any body.
+- Checked by a scratch script, not kept, computing each mode's response exactly (linear, no time step), in 7 s. The 40 × 6 rod's slowest wobble came out at 0.01955, as in `triangular-lattice`.
+- The wobble fell to 1e-3 of the kick's energy at t = 13 998 for c = 0.5, 162 for c = 50. The pulse kept a front at c = 0.5 and 2, lost it from c = 5, and was an even squeeze at 20 and 50.
+- Squatter bodies (24 × 10 to 16 × 15) narrowed the gap between the c needed to settle and the c that keeps the front, but never closed it.
+- A one-number pulse width (the spread of strain²) was tried and dropped: the undamped ringing and the rod's ends spoil it.
+- The user chose c by each simulation's purpose (0.5 for the wave, 50 to settle) and "settled" at wobble energy below 1e-6 of the energy put in, both as Claude recommended (`docs/THEORY.md`).
+
 ### `verlet-dashpots` (Dec 6 2026)
 
 - Derived in `docs/research/INTEGRATOR.md`: a kick along a bond and a straight drift each keep L, so any scheme built of them keeps it exactly, dashpots included. Measured |ΔL| ≤ 3 · 10⁻¹⁴ in every stable run.

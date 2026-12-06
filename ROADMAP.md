@@ -48,7 +48,7 @@ Milestone: `docs/THEORY.md` holds the derivation with sources, each prediction t
 - [x] The minimum-strain argument derived, three routes: `minimum-strain` ([MINIMUM_STRAIN](docs/research/MINIMUM_STRAIN.md))
 - [x] The triangular lattice: why central springs make it rigid; its sound speeds, derived: `triangular-lattice` ([LATTICE](docs/research/LATTICE.md))
 - [x] Velocity Verlet with dashpots: what stays exact for L when forces depend on velocity: `verlet-dashpots` ([INTEGRATOR](docs/research/INTEGRATOR.md))
-- [ ] Damping strength: wobble gone in a few crossing times; "settled" as a measurable threshold
+- [x] Damping strength: c by each simulation's purpose (0.5 wave, 50 settle); "settled" at 1e-6 wobble energy: `damping-strength` ([DAMPING](docs/research/DAMPING.md))
 - [ ] The derivation written in `docs/THEORY.md`; the open choices decided by the user, one at a time
 
 ## Phase 2: The shared core
