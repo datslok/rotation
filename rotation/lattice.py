@@ -1,0 +1,53 @@
+"""The bodies every simulation starts from: the dumbbell and the triangular rod.
+
+Each builder returns positions (N, 2), masses (N,) and bonds (B, 2), the bonds as index pairs, lower index first.
+Units are the dimensionless ones of docs/THEORY.md: mass 1, spacing 1.
+"""
+
+import numpy as np
+
+# Rows of the triangular lattice sit √3/2 apart, so every neighbour, beside or above, is one spacing away.
+ROW_HEIGHT = np.sqrt(3.0) / 2.0
+
+
+def dumbbell(length):
+    positions = np.array([[0.0, 0.0], [length, 0.0]], dtype=np.float64)
+    masses = np.ones(2, dtype=np.float64)
+    bonds = np.array([[0, 1]], dtype=np.int64)
+    return positions, masses, bonds
+
+
+# Particle p sits at row p // n_along and column p % n_along; odd rows are shifted half a spacing to the right.
+def triangular_rod(n_along, n_across):
+    positions = np.zeros((n_along * n_across, 2), dtype=np.float64)
+    for row in range(n_across):
+        for column in range(n_along):
+            particle = row * n_along + column
+            positions[particle, 0] = column + 0.5 * (row % 2)
+            positions[particle, 1] = row * ROW_HEIGHT
+    masses = np.ones(n_along * n_across, dtype=np.float64)
+    bonds = np.array(triangular_rod_bonds(n_along, n_across), dtype=np.int64)
+    return positions, masses, bonds
+
+
+# Bonds are built by construction, not by a distance search, so their order is fixed (rule 10): for each particle in
+# turn, its right-hand neighbour, then its upper-left and upper-right ones. Every bond's lower index is the particle
+# it was listed from.
+def triangular_rod_bonds(n_along, n_across):
+    bonds = []
+    for row in range(n_across):
+        for column in range(n_along):
+            particle = row * n_along + column
+            if column + 1 < n_along:
+                bonds.append((particle, particle + 1))
+            if row + 1 < n_across:
+                bonds.extend((particle, above) for above in neighbours_above(row, column, n_along))
+    return bonds
+
+
+# The row above sits half a spacing right of an even row and half left of an odd one, so the two particles above
+# are columns (c - 1, c) from an even row and (c, c + 1) from an odd one. At the ends only one of them exists.
+def neighbours_above(row, column, n_along):
+    first_column = column - 1 + row % 2
+    above_row_start = (row + 1) * n_along
+    return [above_row_start + c for c in (first_column, first_column + 1) if 0 <= c < n_along]
