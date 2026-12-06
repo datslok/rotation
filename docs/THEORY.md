@@ -55,7 +55,7 @@ Each is derived here, then measured; the README reports both, even when they dis
 
 Each waits for its phase-1 research, then the user's choice:
 
-- **Verlet with dashpots:** a velocity-dependent force makes plain velocity Verlet implicit; how to step it so L stays exact *(from memory: central pair forces keep L in any scheme that applies them in equal and opposite pairs; to check)*.
+- **How to step the dashpots** ([research/INTEGRATOR.md](research/INTEGRATOR.md)): L stays exact to rounding in every scheme, since kicks along bonds and straight drifts can't change it (derived, and measured at 3 · 10⁻¹⁴). The choice is between A, the dashpot at the half-step velocity (first order, unstable for dt above about 1/(3c)); B, the step solved exactly (second order, a linear solve each step); C, Shardlow's splitting with each bond's dashpot exact (second order, stable at any c, only removes energy). Claude recommends C.
 - **How strong the damping is,** so the wobble dies in a few crossing times without hiding the wave.
 - **What "settled" means:** a threshold on the wobble's energy, measurable in every simulation.
 - **Which wave sets the rod's times** ([research/LATTICE.md](research/LATTICE.md)): a sideways push is mostly bending, which has no single speed and is slow in a thin rod. Simulation 2's "arrival" could mean the first motion above a threshold (at v_L) or the far end's turning peak (bending). Simulation 3's slope −1 holds either way; only its prefactor depends on the choice.
