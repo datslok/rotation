@@ -7,4 +7,5 @@ Two hooks came with the setup because the same mistakes reached 3 in Caracal (it
 | Mistake | Count | Last | What prevents it |
 |---|---|---|---|
 | The commands hook went live mid-session, then `git checkout main` went back to a commit without its script: Python exits 2 on a missing file, which Claude Code reads as a block, so every shell call was refused | 1 | Dec 6 2026 | `.claude/rules/tooling.md`, "Hooks": a stub, removed by the command that leaves |
+| A throwaway check in the scratchpad run at normal priority (no `nice`): the hook only sees `sims/` and `tests/`, so nothing stopped it | 1 | Dec 6 2026 | `nice -n 10` on every Python run that computes, scratch ones too |
 | Lines cut from a test file by a range of numbers without reading the range: a constant the remaining tests used went with them | 1 | Dec 6 2026 | Read a range before deleting it; prefer Edit, or a rewrite of the whole file |

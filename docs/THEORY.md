@@ -40,8 +40,8 @@ Each is derived here, then measured; the README reports both, even when they dis
 | Spin-up time against stiffness | t ≈ size / v_s, slope −1 on log-log axes | 3 |
 | The error of τ = Iα against how fast the force changes | ∝ (T / t_force)², slope about 2 | 5 |
 | A non-central "copy the force" rule breaks L | L not conserved | 6 |
-| The least a body must bend to start turning: a lower bound, not an equality | peak strain ≳ αR² / (2v_s²); the prefactor fitted, not forced to ½ | 7 |
-| The fastest spin-up before bonds break | α_max ≈ 2ε_break v_s² / R² | 7 |
+| The least a body must bend to start turning: a lower bound, not an equality; α = τ / I, the push through the surface | peak strain ≥ K·αR² / v², K and v set by the route ([research/MINIMUM_STRAIN.md](research/MINIMUM_STRAIN.md)): ½ with the fastest wave (causal), ⅛ with shear (a disc pushed evenly round its rim); which one to test is still open | 7 |
+| The fastest spin-up before bonds break | α_max ≈ ε_break v² / (K·R²), with the same K and v | 7 |
 
 ## Still open
 
@@ -52,5 +52,5 @@ Each waits for its phase-1 research, then the user's choice:
 - **What "settled" means:** a threshold on the wobble's energy, measurable in every simulation.
 - **The triangular lattice's sound speeds,** longitudinal and shear: derived, not guessed.
 - **Breaking bonds** (simulation 7) change the model: the breaking strain ε_break, whether a broken bond stays broken, and whether it lives in the shared package or in simulation 7 alone.
-- **The minimum-strain argument:** derived properly from the first crossing time R / v_s. The prior work shows the same scaling from slow loading alone (above), so the derivation must say what the crossing time adds: a prefactor that holds for every push. It must also say which wave sets the crossing time, shear or compression ([research/SOUND_SPEED.md](research/SOUND_SPEED.md)).
+- **Which minimum-strain bound simulation 7 tests, and how it pushes** ([research/MINIMUM_STRAIN.md](research/MINIMUM_STRAIN.md)): the contact route (exact, textbook, shear speed) or the causal route (the brief's ½, the fastest wave, the one that carries over to c); a push on one particle (its peak grows as αR³) or spread over the rim (αR²). The bound needs the push to come through the surface: a torque on every particle spins a body up with no strain.
 - **Where the figures live:** committed in `out/`, or chosen ones copied into the docs.

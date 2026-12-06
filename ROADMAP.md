@@ -45,7 +45,7 @@ Milestone: `docs/THEORY.md` holds the derivation with sources, each prediction t
 
 - [x] Prior work read: Herglotz–Noether, Ehrenfest, Grøn 1979, Pascual-Sánchez et al., the rigid rod: `prior-work` ([PRIOR_WORK](docs/research/PRIOR_WORK.md))
 - [x] Sources checked: Born rigidity, the sound-speed bound (Trachenko et al. 2020): `sources-checked` ([SOUND_SPEED](docs/research/SOUND_SPEED.md))
-- [ ] The minimum-strain argument derived: peak strain ≥ about αR² / 2v_s², α_max ≈ 2ε_break v_s² / R²
+- [x] The minimum-strain argument derived, three routes: `minimum-strain` ([MINIMUM_STRAIN](docs/research/MINIMUM_STRAIN.md))
 - [ ] The triangular lattice: why central springs make it rigid; its sound speeds, derived
 - [ ] Velocity Verlet with dashpots: what stays exact for L when forces depend on velocity
 - [ ] Damping strength: wobble gone in a few crossing times; "settled" as a measurable threshold
