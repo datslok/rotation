@@ -14,6 +14,10 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 5: When τ = Iα holds, and the wrong force law (simulation 6 started early)
 
+### `fully-rigid-name` (Dec 6 2026)
+
+- The user named simulation 6's invented law "fully rigid relativity". The panel keeps "invented law, push felt everywhere at once" beside it, as real relativity forbids that push (`docs/SHOWING.md`).
+
 ### `universe-forces` (Dec 6 2026)
 
 - The user chose Q: the colour stays strain, with push arrows and each panel's largest spring force (`docs/SHOWING.md`). At t = 150: ours 0.01994, Newton's steady 0.00007 after an infinite instant, the invented law's 0.

@@ -33,7 +33,7 @@ Each simulation is a short script in `sims/`, numbered as in the brief, built on
 `sims/06_wrong_force.py`, so far its animation ([SHOWING.md](../SHOWING.md), "three universes"): simulation 2's rod, hard push (J = 1, true scale), damping and clock, under three sets of laws stacked in one animation, each panel titled with its laws and reading out its angular momentum against the push's J·d.
 
 - **It uses simulation 2's script** (`runs.load_simulation("02_rod.py")`) for the constants, the run and the drawing helpers, so the first panel is that run and nothing is copied.
-- **Ours:** `rod.run_wave`. **Newton's ideal rigid body:** `predict.rigid_body_after_impulse` at each frame's time, an idealisation drawn for comparison. **The invented law:** `share_the_push`, Δv = J / M on every particle, then the same integrator, whose springs never stretch. The invented law lives in this script only.
+- **Ours:** `rod.run_wave`. **Newton's ideal rigid body:** `predict.rigid_body_after_impulse` at each frame's time, an idealisation drawn for comparison. **"Fully rigid relativity", the invented law:** `share_the_push`, Δv = J / M on every particle, then the same integrator, whose springs never stretch. The invented law lives in this script only.
 - **Forces as numbers and arrows** ([SHOWING.md](../SHOWING.md)): each panel reads out its largest spring force (Newton's from `predict.steady_spin_forces`), and arrows show where the push lands until t = 30, a second of video.
 - **About 1.3 minutes** in the visible window (`python -I tools/visible_run.py --timeout 300 sims/06_wrong_force.py`); four frames saved as PNGs.
 

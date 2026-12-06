@@ -3,8 +3,8 @@ three sets of laws, side by side in one animation (docs/SHOWING.md, "three unive
 
 - Our universe's way: central springs, signals at a finite speed. The rod bends, then turns.
 - Newton's ideal rigid body, an idealisation: infinitely stiff, no speed limit. It turns at once, at J·d / I.
-- An invented law: the push reaches every particle at once, in equal shares, so the body slides as a block and never
-  turns. It keeps momentum, and the angular momentum the push put in vanishes.
+- "Fully rigid relativity", an invented law: every particle gets an equal share of the push at once, so the body
+  slides as a block and never turns. It keeps momentum, and the angular momentum the push put in vanishes.
 
 A rigid body needs a push that crosses it in no time, in the second and third alike: neither has a speed limit. With
 angular momentum kept, it turns at once; one that never turns costs angular momentum. Each panel reads out its largest
@@ -68,7 +68,7 @@ def universes():
     titles = [
         "Our universe's way: central springs, signals at a finite speed. It bends, then turns.",
         "Newton's ideal rigid body (an idealisation: infinitely stiff, no speed limit). It turns at once.",
-        "Invented law: the push reaches every particle at once, in equal shares. It slides and never turns.",
+        '"Fully rigid relativity" (invented law, push felt everywhere at once). It slides, never turns.',
     ]
     return {"times": times, "bonds": bonds, "J_d": J_d, "panels": list(zip(titles, [wave, newton, shared]))}
 
