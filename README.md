@@ -7,10 +7,10 @@ This project shows, with simulations, that rigid-body rotation is what's left on
 ## Why this is true in our universe
 
 - **No body is perfectly rigid.** Relativity rules it out: the most rigid motion it allows (Born rigidity) can translate but, by the Herglotz–Noether theorem, cannot change its rotation.
-- **Sound is the real bottleneck.** The speed of sound has an upper limit set by fundamental constants, about 36 km/s (Trachenko et al., *Science Advances*, 2020), far below the speed of light.
+- **Sound is the real bottleneck.** Fundamental constants set the scale of sound speeds in ordinary solids and liquids at about 36 km/s (Trachenko et al., *Science Advances*, 2020), an order of magnitude rather than a strict law; the fastest real sound, in diamond, is about 18 km/s. Both are far below the speed of light, which no push can outrun.
 - **Newton's rigid body is a limit, not a case.** Make the bonds stiffer and the body starts turning sooner, but always ends at the same spin. Infinite stiffness means "starts instantly", never "doesn't start".
 
-*(From the first brief; the sources are checked in phase 1 of the roadmap.)*
+*(The sources, checked: [docs/research/PRIOR_WORK.md](docs/research/PRIOR_WORK.md) and [docs/research/SOUND_SPEED.md](docs/research/SOUND_SPEED.md).)*
 
 ## The simulations
 

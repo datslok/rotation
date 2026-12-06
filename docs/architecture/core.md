@@ -2,7 +2,7 @@
 
 Covers: `rotation/lattice.py`, `tests/test_lattice.py`, `rotation/forces.py`, `rotation/vectors.py`, `tests/test_forces.py`, `rotation/integrator.py`, `tests/test_integrator.py`, `rotation/measure.py`, `tests/test_measure.py`, `rotation/output.py`, `tests/test_output.py`, `rotation/modes.py`, `tests/test_modes.py`, `tests/test_checks.py`
 
-The package `rotation/` holds the physics every simulation shares, as plain functions on numpy arrays, so each one ports to Caracal function for function. This file grows with phase 2: the lattices now; forces, the integrator and the measurements as they are built.
+The package `rotation/` holds the physics every simulation shares, as plain functions on numpy arrays, so each one ports to Caracal function for function: the lattices, the forces, the integrator, the measurements, the modes and the output.
 
 ## The arrays
 
@@ -69,7 +69,7 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 
 ## Tests
 
-`tests/test_checks.py`, the brief's checks on a settled body, as the user chose to read them: an 8 × 4 rod pushed on its first corner at c = 50 settles (at t ≈ 165, in about a second) with its far end's ω, the last 2 columns, within 0.1 % of J·d / I; and halving dt changes the whole body's ω by less than 1e-6 at t = 200, past settling. A run that hasn't settled by t = 400 fails rather than hangs. The brief's other checks sit with the code they test, in `tests/test_integrator.py`.
+`tests/test_checks.py`, the brief's checks on a settled body, as the user chose to read them: an 8 × 4 rod pushed on its first corner at c = 50 settles with its far end's ω, the last 2 columns, within 0.1 % of J·d / I; and halving dt changes the whole body's ω by less than 1e-6 at t = 200, past settling. A run that hasn't settled by t = 400 fails rather than hangs. The brief's other checks sit with the code they test, in `tests/test_integrator.py`.
 
 `tests/test_modes.py`: a dumbbell's one wobble at √(k (1/m₁ + 1/m₂)), exact; the 40 × 6 rod's slowest at the research's 0.01955; four times stiffer, half the period.
 
