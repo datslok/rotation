@@ -6,6 +6,11 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 1: Research and the derivation
 
+### `prior-work-elastic` (Dec 6 2026)
+
+- Cavalleri 1968, McCrea 1971 and Dewan & Beran 1959 read in full from the user's library copies: each treats the body as a material and each sets the spin-up aside on purpose, so none holds a bound in α.
+- A point for the derivation: McCrea finds no material whose shear and torsion waves all travel at c, so the waves carrying a spin-up are slower than c, which only raises a bound written with c.
+
 ### `prior-work-gron` (Dec 6 2026)
 
 - Grøn 1979 read in full from the user's library copy: its stresses are "independent of the angular acceleration", its program imposed from outside, so it holds no bound in α. The gap `prior-work` left is closed.

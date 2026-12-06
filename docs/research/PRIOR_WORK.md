@@ -10,7 +10,8 @@ Research for phase 1's first step (`ROADMAP.md`, branch `prior-work`). Its quest
   - **The Born-rigid rod:** it holds together only for a front acceleration below c² / L.
   - **Engineering's "acceleration stresses" in disks:** these give the Newtonian twin's scaling with no causality argument at all (see "What this means for simulation 7").
 - **Grøn (1979), read in full, says the opposite:** in his spin-up the stresses "are independent of the angular acceleration". His program is imposed from outside and leaves the material out.
-- **Still unread:** the papers that treat the spinning disc as an elastic body (Clark 1947, Cavalleri 1968, McCrea 1971). Grøn's summaries put them on the final speed, not on α.
+- **The elastic treatments, read in full, leave spin-up out on purpose:** Cavalleri (1968) and McCrea (1971) solve steady rotation only; Dewan & Beran (1959) assume the acceleration doesn't matter. McCrea: setting a body in motion "cannot be investigated here".
+- **Still unread:** Clark (1947), known only through Cavalleri, who places it on steady rotation too.
 
 ## Born rigidity and the Herglotz–Noether theorem
 
@@ -32,18 +33,36 @@ Research for phase 1's first step (`ROADMAP.md`, branch `prior-work`). Its quest
   - **The rim stretches by γ, eqs. 11 and 13:** its proper length is γ·2πa (a is the radius, γ that of the rim speed). Grøn calls this "a purely kinematical result of the acceleration program": "In order to tell what would happen with a real disk during angular acceleration, one would have to know the elastic properties of the disk."
   - **Against α, twice:** the geometry "depends on the angular velocity only, being independent of the angular acceleration" (p. 359); the tangential Dewan–Beran stresses "are independent of the angular acceleration, depending on the velocity of the elements, as observed in I, only" (p. 362).
   - **A speed limit, not an acceleration limit:** γ turns imaginary at a rim speed of c, so ω < c / a (p. 360).
-  - **His dynamical leads,** not read: Clark, *Proc. R. Soc. Ed.* 62A, 434 (1947), who found that a dilatation can't travel faster than c; Cavalleri, *Nuovo Cimento* 53B, 415 (1968), the disc breaking up as its rim nears c "independent of its elastic properties"; McCrea, *Nature* 234, 399 (1971). Grøn summarises all three as about the final speed.
+  - **His dynamical leads:** Clark (1947), Cavalleri (1968) and McCrea (1971), in the next section.
 - **What citing papers add:**
   - **The rim stays stretched** after the spin-up. Rizzi & Ruggiero, "Space geometry of rotating platforms: an operational approach", *Found. Phys.* 32, 1525 (2002), [gr-qc/0207104](https://arxiv.org/abs/gr-qc/0207104), §2.2: no acceleration program "which keeps the rest length of every element of the disk periphery constant" exists.
   - **Pascual-Sánchez, San Miguel & Vicente,** "Geometry of an accelerated rotating disk", *Gen. Rel. Grav.* 36, 2075–2083 (2004), [gr-qc/0312087](https://arxiv.org/abs/gr-qc/0312087): they integrate the motion of neighbouring rim points numerically for Grøn's program and find "complete agreement" with him. The motion "is not Born-rigid in the acceleration period". The paper has no material, no sound speed, no breaking and no bound.
 - **What this means:** in this line of work, α sets how *fast* the rim's strain builds, not how *much* there is in the end. That is a different mechanism from ours, which is causality inside the body.
-- **Not read:** Grøn's earlier "Relativistic description of a rotating disk", *Am. J. Phys.* 43, 869–876 (1975), and his review "Space geometry in rotating reference frames: a historical appraisal", in Rizzi & Ruggiero (eds.), *Relativity in Rotating Frames*, Kluwer (2004), 285–333. Nor Dewan & Beran (1959), below.
+- **Not read:** Grøn's earlier "Relativistic description of a rotating disk", *Am. J. Phys.* 43, 869–876 (1975), and his review "Space geometry in rotating reference frames: a historical appraisal", in Rizzi & Ruggiero (eds.), *Relativity in Rotating Frames*, Kluwer (2004), 285–333.
+
+## The elastic disc and ring: Cavalleri, McCrea, Dewan & Beran
+
+Each was read in full, Dec 6 2026, from the user's library copies. All three treat the body as a material, not as kinematics, and all three leave the spin-up out on purpose.
+
+- **Cavalleri,** "Solution of Ehrenfest's paradox for a relativistic rotating disk", *Nuovo Cimento* 53B, 415–432 (1968), [doi:10.1007/BF02710244](https://doi.org/10.1007/BF02710244).
+  - **The paradox is dynamical:** "The solution of the paradox (and of all problems involving nontranslatory motions) is intrinsically dynamical, because of the inertial forces and the theoretical nonexistence of a rigid material".
+  - **Steady rotation only:** a thin hoop of the stiffest material relativity allows, with its sound speed c. "In our case of uniform rotation, the partial differentiations with respect to time are zero" (Appendix A).
+  - **Its stress and strain:** the hoop's stress is σ = μ⁰c²β², with β = v / c and μ⁰ the density, the same as the classical result. Its strain is about β² for small β. That is a strain set by speed, the relativistic form of the Newtonian v² / v_s², and the body "breaks up when a part of it reaches light velocity".
+  - **Its sources:** Clark, *Proc. R. Soc. Edinburgh* 62A, 434 (1947–48), and *Proc. Camb. Phil. Soc.* 45, 405 (1949), the first to take the sound speed as at most c; Cavalleri says Clark's result holds only for small strains. Hogarth & McCrea, *Proc. Camb. Phil. Soc.* 48, 616 (1952), give the rigid rod's exact stress against strain.
+- **McCrea,** "Rotating relativistic ring", *Nature* 234, 399–401 (1971), [doi:10.1038/234399a0](https://doi.org/10.1038/234399a0).
+  - **Steady rotation only:** a ring, and a rod turning about one end, of Hogarth–McCrea material. The ring's radius grows by (1 + V² / c²)^½ at rim speed V.
+  - **Spin-up set aside:** "Another complication concerns the means of setting a system in motion and the state that may be treated as one of steady rotation. This cannot be investigated here."
+  - **No body is rigid in every direction:** "it appears to be impossible to select a self-consistent set of elastic constants so that even all infinitesimal disturbances, compressional, transverse and torsional, travel with speed c". For us, the shear and torsion waves that carry a spin-up are slower than c even in the stiffest material, which can only raise a strain bound written with c.
+- **Dewan & Beran,** "Note on stress effects due to relativistic contraction", *Am. J. Phys.* 27, 517–518 (1959), [doi:10.1119/1.1996214](https://doi.org/10.1119/1.1996214).
+  - **The acceleration is assumed away:** "with respect to any inertial frame all accelerations are of such magnitude that, to the first order, special relativistic velocity effects are essentially independent of acceleration".
+  - **A rotating disc** whose size is held fixed in the lab frame is stressed too, "if a rotating object such as a disk were constrained in such a way that its dimensions with respect to an inertial frame could not change". No numbers are given.
+  - **The question we answer, asked but not answered,** in the appendix: "How do the two rockets obtain information, i.e., 'know,' about the distance between themselves? … At very high accelerations, does the front rocket go backwards at first or does the back rocket catch up to it".
 
 ## The straight-line twin: the rigid rod's c² / L
 
 - **A Born-rigid rod accelerating along its length:** each point needs a different acceleration. The rear must accelerate harder than the front, and the rear sits at a distance c² / a_rear from the Rindler horizon. [Wikipedia, "Rindler coordinates"](https://en.wikipedia.org/wiki/Rindler_coordinates) (read) says a rod pushed at its rear "must accelerate a bit harder than the leading endpoint, or else it must ultimately break". It cites Rindler, *Am. J. Phys.* 34, 1174 (1966), and Misner, Thorne & Wheeler, *Gravitation*, §6.6.
 - **The exact condition:** L < c² / a_front. Push at the rear and any length can stay rigid, with the front's acceleration falling as a / (1 + aL / c²). Give the front an acceleration a and the rear's needed acceleration grows without limit as L nears c² / a. This follows from the Bell's-spaceship page's formula α₂ = α₁ / (1 + α₁L′ / c²) (read). The brief's "a ≈ c² / L" holds with "a" meaning the front's acceleration.
-- **Bell's spaceships** (Dewan & Beran, *Am. J. Phys.* 27, 517–518 (1959); Bell, "How to teach special relativity" (1976), reprinted in *Speakable and Unspeakable in Quantum Mechanics*, ch. 9): a string between two ships with equal accelerations stretches by γ − 1 ≈ v² / 2c². This is derived from the page's γL, not quoted. Again it depends on speed, not on acceleration.
+- **Bell's spaceships** (Dewan & Beran (1959), above; Bell, "How to teach special relativity" (1976), reprinted in *Speakable and Unspeakable in Quantum Mechanics*, ch. 9): a string between two ships with equal accelerations stretches by γ − 1 ≈ v² / 2c². This is derived from the page's γL, not quoted. Again it depends on speed, not on acceleration.
 - **Natário,** "Relativistic elasticity of rigid rods and strings", *Gen. Rel. Grav.* 46, 1816 (2014), [arXiv:1406.0634](https://arxiv.org/abs/1406.0634), read. A "rigid" rod is one whose sound speed equals c, and its equation of motion is then the wave equation. A rod pushed by a constant force at its rear starts moving, while "a compression wave propagates along the rod at the speed of light". It cycles between compression and rarefaction and is never at rest in its own frame.
   - **Its fully compressed length** is l₀√((1 − v) / (1 + v)), so its strain is about v / c for small v. That reading is ours, not the paper's.
   - **With its average rear acceleration** a = u eᵘ / l₀ (in units with c = 1), where v = tanh u, that is a strain of about aL / c². This is the straight-line counterpart of αR² / c². Also our reading.
@@ -66,7 +85,7 @@ This section is Claude's reasoning, not a source. It is to be derived properly i
 
 ## Still to read, and how
 
-- **Clark (1947), Cavalleri (1968), McCrea (1971):** the elastic treatments of the spinning disc, the likeliest remaining home for a bound in α. The user has library access for paywalled papers.
-- **Dewan & Beran (1959)** and **Grøn (1975),** for whether either quantifies strain against acceleration.
+- **Clark (1947, 1949)** and **Hogarth & McCrea (1952):** the first relativistic elastic treatments. Cavalleri and McCrea place them on steady rotation and the straight rod, so a bound in α there is unlikely.
+- **Grøn (1975),** for whether it quantifies strain against acceleration.
 - **Toller (1990):** its abstract, to confirm the snippet.
 - **Kolsky or Graff,** for the v / v_s strain of a bar.
