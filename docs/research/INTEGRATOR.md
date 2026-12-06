@@ -21,7 +21,7 @@ Research for phase 1's fifth step (`ROADMAP.md`, branch `verlet-dashpots`). Velo
 - **The damping is far from even across modes.** A dashpot along each bond damps a mode of frequency ω in proportion to ω²:
   - in the 40 × 6 rod, the fastest wiggle feels about 15 000 times the damping of the slowest bending wobble;
   - so damping the wobble within a few crossing times needs a large c, and then scheme A needs a tiny time step.
-- **The choice is the user's** (`THEORY.md`, "Still open"). Claude's recommendation is C, for its stability, order and cost, and because it ports to Caracal as plain loops.
+- **The user chose C** (Dec 6 2026, recorded in `THEORY.md`), as Claude recommended: for its stability, order and cost, and because it ports to Caracal as plain loops. A was left out of the choice: to match C's accuracy it needs a smaller step, so it is slower as well as unstable at strong damping.
 
 ## Why L can't change
 
@@ -129,7 +129,7 @@ B is about 10 to 17 times more accurate per step. C closes the gap by halving dt
 
 ## What this means
 
-Claude's reading; the choice is the user's.
+Claude's reading, which the user's choice of C followed.
 
 - **L is safe in every scheme,** so the choice is about accuracy, stability and cost, not about honesty.
 - **A is ruled out if the damping is strong,** and the mode estimate says it will be. At c ≈ 50 it needs dt < 0.0066, eight times smaller than the brief's 0.05. It is also only first order.
