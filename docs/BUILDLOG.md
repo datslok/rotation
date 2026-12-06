@@ -4,6 +4,14 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ---
 
+## Phase 3: The dumbbell and the rod
+
+### `dumbbell-plan` (Dec 6 2026)
+
+- A scratch dumbbell (unit masses 1 apart, k = 1, dt = 0.01) showed ω = L / I already at J·d / I the instant of the push: nothing lies between the masses, and the centre of mass jumps by J/2. The brief's "ω wobbles, then settles at J·d / I" reads instead as the spring breathing, ω settling 0.98 % below at J = 0.1, 0.01 % at J = 0.01, as the spun dumbbell stretches.
+- The far mass's sideways force matched k J³t³ / (2ℓ²) to every digit printed at t = 0.01 (5.0000e-10), within 1 % to t = 0.1; L drifted by 1e-14 over t = 150.
+- The user chose the visible push and two ω lines (`docs/THEORY.md`); the roadmap item got its substeps.
+
 ## Phase 2: The shared core
 
 ### `docs-review-phase2` (Dec 6 2026)
