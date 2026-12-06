@@ -13,7 +13,7 @@ Each step is one short line: what it builds, its branch names (for `git log`) an
 - Caracal-ready: plain functions on arrays, every number also written to CSV.
 - Measure before optimising.
 
-**Status:** phase 0 done; **phase 1, research and the derivation, is current.**
+**Status:** phases 0 and 1 done; **phase 2, the shared core, is current.**
 
 ---
 
@@ -39,9 +39,9 @@ Milestone ✔: the suite passes, and each check catches a planted bug.
 - [x] The updated brief: simulation 7 and the prior work in the plan: `brief-sim7`
 - [x] Docs review closes the phase (`docs-review` skill): `docs-review-phase0`
 
-## Phase 1: Research and the derivation ← current
+## Phase 1: Research and the derivation (done, Dec 6 2026)
 
-Milestone: `docs/THEORY.md` holds the derivation with sources, each prediction the simulations test with its formula, and the model the user chose.
+Milestone ✔: `docs/THEORY.md` holds the derivation with sources, each prediction the simulations test with its formula, and the model the user chose.
 
 - [x] Prior work read: Herglotz–Noether, Ehrenfest, Grøn 1979, Pascual-Sánchez et al., the rigid rod: `prior-work` ([PRIOR_WORK](docs/research/PRIOR_WORK.md))
 - [x] Sources checked: Born rigidity, the sound-speed bound (Trachenko et al. 2020): `sources-checked` ([SOUND_SPEED](docs/research/SOUND_SPEED.md))
@@ -50,9 +50,9 @@ Milestone: `docs/THEORY.md` holds the derivation with sources, each prediction t
 - [x] Velocity Verlet with dashpots: what stays exact for L when forces depend on velocity: `verlet-dashpots` ([INTEGRATOR](docs/research/INTEGRATOR.md))
 - [x] Damping strength: c by each simulation's purpose (0.5 wave, 50 settle); "settled" at 1e-6 wobble energy: `damping-strength` ([DAMPING](docs/research/DAMPING.md))
 - [x] The derivation written in `docs/THEORY.md`; the open choices decided by the user, one at a time: `derivation`
-- [ ] Docs review closes the phase (`docs-review` skill)
+- [x] Docs review closes the phase (`docs-review` skill): `docs-review-phase1`
 
-## Phase 2: The shared core
+## Phase 2: The shared core ← current
 
 Milestone: in tests, L is kept to 1e-10 through a push, and a rigid rotation fed in stays rigid.
 

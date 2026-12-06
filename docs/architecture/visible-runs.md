@@ -36,4 +36,3 @@ Claude's shell has no console on the user's screen, so a run it starts is invisi
 - `tests/test_progress.py`: the bar's text, the time left, once a second with the last always shown (a hand-set clock), nothing outside a window.
 - `tools/test_visible_run.py`: what runs inside the window, without opening one, as a test would flash windows on the user's screen. Results reach the window and the log while stderr stays out of the log; the exit code comes back; a run past its timeout is ended; the window's flags.
 - `tools/test_run_tests.py`: the suite's bar line per test, counting every folder's tests together.
-- Plants caught (Dec 6 2026): the once-a-second test reversed, the last line not forced, the time left from the total, the window variable read loosely, the counter not advancing, the final line dropped, the timeout's note or the console copy dropped, the priority flag dropped, buffered output.
