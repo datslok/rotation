@@ -9,6 +9,7 @@
 | [research/LATTICE.md](research/LATTICE.md) | The triangular lattice: why central springs make it rigid, its elastic constants and wave speeds, a thin strip's bending |
 | [research/INTEGRATOR.md](research/INTEGRATOR.md) | Stepping springs with dashpots: why L stays exact, three schemes compared, damping that grows as ω² |
 | [research/DAMPING.md](research/DAMPING.md) | How strong the dashpots are: settling against a sharp wave, why no one c does both, what "settled" means |
+| [research/RELATIVITY.md](research/RELATIVITY.md) | Can a simulation show a rigid body refusing to turn: relativity's rigid solid (sound at c), its linear equations, honest models and their costs |
 | [research/SPIN_UP.md](research/SPIN_UP.md) | The far end after a push: a whip of bending waves, not a ramp; why a sharp push is mostly wobble (4m / M) |
 | [BUILDLOG.md](BUILDLOG.md) | When each roadmap item was built, why, and what was measured |
 | [MISTAKES.md](MISTAKES.md) | Mistakes in Claude's work, each counted; at 3, a rule, skill or hook against it |

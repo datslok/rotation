@@ -1,0 +1,38 @@
+# Relativity: can a simulation show a rigid body refusing to turn?
+
+Research for phase 8 (`ROADMAP.md`, branch `relativity-research`), started early at the user's choice (Dec 6 2026): the part they most want to see is "a non-rigid object turns, and a rigid one doesn't". The question here is what an honest simulation of that can be, with a model in which nothing outruns light, cheap enough to run in seconds. Read Dec 6 2026; units with c = 1 where the sources use them.
+
+## The answer in short
+
+- **"A rigid body doesn't turn" is a statement about motions, not about a body you can push.** Herglotz–Noether: no Born-rigid motion changes its spin ([PRIOR_WORK.md](PRIOR_WORK.md)). So a pushed body must deform; a body that couldn't would have no way to respond at all, so it can't exist. No simulation can show a rigid body sitting there unturned: there is nothing to simulate.
+- **Relativity's own "rigid" body is elastic.** Natário defines a rigid elastic solid as one whose longitudinal sound speed equals the speed of light (Natário 2019, Section 1; the 1D rod, Natário 2014). Its transverse sound stays slower: c_T² ≤ c²/2 for every admissible material (Natário 2019, Eq. 119). The stiffest body relativity allows still deforms, and its deformation travels at c.
+- **For small pushes, relativistic elasticity is ordinary elasticity with its sound no faster than light.** Linearised about the relaxed state at rest, the equations are "the classical Navier-Cauchy equation for linear elasticity", ∂₀²ξ = c_T² Δξ + (c_L² − c_T²) ∇(∇·ξ) (Natário 2019, Eq. 76). So our lattice, with its springs stiff enough that v_L = c, is the most rigid body relativity allows, to first order in the strain and in v / c. *(Claude's reading of Eq. 76; the paper doesn't say this about lattices.)*
+- **That makes the honest demonstration a limit with a wall.** Make the body stiffer and stiffer: it starts turning sooner, and the least it must bend to start turning, about αR² / 2v_L², falls. In Newton's world nothing stops v_L growing, and the bend falls to zero: "rigid, and turns instantly". In ours, v_L stops at c, and the bend never falls below about αR² / 2c². A body with no bend, a rigid one, can't start at all.
+- **Particles with relativistic springs between them are not an honest shortcut.** A force delayed by the light travel time between two particles breaks energy conservation: "The pair of particles by themselves no longer constitute an isolated system" (Clark, Franklin & Mann 2012). It needs a field to carry the energy. And a chain of instant forces between neighbours has a sound speed a√(k/m) that nothing caps at c *(Claude's reading)*.
+- **A full relativistic elastic solver exists but is not seconds-cheap.** Gundlach, Hawke & Erickson recast relativistic elasticity as conservation laws for numerical relativity; Jadoo's thesis models elastic bodies in general relativity. Both are research codes on large, nonlinear systems (not read beyond search snippets).
+
+## The sources
+
+- **Natário, "Rigid elastic solids in relativity",** [arXiv:1912.08221](https://arxiv.org/abs/1912.08221) (2019, revised 2020; the arXiv page gives DOI 10.1088/1361-6382/abbd10, *Class. Quantum Grav.*, journal not opened). Read on ar5iv through a reader agent, equations to be checked against the PDF before quoting in print.
+  - Rigid: "We define rigid elastic bodies to be those whose longitudinal speed of sound equals the speed of light" (Section 1); c_T² = 1 would need a negative bulk modulus, "and so these solids would be unphysical" (footnote 4).
+  - Linearised: Eq. (76), the Navier–Cauchy equation above, in 3+1 dimensions only; no numerical scheme; valid for small perturbations about the relaxed state.
+  - Materials: the SUREOS solid (c_T² = 1/2, ν = 0) keeps its transverse speed under any compression, and "deserves to be considered the true relativistic rigid solid" (Section 7).
+  - Not in the paper: rotation, spin-up, Born rigidity, Herglotz–Noether. The introduction says the rotating-disc paradoxes "are promptly dismissed once one realizes that all relativistic bodies must be deformable".
+- **Natário, "Relativistic elasticity of rigid rods and strings",** *Gen. Rel. Grav.* 46, 1816 (2014), [arXiv:1406.0634](https://arxiv.org/abs/1406.0634). Read on ar5iv through a reader agent.
+  - A rigid rod in 1+1 dimensions obeys the wave equation, □λ = 0 (Eq. 15), λ labelling the rod's points; solved in closed form, λ = f(x − t) + g(x + t) (Eq. 36).
+  - Worked examples, all analytic: a rod hitting a wall, a rod pushed by a constant force at its rear (compression travels to the front at c, then a rarefaction relaxes it, final speed 2v / (1 + v²), Eq. 46), a string pulled at both ends, a string falling into a black hole.
+  - 1+1 only: no rotation, no ring. The word "Born" does not appear.
+- **Andrade e Silva, Landulfo, Matsas & Vanzella, "Relativistic spring-mass system",** [arXiv:1810.13365](https://arxiv.org/abs/1810.13365). Read on ar5iv, its second half only as a summary.
+  - A massive continuum spring from a stress-energy tensor: a hyperbolic equation whose signals stay below c only under a condition on the spring's mass and stiffness (Eq. 37); energy conserved (Eq. 50). 1D, one spring and one mass; no chain, no numerical scheme in the part read verbatim.
+- **Clark, Franklin & Mann, "Relativistic Linear Restoring Force",** [arXiv:1205.5299](https://arxiv.org/abs/1205.5299) (2012). Read on ar5iv.
+  - Two masses with a spring force delayed to the light travel time: the amplitude grows, "which seems non-physical"; an "'open' system, which doesn't conserve energy". The lesson: delayed forces between particles need a field.
+- **Not read, seen in search results only:** Gundlach, Hawke & Erickson (relativistic elasticity as conservation laws for numerical relativity); Jadoo's thesis (elastic bodies in general relativity, including a spin increase); Natário, Sasane & Vicente, "Elastic rods and elastic spinning rings as gravitational wave detectors", [arXiv:2407.07547](https://arxiv.org/abs/2407.07547) (*ZAMP* 2025), a spinning ring as coupled wave equations; Mourão, Natário & Vicente on relativistic elastic membranes, including a rigidly rotating disc (analytic).
+
+## What this means for the simulations
+
+Claude's reading, for the user to choose from.
+
+- **Our lattice at v_L = c is the honest relativistic rigid body for small pushes.** To first order its equations are relativity's (Natário 2019, Eq. 76). It is wrong only at second order: speeds near c, strains near 1. Its transverse speed is c/√3 there (the lattice's v_T / v_L = 1/√3, [LATTICE.md](LATTICE.md)), inside relativity's c_T ≤ c/√2; its Poisson ratio, 1/3 in 2D from λ = μ *(derived here)*, differs from SUREOS's 0, so it is "a" relativistic rigid solid, not "the" one.
+- **The figure that shows the claim:** spin a body up with the same α at stiffnesses running past the point where v_L = c. The peak strain falls as 1 / v_L²; the line continues in Newton's world, and is cut off in ours at v_L = c, where the strain is about αR² / 2c², not zero. Simulation 7 with a wall drawn in. Stiffer than c is drawn, labelled "Newton only: its sound would outrun light".
+- **A rigid body refusing to turn can't be drawn, because it can't be built.** What can be drawn is every body that can be built deforming to turn, and the deformation's floor set by c.
+- **Two cheaper or exact side shows:** Natário's 1D rigid rod, exact at any speed in closed form (a straight push only: the rod compresses, a wave at c, never Born-rigid); and the brief's other option, the sound-speed bound against real materials' sound speeds ([SOUND_SPEED.md](SOUND_SPEED.md)).

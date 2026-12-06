@@ -4,6 +4,14 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ---
 
+## Phase 8: The relativistic limit (research started early)
+
+### `relativity-research` (Dec 6 2026)
+
+- Started during phase 3 at the user's choice: the part they most want to see is a non-rigid body turning and a rigid one not.
+- Found: relativity's rigid solid is elastic, its longitudinal sound at c (Natário 2019); linearised, relativistic elasticity is Navier–Cauchy (its Eq. 76), so our lattice with v_L = c is the most rigid body relativity allows, to first order. A rigid body refusing to turn can't be simulated: Herglotz–Noether says no such motion exists.
+- Dropped: particles with light-delayed springs, which lose energy without a field (Clark, Franklin & Mann 2012); a full nonlinear relativistic solver, a research code, not seconds-cheap.
+
 ## Phase 3: The dumbbell and the rod
 
 ### `rod-animation` (Dec 6 2026)
