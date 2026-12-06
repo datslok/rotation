@@ -1,6 +1,6 @@
 # The shared core
 
-Covers: `rotation/lattice.py`, `tests/test_lattice.py`, `rotation/forces.py`, `rotation/vectors.py`, `tests/test_forces.py`, `rotation/integrator.py`, `tests/test_integrator.py`, `rotation/measure.py`, `tests/test_measure.py`
+Covers: `rotation/lattice.py`, `tests/test_lattice.py`, `rotation/forces.py`, `rotation/vectors.py`, `tests/test_forces.py`, `rotation/integrator.py`, `tests/test_integrator.py`, `rotation/measure.py`, `tests/test_measure.py`, `rotation/output.py`, `tests/test_output.py`
 
 The package `rotation/` holds the physics every simulation shares, as plain functions on numpy arrays, so each one ports to Caracal function for function. This file grows with phase 2: the lattices now; forces, the integrator and the measurements as they are built.
 
@@ -48,7 +48,20 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 - **`lattice.last_columns(n_along, n_across, n_columns)`:** the far end's patch, the particles of a rod's last columns in index order; 5 columns for the spin-up time.
 - **The energies:** `kinetic_energy`; `spring_energy`, ½k(ℓ − ℓ₀)² over the bonds; `rigid_energy`, ½MV² + ½Iω² from the fit; `wobble_energy`, the total minus the rigid part, the "settled" measure.
 
+## The output
+
+`rotation/output.py` is what a run leaves behind, in `out/<simulation>/` (git-ignored); the figures the README shows also go to docs/figures/, made by the first run that saves one ([THEORY.md](../THEORY.md), "Figures").
+
+- **Off screen:** the module sets matplotlib's `Agg` backend before importing pyplot, and simulations take pyplot from it (`from rotation.output import pyplot`), so no window opens and blocks a run.
+- **`write_csv(path, columns)`:** columns as (name, unit, values); the header reads `t [sqrt(m/k)]`. Numbers in `%.17g`, which always read back as the same float and which C's printf writes the same way, so a Caracal run compares value by value. LF endings everywhere, so the same numbers give the same bytes. Columns of different lengths are refused.
+- **`run_folder(simulation)`:** makes `out/<simulation>/`.
+- **`save_figure(figure, simulation, name, for_readme=False)`:** a PNG in the run folder, copied to docs/figures/ when `for_readme`; the figure is closed after, so a long run doesn't pile them up.
+- **`save_animation(movie, figure, simulation, name, fps, for_readme=False)`:** `.mp4` through ffmpeg when matplotlib finds it on `PATH`, else `.gif` through Pillow (`animation_writer` makes the choice, so a test can take the fallback).
+- **Every function takes the folders as arguments,** defaulting to the repo's own, so tests write to a temporary folder only.
+
 ## Tests
+
+`tests/test_output.py`, in a temporary folder: awkward numbers (0.1 + 0.2, 1/3, 1e-300) reading back exactly; the header with units; the same numbers giving the same bytes, no carriage returns; unequal columns refused; a figure a real PNG (its first 8 bytes), in `out/` only or also in the README's folder, and closed; ffmpeg or Pillow chosen; an animation an `.mp4` with ffmpeg (skipped where it is missing) and a `.gif` without.
 
 `tests/test_measure.py`: a two-mass body worked by hand (R, P, L, I, the kinetic, rigid and spring energies, exact); the closed-form fit against numpy's general least squares on a random body with unequal masses; a rigid motion coming back exactly with no wobble energy; right after a push, the whole body's ω already J·d / I and the far end's 0; the far end's patch; without damping, the energy error quartering when dt halves; a dashpot kick never raising the kinetic energy. The other test files use `rotation/measure.py` for P and L, now that it is checked by hand.
 
