@@ -78,6 +78,38 @@ class NewtonsRigidBody(unittest.TestCase):
         self.assertLess(np.max(np.abs(forces.bond_lengths(moved, bonds) - 1.0)), 1e-13)
 
 
+class ARigidBodysSteadySpin(unittest.TestCase):
+    # The linear solve goes through the rod's softest bending mode, so it loses a few digits to rounding.
+    SOLVE_TOLERANCE = 1e-9
+
+    def test_a_dumbbells_bond_pulls_each_mass_round_its_circle(self):
+        # Each unit mass circles at half the length: m ω² ℓ / 2 = 0.3² · 2 / 2.
+        positions, masses, bonds = lattice.dumbbell(2.0)
+        tension = predict.steady_spin_forces(positions, masses, bonds, 0.3, K)
+        self.assertLess(abs(tension[0] - 0.09), self.SOLVE_TOLERANCE)
+
+    def test_the_bonds_pull_every_particle_towards_the_centre(self):
+        # Unequal masses, so offsets taken from anywhere but the centre of mass don't balance.
+        positions, masses, bonds = lattice.triangular_rod(8, 3)
+        masses = masses + np.arange(len(masses)) / len(masses)
+        omega = 0.01
+        tension = predict.steady_spin_forces(positions, masses, bonds, omega, K)
+        along = positions[bonds[:, 1]] - positions[bonds[:, 0]]
+        along /= np.linalg.norm(along, axis=1)[:, None]
+        pull = np.zeros_like(positions)
+        np.add.at(pull, bonds[:, 0], tension[:, None] * along)
+        np.add.at(pull, bonds[:, 1], -tension[:, None] * along)
+        needed = -omega ** 2 * masses[:, None] * (positions - measure.centre_of_mass(positions, masses))
+        self.assertLess(np.max(np.abs(pull - needed)) / np.max(np.abs(needed)), self.SOLVE_TOLERANCE)
+
+    def test_the_forces_are_the_same_at_any_stiffness(self):
+        # What makes them the rigid limit's: the stretch falls as 1 / k, the force stays.
+        positions, masses, bonds = lattice.triangular_rod(8, 3)
+        soft = predict.steady_spin_forces(positions, masses, bonds, 0.01, 1.0)
+        stiff = predict.steady_spin_forces(positions, masses, bonds, 0.01, 1e4)
+        self.assertLess(np.max(np.abs(stiff - soft)) / np.max(np.abs(soft)), self.SOLVE_TOLERANCE)
+
+
 class TheDumbbellSettles(unittest.TestCase):
     def check_balance(self, L, masses, rest):
         length = predict.dumbbell_settled_length(L, masses, K, rest)

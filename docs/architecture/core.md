@@ -66,6 +66,7 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 - **`dumbbell_settled_omega`:** L / (μ ℓ²) of that length, below the rest shape's J·d / I.
 - **`dumbbell_far_force_early(J, m_pushed, k, length, t)`:** the far mass's force just after the push, along the rod k v²t² / (2ℓ) and sideways k v³t³ / (2ℓ²), v = J / m; valid for t well below √(m/k).
 - **`rigid_body_after_impulse(rest, masses, pushed, J, t)`:** Newton's ideal rigid body, sliding at J / M and turning at J·d / I from the instant of the push. An idealisation drawn beside the simulations for comparison, never a result.
+- **`steady_spin_forces(positions, masses, bonds, omega, k)`:** each bond's pull in a body spinning steadily, in the limit of ever-stiffer springs, from K u = m ω² a by least squares, which leaves out the 3 rigid motions. The stretch falls as 1 / k, so the forces don't depend on k and are the rigid body's too; rigidity alone wouldn't settle them, as the lattice has more bonds than it needs.
 
 ## The runs
 
@@ -94,7 +95,7 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 
 `tests/test_checks.py`, the brief's checks on a settled body, as the user chose to read them: an 8 × 4 rod pushed on its first corner at c = 50 settles with its far end's ω, the last 2 columns, within 0.1 % of J·d / I; and halving dt changes the whole body's ω by less than 1e-6 at t = 200, past settling. A run that hasn't settled by t = 400 fails rather than hangs. The brief's other checks sit with the code they test, in `tests/test_integrator.py`.
 
-`tests/test_predict.py`: Newton's rigid body starting at its rest shape, sliding at J / M and turning at J·d / I (by the best-fit turn, to 1e-13), keeping every bond's length; J·d / I by hand for a dumbbell (exactly −J / ℓ) and equal to L / I after a push on a rod; the settled length balancing the spring against the circling, to 8 roundings of k ℓ (the stretch is a small difference, so it is not checked relative to itself), and keeping L, for equal and unequal masses; a gentle spin's stretch at its first-order L² / (μ k ℓ₀³); the settled ω below the rest shape's; the far mass's force zero at the push, then within 1 % of the t² and t³ laws over five steps at c = 0.1.
+`tests/test_predict.py`: a steady spin's forces, a dumbbell's by hand (m ω² ℓ / 2), a rod's adding up to each particle's pull towards the centre, the same at k = 1 and 10⁴; Newton's rigid body starting at its rest shape, sliding at J / M and turning at J·d / I (by the best-fit turn, to 1e-13), keeping every bond's length; J·d / I by hand for a dumbbell (exactly −J / ℓ) and equal to L / I after a push on a rod; the settled length balancing the spring against the circling, to 8 roundings of k ℓ (the stretch is a small difference, so it is not checked relative to itself), and keeping L, for equal and unequal masses; a gentle spin's stretch at its first-order L² / (μ k ℓ₀³); the settled ω below the rest shape's; the far mass's force zero at the push, then within 1 % of the t² and t³ laws over five steps at c = 0.1.
 
 `tests/test_modes.py`: a dumbbell's one wobble at √(k (1/m₁ + 1/m₂)), exact; the 40 × 6 rod's slowest at the research's 0.01955; four times stiffer, half the period.
 

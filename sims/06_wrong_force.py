@@ -1,13 +1,16 @@
 """Simulation 6, the wrong force law, first as "three universes": the rod of simulation 2 and its hard push, under
 three sets of laws, side by side in one animation (docs/SHOWING.md, "three universes").
 
-- Ours: central springs, sound slower than light. The rod bends, then turns.
+- Our universe's way: central springs, signals at a finite speed. The rod bends, then turns.
 - Newton's ideal rigid body, an idealisation: infinitely stiff, no speed limit. It turns at once, at J·d / I.
-- Rigid and causal, an invented law: the push is shared evenly over the body at once, so it slides as a block and
-  never turns. It keeps momentum, and the angular momentum the push put in vanishes.
+- An invented law: the push reaches every particle at once, in equal shares, so the body slides as a block and never
+  turns. It keeps momentum, and the angular momentum the push put in vanishes.
 
-Our universe keeps angular momentum, so it has no rigid bodies; the invented one keeps rigid bodies, so it loses
-angular momentum. The invented law lives here only, never in the shared package (.claude/rules/physics.md).
+A rigid body needs a push that crosses it in no time, in the second and third alike: neither has a speed limit. With
+angular momentum kept, it turns at once; one that never turns costs angular momentum. Each panel reads out its largest
+spring force: how the push gets around is where the three differ most.
+
+The invented law lives here only, never in the shared package (.claude/rules/physics.md).
 
 Run from the repo root: python -I tools/visible_run.py --timeout 300 sims/06_wrong_force.py
 Writes out/06_wrong_force/: the animation, and a few of its frames as PNGs to look at.
@@ -30,6 +33,8 @@ SIMULATION = "06_wrong_force"
 rod = runs.load_simulation("02_rod.py")
 J = rod.J_HARD * rod.DIRECTION
 STILLS = (0.0, 40.0, 150.0, 320.0)
+# The push lasts an instant; its arrows stay up this long, a second of video, so they can be seen.
+PUSH_SHOWN_UNTIL = 30.0
 
 
 # The invented law: when one particle is pushed, every particle at once gets an equal share of the push per unit mass,
@@ -48,12 +53,33 @@ def universes():
               "strains": np.zeros_like(wave["strains"]), "L": np.full(len(times), J_d)}
     shared = runs.run_frames(rest, share_the_push(np.zeros_like(rest), masses, J), masses, bonds, rod.K,
                              rod.C_WAVE, rod.DT, rod.ANIMATE_UNTIL, rod.FRAME_EVERY, "invented universe")
+    # The springs' pull, k × stretch; every rest length is 1, so k × strain. The dashpots' is left out.
+    for panel in (wave, shared):
+        largest = rod.K * np.max(np.abs(panel["strains"]), axis=1)
+        panel["force_texts"] = [f"{force:.5f}" for force in largest]
+    omega = J_d / measure.moment_of_inertia(rest, masses)
+    steady = np.max(np.abs(predict.steady_spin_forces(rest, masses, bonds, omega, rod.K)))
+    newton["force_texts"] = [f"infinite at the push, then {steady:.5f}"] * len(times)
+
+    corner = rest[[rod.PUSHED]]
+    wave["arrows"] = newton["arrows"] = (corner, 3.0, "the push, at t = 0: all of it on the corner")
+    shared["arrows"] = (rest, 0.8, f"the push, at t = 0: 1/{len(rest)} of it on every particle, through no bond "
+                                   f"(arrows not to scale)")
     titles = [
-        "Our universe: central springs, sound slower than light. It bends, then turns.",
+        "Our universe's way: central springs, signals at a finite speed. It bends, then turns.",
         "Newton's ideal rigid body (an idealisation: infinitely stiff, no speed limit). It turns at once.",
-        "Invented law, rigid and causal: the push shared evenly at once. It slides and never turns.",
+        "Invented law: the push reaches every particle at once, in equal shares. It slides and never turns.",
     ]
     return {"times": times, "bonds": bonds, "J_d": J_d, "panels": list(zip(titles, [wave, newton, shared]))}
+
+
+# Arrows pointing up, each ending at the particle it pushes, with a line of text saying what they are.
+def draw_push(axes, arrows):
+    tips, length, text = arrows
+    quiver = axes.quiver(tips[:, 0], tips[:, 1], np.zeros(len(tips)), np.full(len(tips), length), pivot="tip",
+                         angles="xy", scale_units="xy", scale=1.0, width=0.002, color=output.TEXT, zorder=3)
+    label = axes.text(0.01, 0.97, text, transform=axes.transAxes, ha="left", va="top", color=output.TEXT, fontsize=9)
+    return quiver, label
 
 
 def animate(world):
@@ -78,7 +104,7 @@ def animate(world):
         axes.add_collection(lines)
         readout = axes.text(0.99, 0.04, "", transform=axes.transAxes, ha="right", va="bottom", color=output.TEXT,
                             fontsize=9)
-        drawn.append((panel, lines, readout))
+        drawn.append((panel, lines, readout, draw_push(axes, panel["arrows"])))
     bar = figure.colorbar(drawn[0][1], ax=all_axes, shrink=0.5, pad=0.01)
     bar.set_label("bond strain: squeezed − / stretched +", color=output.TEXT)
     clock = figure.suptitle("", color=output.TEXT, x=0.01, ha="left")
@@ -86,12 +112,16 @@ def animate(world):
                                      f"at true scale; c = {rod.C_WAVE}. Time in units of √(m/k).")
 
     def draw(frame):
-        for panel, lines, readout in drawn:
+        for panel, lines, readout, push in drawn:
             lines.set_segments(rod.bond_segments(panel["frames"][frame], bonds))
             lines.set_array(panel["strains"][frame])
-            readout.set_text(f"angular momentum L = {panel['L'][frame]:+.3f}   (the push put in J·d = {J_d:+.3f})")
+            # Adding 0.0 turns a rounded −0.0 into 0.0.
+            L = round(panel["L"][frame], 3) + 0.0
+            readout.set_text(f"largest spring force: {panel['force_texts'][frame]}\n"
+                             f"angular momentum L = {L:.3f}   (the push's J·d = {J_d:.3f})")
+            for artist in push:
+                artist.set_visible(times[frame] <= PUSH_SHOWN_UNTIL)
         clock.set_text(f"Three universes, one push.   t = {times[frame]:.0f}")
-        return [item for _, lines, readout in drawn for item in (lines, readout)] + [clock]
 
     for t in STILLS:
         draw(int(round(t / rod.FRAME_EVERY)))

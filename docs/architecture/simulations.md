@@ -34,6 +34,7 @@ Each simulation is a short script in `sims/`, numbered as in the brief, built on
 
 - **It uses simulation 2's script** (`runs.load_simulation("02_rod.py")`) for the constants, the run and the drawing helpers, so the first panel is that run and nothing is copied.
 - **Ours:** `rod.run_wave`. **Newton's ideal rigid body:** `predict.rigid_body_after_impulse` at each frame's time, an idealisation drawn for comparison. **The invented law:** `share_the_push`, Δv = J / M on every particle, then the same integrator, whose springs never stretch. The invented law lives in this script only.
+- **Forces as numbers and arrows** ([SHOWING.md](../SHOWING.md)): each panel reads out its largest spring force (Newton's from `predict.steady_spin_forces`), and arrows show where the push lands until t = 30, a second of video.
 - **About 1.3 minutes** in the visible window (`python -I tools/visible_run.py --timeout 300 sims/06_wrong_force.py`); four frames saved as PNGs.
 
 ## Tests

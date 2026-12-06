@@ -4,7 +4,7 @@ value come from the same place (docs/THEORY.md, "Predictions the simulations tes
 
 import numpy as np
 
-from rotation import measure
+from rotation import forces, measure, modes
 from rotation.vectors import cross, rotate
 
 # Newton's method stops once a step moves the length by less than this many roundings of it.
@@ -26,6 +26,19 @@ def rigid_body_after_impulse(rest, masses, pushed, J, t):
     offsets = rest - centre
     omega = omega_from_impulse(offsets[pushed], J, measure.moment_of_inertia(rest, masses))
     return centre + J / np.sum(masses) * t + rotate(offsets, omega * t)
+
+
+# The pull in each bond of a body spinning steadily at ω, positive when it pulls, in the limit of ever-stiffer springs.
+# Each particle needs the force m ω² a towards the centre, a its offset from it, and a small displacement u makes the
+# springs push back with −K u, so K u = m ω² a. The stretch falls as 1 / k and the force k × stretch doesn't depend on
+# k, so it is the rigid body's too. Rigidity alone wouldn't settle it: the lattice has more bonds than it needs, and
+# many sets of forces balance. Least squares leaves out the three rigid motions, which stretch nothing.
+def steady_spin_forces(positions, masses, bonds, omega, k):
+    offsets = positions - measure.centre_of_mass(positions, masses)
+    load = (omega ** 2 * masses[:, None] * offsets).reshape(-1)
+    displacement = np.linalg.lstsq(modes.stiffness_matrix(positions, bonds, k), load, rcond=None)[0].reshape(-1, 2)
+    along = forces.bond_vectors(positions, bonds) / forces.bond_lengths(positions, bonds)[:, None]
+    return k * np.sum(along * (displacement[bonds[:, 1]] - displacement[bonds[:, 0]]), axis=1)
 
 
 def reduced_mass(masses):
