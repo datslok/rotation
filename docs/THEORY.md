@@ -32,6 +32,7 @@ From the brief (the user's, Dec 6 2026), open to change, since the brief is a st
 - **A triangular lattice** for the rod: a square lattice with only central springs has floppy shear modes.
 - **Damping is a dashpot on each bond,** a force along the bond proportional to how fast it stretches. **Rule (the user's): never global drag on velocities,** which removes angular momentum and would fake the result.
 - **Velocity Verlet,** time step at most about 0.05·√(m/k) for the stiffest spring, checked by halving it.
+- **The dashpots are stepped by splitting** (the user's choice, Dec 6 2026; scheme C in [research/INTEGRATOR.md](research/INTEGRATOR.md)). Each step is half a dashpot step, velocity Verlet for the springs alone, then the other half dashpot step. In a dashpot step the positions stay fixed, and each bond's stretching speed decays exactly, as exp(−c(1/mᵢ + 1/mⱼ)τ). The bonds are updated in groups that share no particle, in a fixed order, reversed for the second half. Why: second order, stable at any damping, the dashpot part only removes energy, cheap, and plain loops for Caracal. L stays exact to rounding in it, as in any step built of kicks along bonds and straight drifts.
 - **Dimensionless units:** m = 1, spacing a = 1, k = 1 as the base case; one unit of time is √(m/k).
 - **The stretch goal** (the relativistic limit) starts only with the user's go, and never as a clamp on the wave speed.
 - **Simulation 7 tests the causality argument** with the sound speed v_s in the role of c: the Newtonian twin of a possibly new relativistic bound.
@@ -55,7 +56,6 @@ Each is derived here, then measured; the README reports both, even when they dis
 
 Each waits for its phase-1 research, then the user's choice:
 
-- **How to step the dashpots** ([research/INTEGRATOR.md](research/INTEGRATOR.md)): L stays exact to rounding in every scheme, since kicks along bonds and straight drifts can't change it (derived, and measured at 3 · 10⁻¹⁴). The choice is between A, the dashpot at the half-step velocity (first order, unstable for dt above about 1/(3c)); B, the step solved exactly (second order, a linear solve each step); C, Shardlow's splitting with each bond's dashpot exact (second order, stable at any c, only removes energy). Claude recommends C.
 - **How strong the damping is,** so the wobble dies in a few crossing times without hiding the wave.
 - **What "settled" means:** a threshold on the wobble's energy, measurable in every simulation.
 - **Which wave sets the rod's times** ([research/LATTICE.md](research/LATTICE.md)): a sideways push is mostly bending, which has no single speed and is slow in a thin rod. Simulation 2's "arrival" could mean the first motion above a threshold (at v_L) or the far end's turning peak (bending). Simulation 3's slope −1 holds either way; only its prefactor depends on the choice.
