@@ -11,6 +11,10 @@ import numpy as np
 from rotation import forces
 from rotation.vectors import cross
 
+# Settled: the wobble energy below this fraction of the energy the push put in, for half the slowest wobble's period
+# (docs/THEORY.md, "Settled").
+SETTLED_FRACTION = 1e-9
+
 
 def centre_of_mass(positions, masses):
     return np.sum(masses[:, None] * positions, axis=0) / np.sum(masses)

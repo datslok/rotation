@@ -19,7 +19,6 @@ from rotation import forces, integrator, lattice, measure, modes, predict  # noq
 # The brief's numbers.
 FINAL_OMEGA_TOLERANCE = 1e-3
 HALVED_STEP_TOLERANCE = 1e-6
-SETTLED_FRACTION = 1e-9  # docs/THEORY.md, "Settled"
 
 # A small rod, pushed sideways on its first corner; its far end is the last 2 columns, about as long as it is thick.
 N_ALONG = 8
@@ -50,10 +49,10 @@ def predicted_omega(positions, masses):
     return predict.omega_from_impulse(lever, PUSH, measure.moment_of_inertia(positions, masses))
 
 
-# Steps until settled: the wobble energy below SETTLED_FRACTION of what the push put in, and staying below for half
-# the slowest wobble's period. Returns the state and the time, or None if still wobbling at LONGEST_SETTLE.
+# Steps until settled: the wobble energy below measure.SETTLED_FRACTION of what the push put in, and staying below
+# for half the slowest wobble's period. Returns the state and the time, or None if still wobbling at LONGEST_SETTLE.
 def run_until_settled(positions, velocities, masses, bonds, rest):
-    line = SETTLED_FRACTION * measure.kinetic_energy(velocities, masses)
+    line = measure.SETTLED_FRACTION * measure.kinetic_energy(velocities, masses)
     wait = modes.slowest_wobble_period(positions, masses, bonds, K) / 2.0
     groups = integrator.dashpot_groups(bonds)
     spring = forces.spring_forces(positions, bonds, rest, K)
