@@ -13,8 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from rotation import forces, integrator, lattice  # noqa: E402
 from rotation.vectors import cross  # noqa: E402
-from tests.helpers import (angular_momentum, angular_momentum_about_centre, centre_of_mass,  # noqa: E402
-                           momentum)
+from rotation.measure import angular_momentum, centre_of_mass, momentum  # noqa: E402
 
 # The brief's tolerance for P and L, relative ("Checks" in project.md).
 CONSERVATION_TOLERANCE = 1e-10
@@ -35,8 +34,7 @@ SPIN_RATIO_TOLERANCE = 0.05
 K = 1.0
 DT = 0.05
 
-# A sideways push on the bottom row's far corner of the 8 × 4 rod: off the centre, and off the origin, where
-# particle 0 sits and the angular momentum about the origin would start at 0.
+# A sideways push on the bottom row's far corner of the 8 × 4 rod, off the centre so it turns the rod.
 PUSHED = 7
 PUSH = np.array([0.0, 0.1])
 
@@ -98,7 +96,7 @@ class ThePush(unittest.TestCase):
         J = np.array([0.0, 0.1])
         pushed = integrator.impulse(velocities, masses, 0, J)
         expected = cross(positions[0] - centre_of_mass(positions, masses), J)
-        L = angular_momentum_about_centre(positions, pushed, masses)
+        L = angular_momentum(positions, pushed, masses)
         self.assertLess(abs(L - expected) / abs(expected), CONSERVATION_TOLERANCE)
 
     # The step averages the outside force at its two ends, which is exact for a force growing in a straight line:

@@ -30,6 +30,13 @@ def triangular_rod(n_along, n_across):
     return positions, masses, bonds
 
 
+# The particles of a rod's last n_columns columns, in index order: the far end's patch, whose own slide and turn
+# sets the spin-up time (docs/THEORY.md).
+def last_columns(n_along, n_across, n_columns):
+    return np.array([row * n_along + column for row in range(n_across)
+                     for column in range(n_along - n_columns, n_along)], dtype=np.int64)
+
+
 # Bonds are built by construction, not by a distance search, so their order is fixed (rule 10): for each particle in
 # turn, its right-hand neighbour, then its upper-left and upper-right ones. Every bond's lower index is the particle
 # it was listed from.

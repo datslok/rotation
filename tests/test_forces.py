@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from rotation import forces, lattice  # noqa: E402
 from rotation.vectors import cross  # noqa: E402
-from tests.helpers import angular_momentum, momentum  # noqa: E402
+from rotation.measure import angular_momentum, momentum  # noqa: E402
 
 # Sums of a few hundred terms of size about 1 cancel to rounding, a few times 1e-16 each; 1e-12 leaves room.
 ROUNDING_TOLERANCE = 1e-12

@@ -1,6 +1,6 @@
 # The shared core
 
-Covers: `rotation/lattice.py`, `tests/test_lattice.py`, `rotation/forces.py`, `rotation/vectors.py`, `tests/test_forces.py`, `rotation/integrator.py`, `tests/test_integrator.py`, `tests/helpers.py`
+Covers: `rotation/lattice.py`, `tests/test_lattice.py`, `rotation/forces.py`, `rotation/vectors.py`, `tests/test_forces.py`, `rotation/integrator.py`, `tests/test_integrator.py`, `rotation/measure.py`, `tests/test_measure.py`
 
 The package `rotation/` holds the physics every simulation shares, as plain functions on numpy arrays, so each one ports to Caracal function for function. This file grows with phase 2: the lattices now; forces, the integrator and the measurements as they are built.
 
@@ -39,9 +39,18 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 - **`impulse(velocities, masses, particle, J)`:** Δv = J / m on one particle, between two steps, as the physics rules ask.
 - **Second order only once c·dt is small** (below about 0.1; measured in [research/INTEGRATOR.md](../research/INTEGRATOR.md)). L stays exact at any c and dt.
 
+## The measurements
+
+`rotation/measure.py` holds each measured quantity in one function. Each takes whichever particles it is given, so the far end's own slide and turn is the same fit on its patch alone.
+
+- **`centre_of_mass`, `momentum`, `angular_momentum`, `moment_of_inertia`:** L and I about the centre of mass of the particles given.
+- **`rigid_fit(positions, velocities, masses)` returns V and ω:** the least-squares slide and turn, weighted by mass, which works out to V = P / M and ω = L / I exactly, so no solver is needed. That is why the whole body's ω is L / I at every instant, and why the spin-up time uses the far end's ω instead ([THEORY.md](../THEORY.md)).
+- **`lattice.last_columns(n_along, n_across, n_columns)`:** the far end's patch, the particles of a rod's last columns in index order; 5 columns for the spin-up time.
+- **The energies:** `kinetic_energy`; `spring_energy`, ½k(ℓ − ℓ₀)² over the bonds; `rigid_energy`, ½MV² + ½Iω² from the fit; `wobble_energy`, the total minus the rigid part, the "settled" measure.
+
 ## Tests
 
-`tests/helpers.py` holds what several test files need: momentum, angular momentum about the origin and about the centre of mass, the centre of mass, computed there directly so the tests don't lean on the measurements they will later check.
+`tests/test_measure.py`: a two-mass body worked by hand (R, P, L, I, the kinetic, rigid and spring energies, exact); the closed-form fit against numpy's general least squares on a random body with unequal masses; a rigid motion coming back exactly with no wobble energy; right after a push, the whole body's ω already J·d / I and the far end's 0; the far end's patch; without damping, the energy error quartering when dt halves; a dashpot kick never raising the kinetic energy. The other test files use `rotation/measure.py` for P and L, now that it is checked by hand.
 
 `tests/test_integrator.py`: the groups (every bond once, no shared particle, 6 for the rod, the listed order kept); the impulse, and L = (r − R) × J right after it; a force growing in a straight line giving P = at²/2 to rounding; a step changing nothing it is given; one step's damping exactly the dashpot's factor; P and L kept to 1e-10 through a push at c = 0.5 and 50; halving dt quartering the error at c = 0.5 and 5; and a spinning rod's strain growing as ω² and staying under twice its steady stretch ω²N²/8 (the user's reading of "rigid stays rigid").
 
