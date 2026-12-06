@@ -12,7 +12,7 @@ When each roadmap item was built, why, what was measured, and what was tried and
 - In Python, not PowerShell like Caracal's visible tests script: no quoting through `Start-Process`, the timeout enforced by the launcher itself, and its inside testable without opening a window.
 - The bar, `rotation/progress.py`, is shared by the suite (a line per test) and the simulations (a line a second). It shows only when the window's variable is set and goes to stderr, so Claude's own runs and the logs stay as they were.
 - `rotation/` starts here, with the bar alone; the physics joins it in the next phase-2 steps.
-- Tests: progress 9, the launcher 8, the runner 2 more. Ten plants caught; one missed at first (the last line not forced) until the test's last report came too soon after the one before.
+- Tests: progress 9, the launcher 8, the runner 2 more. Ten plants caught (the once-a-second test reversed, the last line not forced, the time left from the total, the window variable read loosely, the counter not advancing, the final line dropped, the timeout's note or the console copy dropped, the priority flag dropped, buffered output); one missed at first (the last line not forced) until the test's last report came too soon after the one before.
 - The plant script crashed on a relative forward-slash path to Python and left a plant in place, restored from its backup; both in `docs/MISTAKES.md`.
 - Run for real: the whole suite in the window, its log back in Claude's shell. Whether it opened without taking the focus is for the user to see; the flag is tested, Windows' behaviour isn't.
 
@@ -23,6 +23,14 @@ When each roadmap item was built, why, what was measured, and what was tried and
 - The docs check now lets docs name `.venv/` paths that don't exist, as it does `out/`. The hooks' tests gained `.venv` cases. Plant caught: dropping the folder-stripping from a program's name failed three hook tests.
 
 ## Phase 1: Research and the derivation
+
+### `docs-review-phase1` (Dec 6 2026)
+
+- The phase closed: marked done, phase 2 current in the roadmap and CLAUDE.md.
+- Eleven claims marked *(from memory)* went through. Seven were checked since by later steps and now say so: Verlet's stability limit, the 1D chain's fastest wave (now derived in a line), the thin-bar and Euler–Bernoulli formulas, a free bar's lowest mode, the step-wave strain, (v_L / v_T)² = 3, the name stiffness-proportional damping. Maxwell's count was checked by the rigidity matrices; the paper is still unread.
+- Four remain unchecked and went under "Still open" in `docs/THEORY.md`, none behind a prediction yet; the lattice's tail before the front is to be checked before simulation 7.
+- The visible-runs architecture file's list of planted bugs moved here, to that branch's entry: history, not how the code works.
+- The report's warnings: the same three style-example names as phase 0, kept; a decision's date in the working rule, kept, as the docs rule asks for it.
 
 ### `derivation` (Dec 6 2026)
 

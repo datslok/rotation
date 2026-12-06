@@ -74,7 +74,9 @@ Each is derived here, then measured; the README reports both, even when they dis
 
 ## Still open
 
-Both belong to simulation 7 and wait for phase 6, when the user chooses with the simulation in view:
+- **Facts from memory not yet checked,** none of them behind a prediction yet: a lattice's response before the front arrives falling off faster than exponentially, which route A of the minimum strain needs ([research/MINIMUM_STRAIN.md](research/MINIMUM_STRAIN.md)), so it is checked before simulation 7; short bending waves levelling off near the shear speed (Timoshenko, [research/LATTICE.md](research/LATTICE.md)); bond dashpots as a "Kelvin–Voigt" solid, by that name, and any local damping that keeps L acting as a viscosity, as in DPD ([research/DAMPING.md](research/DAMPING.md)).
+
+The next two belong to simulation 7 and wait for phase 6, when the user chooses with the simulation in view:
 
 - **Breaking bonds** (simulation 7) change the model: the breaking strain ε_break, whether a broken bond stays broken, and whether it lives in the shared package or in simulation 7 alone.
 - **Which minimum-strain bound simulation 7 tests, and how it pushes** ([research/MINIMUM_STRAIN.md](research/MINIMUM_STRAIN.md)): the contact route (exact, textbook, shear speed) or the causal route (the brief's ½, the fastest wave, the one that carries over to c); a push on one particle (its peak grows as αR³) or spread over the rim (αR²). The bound needs the push to come through the surface: a torque on every particle spins a body up with no strain.

@@ -20,7 +20,7 @@ Research for phase 1's fourth step (`ROADMAP.md`, branch `triangular-lattice`). 
 ## Why central springs make it rigid
 
 **Counting.** In 2D each particle has 2 ways to move, and each spring removes at most 1.
-- Maxwell's count *(Maxwell, "On the calculation of the equilibrium and stiffness of frames", Phil. Mag. 27, 294 (1864); from memory, not read)*: a frame of N particles and N_B springs has at least 2N − N_B ways to move freely.
+- Maxwell's count *(Maxwell, "On the calculation of the equilibrium and stiffness of frames", Phil. Mag. 27, 294 (1864); from memory, not read; the count checked here by the rigidity matrices of 40 × 6 patches: 3 zero modes)*: a frame of N particles and N_B springs has at least 2N − N_B ways to move freely.
 - The exact form adds "states of self stress", N_S: spring tensions that balance with no outside force. Lubensky, Kane, Mao, Souslov & Sun, "Phonons and elasticity in critically coordinated lattices", *Rep. Prog. Phys.* 78, 073901 (2015), [arXiv:1503.01324](https://arxiv.org/abs/1503.01324). Read, eq. (5): "N0 = dN − NB + NS", where N0 counts the zero-energy motions and d is the dimension.
 - **The tipping point,** in the same paper's abstract: when the average number of springs per particle z is below about 2d, "frames are unstable with respect to internal deformations". In 2D, 2d = 4 springs per particle.
 - **The triangular lattice** has z = 6, well above 4, so it is rigid with springs to spare.
@@ -75,10 +75,10 @@ For long waves 1 − cos q·δ ≈ ½(q·δ)², and the identity above gives D �
 **Nothing outruns v_L.** A short wave's energy travels at its group velocity, the slope dω/dq, and in the lattice that slope falls as waves get shorter.
 - Over a 241 × 241 grid of the whole range of q, the fastest group velocity was 1.06057, just under v_L, reached at long wavelength.
 - So the first signal of any push travels at v_L, the lattice's own "c".
-- In a 1D chain likewise, the fastest group velocity is a√(k/m), at long wavelength *(standard; from memory)*.
+- In a 1D chain likewise, the fastest group velocity is a√(k/m), at long wavelength: its waves have ω = 2√(k/m)·|sin(qa/2)|, so the group velocity a√(k/m)·cos(qa/2) is largest as q → 0.
 
 **The highest frequency,** which caps the time step: √6 · √(k/m) ≈ 2.449, at the edge of the zone (q = (π, π/√3)/a), found on a 301 × 301 grid.
-- Velocity Verlet is stable only while ω·dt < 2 for every mode *(from memory; to check in the integrator step)*, so dt < 0.82 √(m/k).
+- Velocity Verlet is stable only while ω·dt < 2 for every mode (checked: the integrator step's scan found the limit 2/ω, [INTEGRATOR.md](INTEGRATOR.md)), so dt < 0.82 √(m/k).
 - The brief's dt ≤ 0.05 gives ω·dt ≈ 0.12, so accuracy sets the step, not stability.
 - The finite strip's highest frequency was not checked.
 
@@ -88,9 +88,9 @@ The rod is a strip about 40 particles long and 6 rows thick, with free edges.
 
 **Stretching along it** travels at the bar speed √(E/ρ), not v_L: the free sides bulge, which makes the strip softer than bulk.
 - √(E/ρ) = √((2k/√3) · (√3a²/2m)) = a√(k/m) = 1, the same speed as a 1D chain.
-- That holds for waves much longer than the strip's thickness *(the thin-bar limit, from memory)*.
+- That holds for waves much longer than the strip's thickness *(the thin-bar limit, from memory; the strip's first stretching mode matches it to 1.3 %, below)*.
 
-**Bending** is the beam's wobble. For a thin beam (Euler–Bernoulli theory, *from memory*), the frequency grows as the square of the wavenumber:
+**Bending** is the beam's wobble. For a thin beam (Euler–Bernoulli theory, *from memory*; the strip's first bending mode matches it to 9 %, below), the frequency grows as the square of the wavenumber:
 ```
 ω = v_bar · (h/√12) · q²        h = the strip's thickness
 ```

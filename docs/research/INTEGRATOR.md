@@ -76,7 +76,7 @@ Two kinds of move, each exact by itself, so any sequence of them is exact too.
 
 ## Damping is far from even across modes
 
-At the rest shape, the damping matrix is the stiffness matrix times c/k: both add up e·eᵀ over the same bonds. So each vibration mode of frequency ω feels its own damping rate γ = c·ω²/m. Engineers call this stiffness-proportional damping *(the name from memory)*.
+At the rest shape, the damping matrix is the stiffness matrix times c/k: both add up e·eᵀ over the same bonds. So each vibration mode of frequency ω feels its own damping rate γ = c·ω²/m. Engineers call this stiffness-proportional damping (the name confirmed in [DAMPING.md](DAMPING.md)'s sources).
 
 - **The damping ratio** of a mode, ζ = γ / 2ω = c·ω/2 (m = k = 1), grows with frequency.
 - **In the 40 × 6 rod** ([LATTICE.md](LATTICE.md)):
