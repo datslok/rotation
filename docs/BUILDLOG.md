@@ -6,6 +6,14 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 1: Research and the derivation
 
+### `minimum-strain` (Dec 6 2026)
+
+- Three routes to the bound, in `docs/research/MINIMUM_STRAIN.md`: causality and momentum (the brief's ½, strict in 1D), the wave (Δv / v), the contact (a(t)ℓ / v², every instant, Reid's acceleration stress).
+- Found: the bound needs the push through the surface; a torque on every particle spins a body up unstrained, which is why Grøn's strain had no α in it. A one-particle push makes the peak grow as αR³, not αR².
+- A throwaway 1D chain (100 and 400 particles) matched routes B and C to 0.2 % and route A as a bound, twice loose; a step force rang to 1.27–1.50 times the continuum peak, a lattice effect, so simulation 7 needs smooth pushes.
+- Korn's inequality, which the causal route needs in 2D, holds only for the mean square, and no constant for a disc was found.
+- Found on the way: numpy is in the user's own site-packages, which `python -I` switches off, so the project's `-I` rule will break the first simulation; raised with the user.
+
 ### `sources-checked` (Dec 6 2026)
 
 - Three parallel searches (Trachenko et al., the causal limit, measured sound speeds), then the key quotes checked on their own pages. Notes in `docs/research/SOUND_SPEED.md`.
