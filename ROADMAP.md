@@ -1,0 +1,99 @@
+# Roadmap
+
+Rotation from deformation: simulations showing that rigid-body rotation is what's left once deformation has settled. A push reaches the far side of a body only as a wave at the sound speed; steady rotation needs no deformation, but every change of rotation does. Python first, then ported to Caracal.
+
+Each phase ends with a **milestone**: a figure or a test you can look at. A phase is done when its milestone works, has tests, and the user has looked at it. Each phase closes with the `docs-review` skill.
+
+Each step is one short line: what it builds, its branch names (for `git log`) and the doc holding its plan. The physics as decided: [docs/THEORY.md](docs/THEORY.md); the user's first brief: [project.md](project.md).
+
+**Principles**
+- Honest physics: each figure shows the prediction and the measurement, both labelled; nothing tuned until it "comes out".
+- Angular momentum is never faked: central bonds, central damping, an integrator that keeps L.
+- Each simulation builds on the one before, and Newton's rigid body is shown as a limit, never as a separate case.
+- Caracal-ready: plain functions on arrays, every number also written to CSV.
+- Measure before optimising.
+
+**Status:** phase 0, setup, is current.
+
+---
+
+## Through every phase
+
+- **Each simulation:** a short script in `sims/`, a README section (what it shows and why first, then how), its figures and CSVs in `out/`.
+- **Derived and measured, side by side:** a table in the README grows with each simulation: the prediction, its formula, what came out.
+- **Tests first:** each check in `project.md` ("Checks") becomes a test before the code it guards.
+- Each phase gets its detailed steps when it starts.
+
+## Phase 0: Setup ← current
+
+Milestone: the suite passes, and each check catches a planted bug.
+
+- [x] Repo, `.gitattributes` (LF), `.gitignore`, README, ROADMAP, CLAUDE.md in Caracal's sections: `repo-setup`
+- [x] Docs skeleton: `docs/INDEX.md`, `THEORY.md`, `BUILDLOG.md`, `MISTAKES.md`; rules `docs`, `working`, `tooling`, `physics`: `repo-setup`
+- [x] Skills from Caracal and ClowderOS (`add-test`, `compact-docs`, `docs-review`, `merge-branch`, `new-session`), `run-sim`: `repo-setup`
+- [x] Personal check in git's hooks, from Caracal: `repo-setup`
+- [x] Docs check from Caracal, its C++ checks left out: `repo-setup`
+- [x] Claude hooks: branch flow, roadmap line, heredocs, backups, low priority, docs reminders: `repo-setup`
+- [x] The suite's runner, `tools/run_tests.py`, at low priority: `repo-setup`
+- [ ] The repo on GitHub, private, `main` pushed (waits on the user's go)
+
+## Phase 1: Research and the derivation
+
+Milestone: `docs/THEORY.md` holds the derivation with sources, each prediction the simulations test with its formula, and the model the user chose.
+
+- [ ] Sources checked: Born rigidity, Herglotz–Noether, the sound-speed bound (Trachenko et al. 2020)
+- [ ] The triangular lattice: why central springs make it rigid; its sound speeds, derived
+- [ ] Velocity Verlet with dashpots: what stays exact for L when forces depend on velocity
+- [ ] Damping strength: wobble gone in a few crossing times; "settled" as a measurable threshold
+- [ ] The derivation written in `docs/THEORY.md`; the open choices decided by the user, one at a time
+
+## Phase 2: The shared core
+
+Milestone: in tests, L is kept to 1e-10 through a push, and a rigid rotation fed in stays rigid.
+
+- [ ] Lattices: the dumbbell and the triangular rod, bonds as index pairs
+- [ ] Forces: springs and dashpots along bonds, pure functions
+- [ ] Velocity Verlet, the impulse, a force over time
+- [ ] Measurements: centre of mass, P, L, I, best-fit slide and turn, the energy split
+- [ ] Output: CSV per run, figures off screen, animations (`.mp4`, `.gif` without ffmpeg)
+- [ ] The brief's checks as tests: P and L kept, L = J·d, rigid stays rigid, the time step halved
+
+## Phase 3: The dumbbell and the rod
+
+Milestone: the deformation wave seen crossing the rod, and ω settling at J·d / I.
+
+- [ ] Simulation 1, the dumbbell: L steps, ω wobbles and settles, no sideways force at first
+- [ ] Simulation 2, the rod: strain animation, L, ω, the energy split; the wave's arrival against v_s
+
+## Phase 4: The limit
+
+Milestone: the key figure: spin-up time falls as 1 / v_s while the final ω stays at J·d / I.
+
+- [ ] Simulation 3, the stiffness sweep: spin-up time and final ω against v_s, log-log
+- [ ] Simulation 4, where you push: ω zero through the centre, linear in the lever arm
+
+## Phase 5: When τ = Iα holds, and the wrong force law
+
+Milestone: the error of τ = Iα against T / t_force, its slope measured and reported.
+
+- [ ] Simulation 5, slow and fast forces: the error against T / t_force, its slope against the predicted 2
+- [ ] Simulation 6, the wrong force law: "copy the force" breaks L; its test asserts it does
+
+## Phase 6: The write-up
+
+Milestone: the README tells the whole story, figure by figure, in the user's voice.
+
+- [ ] README: the claim, the derivation in short, each figure, the derived-and-measured table
+- [ ] Docs review closes the project's Python part
+
+## Phase 7: The relativistic limit (stretch, only with the user's go)
+
+- [ ] Research first: a 1D relativistic chain, or the sound-speed bound against real materials' sound speeds
+- [ ] The user decides whether and how; no wave-speed clamp passed off as relativity
+
+## Phase 8: Port to Caracal
+
+Waits on Caracal's arrays (its phase 6) and plotting (its phase 8).
+
+- [ ] Each simulation rewritten in Caracal, its CSVs compared value by value with Python's
+- [ ] What the port finds missing or awkward in Caracal goes on Caracal's roadmap
