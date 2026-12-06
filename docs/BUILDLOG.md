@@ -14,6 +14,14 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 1: Research and the derivation
 
+### `triangular-lattice` (Dec 6 2026)
+
+- Derived in `docs/research/LATTICE.md`: rigid by counting (Maxwell, Laman, Henneberg's moves), λ = μ = √3k/4 from the spring energy, v_T = √(3/8), v_L = √(9/8), bar speed 1, in units of a√(k/m). The constants match Audoly et al. (2025), eq. (4.2).
+- Checked by a scratch numpy script, not kept: the speeds equal in seven directions to six digits; the fastest group velocity anywhere 1.06057, under v_L; the highest frequency √6.
+- Rigidity matrices of 40 × 6 patches: triangular 3 zero modes (rigid), square 46 (43 floppy).
+- The 40 × 6 strip's first bending mode is 0.01955 against 0.02151 from beam theory (9 %), its stretching 0.07846 against 0.07953. Its bending period, about 321, is about 9 pressure-wave crossings, so a sideways push spins the rod up through bending, not at v_L. Which speed counts went under "Still open" for the user.
+- The Audoly PDF came back from the fetch as raw bytes; `pdftotext` (with Git's MSYS tools) read it.
+
 ### `minimum-strain` (Dec 6 2026)
 
 - Three routes to the bound, in `docs/research/MINIMUM_STRAIN.md`: causality and momentum (the brief's ½, strict in 1D), the wave (Δv / v), the contact (a(t)ℓ / v², every instant, Reid's acceleration stress).

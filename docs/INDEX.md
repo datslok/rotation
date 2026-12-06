@@ -6,6 +6,7 @@
 | [research/PRIOR_WORK.md](research/PRIOR_WORK.md) | The prior work on spin-up and rigidity: Born, Herglotz–Noether, Ehrenfest, Grøn, the rigid rod; whether simulation 7's bound is known |
 | [research/SOUND_SPEED.md](research/SOUND_SPEED.md) | How fast a push can travel: the causal limit c, Trachenko's 36 km/s, real materials' sound speeds |
 | [research/MINIMUM_STRAIN.md](research/MINIMUM_STRAIN.md) | Simulation 7's bound derived three ways (causality, the wave, the contact), checked in a 1D chain |
+| [research/LATTICE.md](research/LATTICE.md) | The triangular lattice: why central springs make it rigid, its elastic constants and wave speeds, a thin strip's bending |
 | [BUILDLOG.md](BUILDLOG.md) | When each roadmap item was built, why, and what was measured |
 | [MISTAKES.md](MISTAKES.md) | Mistakes in Claude's work, each counted; at 3, a rule, skill or hook against it |
 | [architecture/testing.md](architecture/testing.md) | The suite's runner and how tests are written |

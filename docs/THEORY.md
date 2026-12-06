@@ -16,6 +16,14 @@ What the sources say, read Dec 6 2026: [research/PRIOR_WORK.md](research/PRIOR_W
 - **Not found in the sources checked:** the strain bound αR² / 2c² for every material, and α_max ≈ c² / R². The elastic treatments (Cavalleri 1968, McCrea 1971, Dewan & Beran 1959) solve steady rotation or assume the acceleration away; McCrea: setting a body in motion "cannot be investigated here".
 - **The swap of v_s for c rests on causality:** no signal outruns light, a requirement on every viable model of matter (Ellis et al. 2007), and the argument needs only the first signal. Trachenko et al.'s 36 km/s is an order-of-magnitude scale for ordinary solids and liquids, not a law; real sound peaks at about 18 km/s, in diamond ([research/SOUND_SPEED.md](research/SOUND_SPEED.md)).
 
+## The lattice, derived
+
+From [research/LATTICE.md](research/LATTICE.md), Dec 6 2026, in units of a√(k/m):
+
+- **Rigid:** about 3 springs per particle against the 2 needed; a finite strip is rigid as it can be built one particle at a time, each tied by two springs not in line with it.
+- **Isotropic at long wavelengths,** with λ = μ = √3k/4: shear speed v_T = √(3/8) ≈ 0.612, pressure speed v_L = √(9/8) ≈ 1.061. No wave travels faster than v_L, so v_L is the first signal's speed.
+- **A thin strip:** stretching travels at the bar speed 1; bending has no single speed, and a long bending wave is slow.
+
 ## Decided so far
 
 From the brief (the user's, Dec 6 2026), open to change, since the brief is a start and not a contract:
@@ -50,7 +58,7 @@ Each waits for its phase-1 research, then the user's choice:
 - **Verlet with dashpots:** a velocity-dependent force makes plain velocity Verlet implicit; how to step it so L stays exact *(from memory: central pair forces keep L in any scheme that applies them in equal and opposite pairs; to check)*.
 - **How strong the damping is,** so the wobble dies in a few crossing times without hiding the wave.
 - **What "settled" means:** a threshold on the wobble's energy, measurable in every simulation.
-- **The triangular lattice's sound speeds,** longitudinal and shear: derived, not guessed.
+- **Which wave sets the rod's times** ([research/LATTICE.md](research/LATTICE.md)): a sideways push is mostly bending, which has no single speed and is slow in a thin rod. Simulation 2's "arrival" could mean the first motion above a threshold (at v_L) or the far end's turning peak (bending). Simulation 3's slope −1 holds either way; only its prefactor depends on the choice.
 - **Breaking bonds** (simulation 7) change the model: the breaking strain ε_break, whether a broken bond stays broken, and whether it lives in the shared package or in simulation 7 alone.
 - **Which minimum-strain bound simulation 7 tests, and how it pushes** ([research/MINIMUM_STRAIN.md](research/MINIMUM_STRAIN.md)): the contact route (exact, textbook, shear speed) or the causal route (the brief's ½, the fastest wave, the one that carries over to c); a push on one particle (its peak grows as αR³) or spread over the rim (αR²). The bound needs the push to come through the surface: a torque on every particle spins a body up with no strain.
 - **Where the figures live:** committed in `out/`, or chosen ones copied into the docs.
