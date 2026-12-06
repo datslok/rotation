@@ -6,6 +6,12 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 3: The dumbbell and the rod
 
+### `dumbbell-readme` (Dec 6 2026)
+
+- The README's section on simulation 1, why first: L enters at the push; the far mass feels nothing at first; the spin is there at once, as the centre of mass moves; what wobbles is the spring breathing, so ω settles below the brief's J·d / I.
+- The overview table's row now says the spin settles a little below J·d / I, where it said "settles at J·d / I"; the units are stated once for every section.
+- The derived-and-measured table starts, one table for every simulation with a column naming it, as the roadmap's "a table in the README grows with each simulation" asks.
+
 ### `dumbbell-sim` (Dec 6 2026)
 
 - `sims/01_dumbbell.py`: J = 0.1 on the right mass at t = 2, c = 0.1, dt = 0.01; settled at t = 76.45, in about 2 s.

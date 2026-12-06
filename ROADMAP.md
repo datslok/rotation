@@ -70,11 +70,11 @@ Milestone ✔: in tests, L is kept to 1e-10 through a push, and a rigid rotation
 
 Milestone: the deformation wave seen crossing the rod, and ω settling at J·d / I.
 
-- [ ] Simulation 1, the dumbbell: L steps, ω wobbles and settles, no sideways force at first
+- [x] Simulation 1, the dumbbell: L steps, ω wobbles and settles, no sideways force at first
   - [x] The plan: J = 0.1, two ω lines (rest and settled shape), c = 0.1, in THEORY: `dumbbell-plan`
   - [x] Predictions in `rotation/predict.py`, tested first: settled shape, the far force's t³ and t²: `dumbbell-predict`
   - [x] `sims/01_dumbbell.py`: L, ω and the far force figures, its CSV, tests of the run: `dumbbell-sim` ([simulations](docs/architecture/simulations.md))
-  - [ ] README section and the derived-and-measured table's first row
+  - [x] README section and the derived-and-measured table's first rows: `dumbbell-readme`
 - [ ] Simulation 2, the rod: strain animation, L, ω, energy split; arrival vs v_L, spin-up vs bending (derived first)
 
 ## Phase 4: The limit
