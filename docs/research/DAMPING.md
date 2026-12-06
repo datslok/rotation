@@ -9,7 +9,7 @@ Research for phase 1's sixth step (`ROADMAP.md`, branch `damping-strength`). The
   - the bending wobble settles to 1e-3 of the energy put in within a few crossings only for c near 50.
 - **It isn't the rod's thin shape.** Squatter bodies narrow the gap but never close it (table below). Each crossing damps the slowest wobble by about (the front's spread / the body's size)², so a sharp front means slow settling for any shape.
 - **"Settled" can be one number for every run:** the wobble energy, meaning the total energy minus that of the best-fit rigid slide and turn, as a fraction of the energy the push put in.
-- **The user chose B** (Dec 6 2026, recorded in `THEORY.md`), as Claude recommended: c set by each simulation's purpose, weak (about 0.5) to show the wave, strong (about 50) for the settled state, printed on each figure.
+- **The user chose B** (Dec 6 2026, recorded in `THEORY.md`), as Claude recommended: c set by each simulation's purpose, weak (about 0.5) to show the wave, strong (about 50) for the settled state, printed on each figure. The user also chose "settled" as wobble energy below 1e-6 of the energy put in.
 
 ## Why bond dashpots are a viscous solid
 
