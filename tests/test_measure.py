@@ -12,7 +12,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from rotation import forces, integrator, lattice, measure  # noqa: E402
+from rotation import forces, integrator, lattice, measure, predict  # noqa: E402
 
 # Sums of a few hundred terms of size about 1 cancel to rounding.
 ROUNDING_TOLERANCE = 1e-12
@@ -115,7 +115,7 @@ class TheRigidFit(unittest.TestCase):
         J = np.array([0.0, 1.0])
         velocities = integrator.impulse(np.zeros_like(positions), masses, 0, J)
         lever = positions[0] - measure.centre_of_mass(positions, masses)
-        expected = (lever[0] * J[1] - lever[1] * J[0]) / measure.moment_of_inertia(positions, masses)
+        expected = predict.omega_from_impulse(lever, J, measure.moment_of_inertia(positions, masses))
         _, omega = measure.rigid_fit(positions, velocities, masses)
         far = lattice.last_columns(40, 6, 5)
         _, far_omega = measure.rigid_fit(positions[far], velocities[far], masses[far])

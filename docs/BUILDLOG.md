@@ -6,6 +6,13 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 3: The dumbbell and the rod
 
+### `dumbbell-predict` (Dec 6 2026)
+
+- New `rotation/predict.py`: J·d / I, the dumbbell's settled length and ω, the far mass's early force. J·d / I had two copies in the tests (`test_checks`, `test_measure`); both now call it.
+- The settled length by Newton's method rather than the quartic's closed form, which is long and loses digits to cancellation.
+- A first tolerance checked the force balance relative to the stretch, 0.005: a rounding of ℓ is worth 200 times more there, and it failed at 1.9e-14. Now checked against k ℓ (`docs/MISTAKES.md`).
+- Tests: 8. Plants caught, 7 of 7: ω's sign, the reduced mass as one mass, L not squared, Newton stopping after one step, the settled ω from the rest length, the sideways force as t², the along force without its half.
+
 ### `dumbbell-plan` (Dec 6 2026)
 
 - A scratch dumbbell (unit masses 1 apart, k = 1, dt = 0.01) showed ω = L / I already at J·d / I the instant of the push: nothing lies between the masses, and the centre of mass jumps by J/2. The brief's "ω wobbles, then settles at J·d / I" reads instead as the spring breathing, ω settling 0.98 % below at J = 0.1, 0.01 % at J = 0.01, as the spun dumbbell stretches.

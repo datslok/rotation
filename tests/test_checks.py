@@ -14,7 +14,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from rotation import forces, integrator, lattice, measure, modes  # noqa: E402
+from rotation import forces, integrator, lattice, measure, modes, predict  # noqa: E402
 
 # The brief's numbers.
 FINAL_OMEGA_TOLERANCE = 1e-3
@@ -47,7 +47,7 @@ def pushed_rod():
 
 def predicted_omega(positions, masses):
     lever = positions[0] - measure.centre_of_mass(positions, masses)
-    return (lever[0] * PUSH[1] - lever[1] * PUSH[0]) / measure.moment_of_inertia(positions, masses)
+    return predict.omega_from_impulse(lever, PUSH, measure.moment_of_inertia(positions, masses))
 
 
 # Steps until settled: the wobble energy below SETTLED_FRACTION of what the push put in, and staying below for half
