@@ -52,6 +52,32 @@ class TheImpulsesSpin(unittest.TestCase):
         self.assertLess(relative_difference(predict.omega_from_impulse(lever, J, I), L / I), 1e-15)
 
 
+class NewtonsRigidBody(unittest.TestCase):
+    # A rod pushed on a corner, moved as Newton's rigid body would: sliding at J / M, turning at J·d / I at once.
+    def setUp(self):
+        self.rest, self.masses, _ = lattice.triangular_rod(8, 3)
+        self.J = np.array([0.0, 0.1])
+        self.centre = measure.centre_of_mass(self.rest, self.masses)
+        self.omega = predict.omega_from_impulse(self.rest[0] - self.centre, self.J,
+                                                measure.moment_of_inertia(self.rest, self.masses))
+
+    def test_it_starts_at_rest_shape(self):
+        moved = predict.rigid_body_after_impulse(self.rest, self.masses, 0, self.J, 0.0)
+        self.assertLess(np.max(np.abs(moved - self.rest)), 1e-15)
+
+    def test_it_slides_at_J_over_M_and_turns_at_J_d_over_I(self):
+        t = 7.0
+        moved = predict.rigid_body_after_impulse(self.rest, self.masses, 0, self.J, t)
+        shift, angle = measure.best_fit_turn(self.rest, moved, self.masses)
+        self.assertLess(np.max(np.abs(shift - self.J / np.sum(self.masses) * t)), 1e-13)
+        self.assertLess(abs(angle - self.omega * t), 1e-13)
+
+    def test_it_keeps_every_distance(self):
+        moved = predict.rigid_body_after_impulse(self.rest, self.masses, 0, self.J, 30.0)
+        bonds = lattice.triangular_rod(8, 3)[2]
+        self.assertLess(np.max(np.abs(forces.bond_lengths(moved, bonds) - 1.0)), 1e-13)
+
+
 class TheDumbbellSettles(unittest.TestCase):
     def check_balance(self, L, masses, rest):
         length = predict.dumbbell_settled_length(L, masses, K, rest)

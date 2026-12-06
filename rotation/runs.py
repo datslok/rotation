@@ -1,0 +1,49 @@
+"""A body stepped from a given start, its positions and bond strains kept at regular times for drawing: what an
+animation needs, shared by every simulation that animates (docs/architecture/core.md).
+"""
+
+import importlib.util
+from pathlib import Path
+
+import numpy as np
+
+from rotation import forces, integrator, measure
+from rotation.progress import report_progress, start_progress
+
+SIMS = Path(__file__).resolve().parents[1] / "sims"
+
+
+# A simulation script as a module, so another script or a test can use its constants and functions. Its name starts
+# with a digit (01_dumbbell.py), which an import statement can't name, so it is loaded by path.
+def load_simulation(file_name):
+    spec = importlib.util.spec_from_file_location(Path(file_name).stem, SIMS / file_name)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+# Steps the body from its start until `until`, keeping the positions and every bond's strain each `every` time units.
+# The rest lengths come from the starting positions, so the body must start unstressed. No outside force acts: a push
+# goes into the starting velocities.
+def run_frames(positions, velocities, masses, bonds, k, c, dt, until, every, progress_label):
+    rest = forces.rest_lengths(positions, bonds)
+    groups = integrator.dashpot_groups(bonds)
+    spring = forces.spring_forces(positions, bonds, rest, k)
+    no_force = np.zeros_like(positions)
+    steps_per_frame = round(every / dt)
+    n_frames = round(until / every) + 1
+    frames = np.zeros((n_frames, len(positions), 2))
+    strains = np.zeros((n_frames, len(bonds)))
+    L = np.zeros(n_frames)
+    progress = start_progress(n_frames - 1)
+    for frame in range(n_frames):
+        frames[frame] = positions
+        strains[frame] = forces.bond_strain(positions, bonds, rest)
+        L[frame] = measure.angular_momentum(positions, velocities, masses)
+        report_progress(progress, frame, progress_label)
+        if frame == n_frames - 1:
+            break
+        for _ in range(steps_per_frame):
+            positions, velocities, spring = integrator.step(
+                positions, velocities, spring, masses, bonds, rest, k, c, dt, groups, no_force, no_force)
+    return {"times": np.arange(n_frames) * every, "frames": frames, "strains": strains, "L": L}

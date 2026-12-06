@@ -1,6 +1,6 @@
 # The simulations
 
-Covers: `sims/`, `tests/test_dumbbell.py`
+Covers: `sims/`, `tests/test_dumbbell.py`, `tests/test_wrong_force.py`
 
 Each simulation is a short script in `sims/`, numbered as in the brief, built on the shared package ([core.md](core.md)). What each one shows, and its results against the derivation, are in the README; the physics as decided is in [THEORY.md](../THEORY.md).
 
@@ -9,7 +9,7 @@ Each simulation is a short script in `sims/`, numbered as in the brief, built on
 - **Named constants at the top:** the body, the push, the damping, the time step, each with why it has that value. Nothing else in the script holds a number of the physics.
 - **`run()` returns a dict of arrays,** one per CSV column, with the predictions they are compared against. It does the stepping and nothing else, so a test calls it without writing files.
 - **`main()`** writes the CSV and the figures to `out/<simulation>/` (the README's figures also to docs/figures/), then prints predicted against measured in plain ASCII: the Windows console writes cp1252, which has no Greek letters.
-- **Tests load the script by path** (`importlib`), as a name starting with a digit can't be imported.
+- **Tests and other scripts load a script by path** (`runs.load_simulation`, through `importlib`), as a name starting with a digit can't be imported.
 - **Figures** use `output.new_figure` and the palette in `rotation/output.py`: measured solid, predicted dashed or dotted, the run's settings in grey under the plot. Where the two agree closely, the measured line goes underneath, wider, so the prediction shows on top.
 
 ## Simulation 1, the dumbbell
@@ -21,13 +21,23 @@ Each simulation is a short script in `sims/`, numbered as in the brief, built on
 
 ## Simulation 2, the rod
 
-`sims/02_rod.py`, so far its two animations ([THEORY.md](../THEORY.md), "Simulation 2 is animated twice"): the 40 × 6 rod pushed straight up on particle 0, the lower left corner, at c = 0.5, dt = 0.05, to t = 330, about one slowest bending period.
+`sims/02_rod.py`, so far its two animations ([SHOWING.md](../SHOWING.md), "Simulation 2 is animated twice"): the 40 × 6 rod pushed straight up on particle 0, the lower left corner, at c = 0.5, dt = 0.05, to t = 330, about one slowest bending period.
 
-- **`run_wave(J, c, until, every, label)`** keeps the positions and every bond's strain once per time unit.
+- **`run_wave(J, c, until, every, label)`** pushes the corner and hands the stepping to `runs.run_frames`.
 - **`animate`** draws the bonds coloured by their true strain on a fixed blue–grey–red scale, ending at the 99.5 % quantile of the strain over the whole run, so the corner's first jolt doesn't wash out the wave. A dotted line marks the first signal, v_L·t from the pushed end. Six frames are saved as PNGs to check by eye.
 - **Two runs:** J = 0.01 drawn 100× larger, and J = 1 at true scale. The factor is their ratio, so a linear body would look the same in both: what differs is the nonlinearity.
 - **About 1.5 minutes** in the visible window (`python -I tools/visible_run.py --timeout 300 sims/02_rod.py`), most of it drawing the 662 frames. The animations stay in `out/02_rod/` until the README's way of showing them is chosen.
 
+## Simulation 6, the wrong force law: three universes
+
+`sims/06_wrong_force.py`, so far its animation ([SHOWING.md](../SHOWING.md), "three universes"): simulation 2's rod, hard push (J = 1, true scale), damping and clock, under three sets of laws stacked in one animation, each panel titled with its laws and reading out its angular momentum against the push's J·d.
+
+- **It uses simulation 2's script** (`runs.load_simulation("02_rod.py")`) for the constants, the run and the drawing helpers, so the first panel is that run and nothing is copied.
+- **Ours:** `rod.run_wave`. **Newton's ideal rigid body:** `predict.rigid_body_after_impulse` at each frame's time, an idealisation drawn for comparison. **The invented law:** `share_the_push`, Δv = J / M on every particle, then the same integrator, whose springs never stretch. The invented law lives in this script only.
+- **About 1.3 minutes** in the visible window (`python -I tools/visible_run.py --timeout 300 sims/06_wrong_force.py`); four frames saved as PNGs.
+
 ## Tests
+
+`tests/test_wrong_force.py`: the shared push keeps momentum to rounding, moves every particle together, and breaks angular momentum on purpose (L zero where real laws give J·d), as the brief asks of simulation 6's test. Plants caught: the push copied whole (momentum broken too), the push given to one particle (the real law).
 
 `tests/test_dumbbell.py` runs the script's `run()` once: L zero before the push and J·d after it to 1e-10; L equal to J ℓ / 2 by hand; it settles; the final ω within 1e-5 of the settled shape's, a bound derived in the test from the settled line (the breathing left at 1e-9 of the push's energy moves ω by at most 6.3e-6), and far from the rest shape's. Plants caught: the far mass pushed, a global drag on velocities, ω from the rest shape's I, no wait before "settled", a line it never gets under.

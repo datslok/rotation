@@ -1,25 +1,20 @@
 """Simulation 1, the dumbbell (sims/01_dumbbell.py): L steps at the push and stays, the breathing settles, and ω
-ends at the settled, stretched shape's L / I (docs/THEORY.md, simulation 1).
+ends at the settled, stretched shape's L / I (docs/SHOWING.md, simulation 1).
 
 Run from the repo root: nice -n 10 .venv/Scripts/python -I -B tests/test_dumbbell.py
 """
 
-import importlib.util
 import sys
 import unittest
 from pathlib import Path
 
 import numpy as np
 
-REPO = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from rotation import predict  # noqa: E402
+from rotation import predict, runs  # noqa: E402
 
-# A script's name can't start with a digit in an import, so it is loaded by path.
-_spec = importlib.util.spec_from_file_location("dumbbell_sim", REPO / "sims" / "01_dumbbell.py")
-dumbbell_sim = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(dumbbell_sim)
+dumbbell_sim = runs.load_simulation("01_dumbbell.py")
 
 # The brief's precision for L.
 L_TOLERANCE = 1e-10

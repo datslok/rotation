@@ -12,6 +12,16 @@ When each roadmap item was built, why, what was measured, and what was tried and
 - Found: relativity's rigid solid is elastic, its longitudinal sound at c (Natário 2019); linearised, relativistic elasticity is Navier–Cauchy (its Eq. 76), so our lattice with v_L = c is the most rigid body relativity allows, to first order. A rigid body refusing to turn can't be simulated: Herglotz–Noether says no such motion exists.
 - Dropped: particles with light-delayed springs, which lose energy without a field (Clark, Franklin & Mann 2012); a full nonlinear relativistic solver, a research code, not seconds-cheap.
 
+## Phase 5: When τ = Iα holds, and the wrong force law (simulation 6 started early)
+
+### `three-universes` (Dec 6 2026)
+
+- The user asked to see a non-rigid body turn and a rigid one not, inventing laws if need be; they chose three universes in one animation, the invented push shared evenly so only angular momentum breaks (`docs/THEORY.md`).
+- Seen at t = 150: our rod bent and turning clockwise, L = −19.750; Newton's turned the same way, unbent, L = −19.750; the invented one slid up 0.6 spacings, unturned, L = −0.000, against the push's J·d = −19.750.
+- The stepping loop moved from simulation 2 to `rotation/runs.py` (`run_frames`, now also keeping L), and the loader of scripts by path to `runs.load_simulation`, replacing two copies in the tests; simulation 6 takes simulation 2's constants and helpers through it.
+- L in `run_frames` was added before its test, the wrong order; the test followed, and its plant was caught.
+- Tests: 9 new. Plants caught, 6 of 6: L not kept, a frame off its time, Newton's body not sliding or turning the wrong way, the push copied whole, the push on one particle.
+
 ## Phase 3: The dumbbell and the rod
 
 ### `rod-animation` (Dec 6 2026)

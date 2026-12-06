@@ -95,6 +95,7 @@ Milestone: the error of τ = Iα against T / t_force, its slope measured and rep
 
 - [ ] Simulation 5, slow and fast forces: the error against T / t_force, its slope against the predicted 2
 - [ ] Simulation 6, the wrong force law: "copy the force" breaks L; its test asserts it does
+  - [x] Three universes, one animation (brought forward): the lattice, Newton's rigid body, the shared push: `three-universes`
 
 ## Phase 6: The least a body must bend to start turning
 
