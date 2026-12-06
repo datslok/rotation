@@ -10,11 +10,11 @@ Same workflow as the user's Caracal and ClowderOS (local paths: `CLAUDE.local.md
 
 | Command | Does |
 |---|---|
-| `python -I tools/run_tests.py` | The whole suite and the docs check, at low priority (`docs/architecture/testing.md`) |
-| `nice -n 10 python -I sims/<file>.py` | One simulation (`run-sim` skill); figures, animations and CSVs go to `out/` |
+| `.venv/Scripts/python -I tools/run_tests.py` | Every test, then the docs check, at low priority (`docs/architecture/testing.md`) |
+| `nice -n 10 .venv/Scripts/python -I sims/<file>.py` | One simulation (`run-sim` skill); figures, animations and CSVs go to `out/` |
 | `python -I tools/docs_check.py` | The docs check alone; `--report` for the end-of-phase warnings |
 
-Once per clone: `git config core.hooksPath tools/githooks` (`docs/architecture/personal-check.md`).
+What imports numpy or matplotlib runs on the project's own Python, `.venv/Scripts/python`; the tools use only the standard library and run on plain `python`. Once per clone: `git config core.hooksPath tools/githooks` (`docs/architecture/personal-check.md`), and the `.venv` made from `requirements.txt` (`docs/architecture/testing.md`).
 
 ## Hard rules
 
@@ -30,7 +30,7 @@ Once per clone: `git config core.hooksPath tools/githooks` (`docs/architecture/p
 9. **No personal information in the repo** (emails, home paths, usernames), so it can go public. Git's hooks check every commit (`docs/architecture/personal-check.md`).
 10. **Deterministic:** the same script gives the same numbers in the same order, so a Caracal run can be compared value by value. Random starts only from a fixed seed.
 11. **IMPORTANT: close every program you start, in the same step:** every run has a timeout; no turn ends with one running. Matplotlib draws off screen (`Agg`); a window only when the user asks. Simulations and tests run at low priority (`nice -n 10`; a hook checks), so the user's calls and games keep the CPU.
-12. **Outside code: numpy and matplotlib only,** with ffmpeg for `.mp4` (a `.gif` when it's missing). Anything else needs the user's go and is added here.
+12. **Outside code: numpy and matplotlib only,** with ffmpeg for `.mp4` (a `.gif` when it's missing), pinned in `requirements.txt` and installed in the project's `.venv` (the user's choice, Dec 6 2026). Anything else needs the user's go and is added here.
 
 ## Conventions for the Python
 

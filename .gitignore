@@ -3,3 +3,6 @@ __pycache__/
 CLAUDE.local.md
 # Editor settings: each person's own.
 .vscode/
+
+# The project's own Python (requirements.txt): made per clone.
+.venv/

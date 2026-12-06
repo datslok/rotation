@@ -1,0 +1,16 @@
+# The project's Python packages, every version pinned so each run gives the same numbers (CLAUDE.md rules 10, 12).
+# Made with Python 3.13. Install into the project's own .venv (docs/architecture/testing.md):
+#   python -m venv .venv
+#   .venv/Scripts/python -m pip install -r requirements.txt
+# numpy and matplotlib are the two chosen; the rest are what they need.
+numpy==2.5.5
+matplotlib==3.11.2
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+packaging==26.4
+pillow==13.0.0
+pyparsing==3.3.3
+python-dateutil==4.0.0
+tzdata==2026.6

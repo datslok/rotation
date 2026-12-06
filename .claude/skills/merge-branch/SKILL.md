@@ -8,7 +8,7 @@ description: Use when a feature branch is finished and is to be merged into main
 CLAUDE.md rule 8 in short: one branch a roadmap item, merged into `main` with `--no-ff`, pushed, then deleted. Commits are the user's only.
 
 1. **No need to ask:** finished work, a roadmap item or not (docs, a session's end), is merged as soon as it is finished, every step below without asking.
-2. **Finished means:** the whole suite (`python -I tools/run_tests.py`) passed after its last change, every file committed, its `ROADMAP.md` line ticked and its `docs/BUILDLOG.md` entry in.
+2. **Finished means:** the whole suite (`.venv/Scripts/python -I tools/run_tests.py`) passed after its last change, every file committed, its `ROADMAP.md` line ticked and its `docs/BUILDLOG.md` entry in.
 3. **Merge:** `git checkout main` as its own call (the Bash hook reads the branch before the line runs, so it would judge the merge as on the feature branch), then `git merge --no-ff <branch> -m "Merge <branch>: <what it brings, one line>"`.
 4. **Test on `main` only if it moved:** `git diff --quiet <branch> main` succeeding means the merge holds the branch's files exactly, so a run would repeat the branch's; skip it. Otherwise run the whole suite on `main`; a failure is fixed on a new branch, never by a commit on `main`.
 5. **Push:** `git push origin main`, once the repo has a remote (`git remote` prints `origin`); until then, say so.

@@ -129,14 +129,15 @@ class LowPriority(unittest.TestCase):
     def test_low_priority_runs_pass(self):
         for line in ["nice -n 10 python -I sims/02_rod.py", "timeout 600 nice -n 10 python -m unittest discover",
                      "nice -n 10 python -I -B tests/test_lattice.py", "python -I tools/run_tests.py",
-                     "nice -10 py sims\\01_dumbbell.py"]:
+                     "nice -10 py sims\\01_dumbbell.py", "nice -n 10 .venv/Scripts/python -I sims/02_rod.py"]:
             self.assertIsNone(claude_hooks.normal_priority_run(line), line)
 
     # The same at normal priority is blocked, however Python is named or wrapped.
     def test_normal_priority_runs_are_blocked(self):
         for line in ["python -I sims/02_rod.py", "timeout 600 python sims/02_rod.py",
                      "export MPLBACKEND=Agg && python3 tests/test_lattice.py", "python -m unittest discover -s tests",
-                     '& "C:\\Python313\\python.exe" sims\\01_dumbbell.py',
+                     '& "C:\\Python313\\python.exe" sims\\01_dumbbell.py', ".venv/Scripts/python -I sims/02_rod.py",
+                     ".venv\\Scripts\\python.exe -I -B tests/test_lattice.py",
                      "python -c \"exec(open('sims/02_rod.py').read())\""]:
             self.assertIsNotNone(claude_hooks.normal_priority_run(line), line)
 

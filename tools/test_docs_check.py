@@ -139,7 +139,7 @@ class Paths(RepoTest):
     # Placeholders, wildcards, commands, flags, Windows paths, links, generated output and other names are not paths.
     def test_things_that_are_not_repo_paths_are_skipped(self):
         spans = ["docs/<name>.md", "*.md", "-B", "python -I tools/x.py", r"E:\Code", "https://a.org/b",
-                 "out/02_rod/omega.csv", "out/", "omega.csv", ".gitattributes", "np.cross",
+                 "out/02_rod/omega.csv", "out/", ".venv/Scripts/python", "omega.csv", ".gitattributes", "np.cross",
                  "~/.rotation-private.txt", "//", "/", "a/b=1"]
         root = self.repo({"CLAUDE.md": " ".join(f"`{span}`" for span in spans) + "\n"})
         self.assertEqual(docs_check.check_paths(root), [])
