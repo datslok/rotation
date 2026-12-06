@@ -80,6 +80,8 @@ Each is derived here, then measured; the README reports both, even when they dis
 
 ## Still open
 
+- **The spin-up time's definition, reopened** (Dec 6 2026, [research/SPIN_UP.md](research/SPIN_UP.md)): the far end's ω doesn't ramp up to J·d / I, it whips at up to 30 times it either way, so "first reaches" is a crossing inside the whip, fragile and moving with c (44 at c = 0, 48 at 0.5, 90 at 5). The user chooses a new definition before simulation 2.
+
 - **Facts from memory not yet checked,** none of them behind a prediction yet: a lattice's response before the front arrives falling off faster than exponentially, which route A of the minimum strain needs ([research/MINIMUM_STRAIN.md](research/MINIMUM_STRAIN.md)), so it is checked before simulation 7; short bending waves levelling off near the shear speed (Timoshenko, [research/LATTICE.md](research/LATTICE.md)); bond dashpots as a "Kelvin–Voigt" solid, by that name, and any local damping that keeps L acting as a viscosity, as in DPD ([research/DAMPING.md](research/DAMPING.md)); "order reduction" as the name for a split step losing its order when one part is stiff, which the measured ratios at c = 50 show ([research/INTEGRATOR.md](research/INTEGRATOR.md)).
 
 The next two belong to simulation 7 and wait for phase 6, when the user chooses with the simulation in view:

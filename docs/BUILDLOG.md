@@ -6,6 +6,12 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 3: The dumbbell and the rod
 
+### `spin-up-research` (Dec 6 2026)
+
+- Deriving THEORY's "fixed fraction of the bending period" from the 40 × 6 rod's modes showed the far end's ω whipping at up to 30 times J·d / I, so "first reaches" is a crossing inside the whip: 0.136 of the bending period, fragile (the curve peaks at 0.999 just before), and moving with c. The definition is reopened for the user ([SPIN_UP](research/SPIN_UP.md)).
+- Derived on the way: an end push gives the rigid motion 4m / M of its energy, 1.6 % for a corner; checked against the modes to 5 %.
+- The settling time at c = 5 and 50 on the 40 × 6 rod, also planned before simulation 2, waits for the new definition, which may need it.
+
 ### `dumbbell-readme` (Dec 6 2026)
 
 - The README's section on simulation 1, why first: L enters at the push; the far mass feels nothing at first; the spin is there at once, as the centre of mass moves; what wobbles is the spring breathing, so ω settles below the brief's J·d / I.

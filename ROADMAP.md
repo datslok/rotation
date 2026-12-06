@@ -75,6 +75,7 @@ Milestone: the deformation wave seen crossing the rod, and ω settling at J·d /
   - [x] Predictions in `rotation/predict.py`, tested first: settled shape, the far force's t³ and t²: `dumbbell-predict`
   - [x] `sims/01_dumbbell.py`: L, ω and the far force figures, its CSV, tests of the run: `dumbbell-sim` ([simulations](docs/architecture/simulations.md))
   - [x] README section and the derived-and-measured table's first rows: `dumbbell-readme`
+- [x] The far end's spin-up derived from the modes: a whip, not a ramp: `spin-up-research` ([SPIN_UP](docs/research/SPIN_UP.md))
 - [ ] Simulation 2, the rod: strain animation, L, ω, energy split; arrival vs v_L, spin-up vs bending (derived first)
 
 ## Phase 4: The limit
