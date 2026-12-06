@@ -6,6 +6,16 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 3: The dumbbell and the rod
 
+### `dumbbell-sim` (Dec 6 2026)
+
+- `sims/01_dumbbell.py`: J = 0.1 on the right mass at t = 2, c = 0.1, dt = 0.01; settled at t = 76.45, in about 2 s.
+- Measured against predicted: L 0.050000000000000003 against J·d the same, drifting 1.6e-14; final ω 0.09902213565, −0.978 % from the rest shape's 0.1 and +2.7e-6 from the settled shape's 0.09902187053; the far mass's force exactly 0 at the push, both laws to every digit printed at t − 2 = 0.01, 0.8 % low at 0.1, 21 % low at 1, where the bond has swung.
+- The final ω's tolerance, 1e-5, was derived before the test used it: the breathing left at the settled line moves ω by at most 6.3e-6.
+- The settled line, 1e-9, moved from `tests/test_checks.py` to `measure.SETTLED_FRACTION`, so the run and the test share it; the figures' colours and styles went into `rotation/output.py` for every simulation.
+- Figures fixed after looking: the settings note sat on the x label (now the figure's own x label); the L prediction hid under the measured line (now on top, the measured line wider underneath); the direct labels crossed their lines.
+- Two crashes of mine (`docs/MISTAKES.md`): the test's shared result named `run`, hiding unittest's method; ω printed to a cp1252 console.
+- Tests: 4. Plants caught, 5 of 5: the far mass pushed, a global drag, ω from the rest shape's I, no wait before settled, a line never reached.
+
 ### `dumbbell-predict` (Dec 6 2026)
 
 - New `rotation/predict.py`: J·d / I, the dumbbell's settled length and ω, the far mass's early force. J·d / I had two copies in the tests (`test_checks`, `test_measure`); both now call it.

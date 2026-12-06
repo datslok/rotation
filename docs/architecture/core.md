@@ -47,7 +47,7 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 - **`rigid_fit(positions, velocities, masses)` returns V and ω:** the least-squares slide and turn, weighted by mass, which works out to V = P / M and ω = L / I exactly, so no solver is needed. That is why the whole body's ω is L / I at every instant, and why the spin-up time uses the far end's ω instead ([THEORY.md](../THEORY.md)).
 - **`lattice.last_columns(n_along, n_across, n_columns)`:** the far end's patch, the particles of a rod's last columns in index order; 5 columns for the spin-up time.
 - **The energies:** `kinetic_energy`; `spring_energy`, ½k(ℓ − ℓ₀)² over the bonds; `rigid_energy`, ½MV² + ½Iω² from the fit; `wobble_energy`, the kinetic energy minus the rigid part. The springs' energy is left out of the wobble on purpose: a spinning body's steady stretch never decays.
-- **`time_below_line(below_since, t, wobble, line)`:** the clock for "settled" ([THEORY.md](../THEORY.md)): the time the wobble went below the line and stayed below, or None while above. A run carries it from check to check and has settled once it is half the slowest period old, so a single dip, as kinetic energy swaps with the springs', doesn't count.
+- **`time_below_line(below_since, t, wobble, line)`:** the clock for "settled" ([THEORY.md](../THEORY.md)): the time the wobble went below the line and stayed below, or None while above. A run carries it from check to check and has settled once it is half the slowest period old, so a single dip, as kinetic energy swaps with the springs', doesn't count. The line's fraction, 1e-9, is `SETTLED_FRACTION`, in one place for every run and test.
 
 ## The modes
 
@@ -74,6 +74,7 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 - **`run_folder(simulation)`:** makes `out/<simulation>/`.
 - **`save_figure(figure, simulation, name, for_readme=False)`:** a PNG in the run folder, copied to docs/figures/ when `for_readme`; the figure is closed after, so a long run doesn't pile them up.
 - **`save_animation(movie, figure, simulation, name, fps, for_readme=False)`:** `.mp4` through ffmpeg when matplotlib finds it on `PATH`, else `.gif` through Pillow (`animation_writer` makes the choice, so a test can take the fallback).
+- **The figures' look, in one place:** `SERIES`, the first colours of a validated colour-blind-safe palette in its fixed order (a series keeps its slot in every figure), grey text and grid, and the styles for measured (solid) and predicted (dashed) lines. `new_figure()` gives one plot with quiet axes; `add_settings_note(figure, text)` puts the run's settings in grey under it, as the figure's own x label so the layout makes room.
 - **Every function takes the folders as arguments,** defaulting to the repo's own, so tests write to a temporary folder only.
 
 ## Tests

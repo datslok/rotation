@@ -22,6 +22,38 @@ README_FIGURES = REPO_ROOT / "docs" / "figures"
 NUMBER_FORMAT = ".17g"
 
 
+# The figures' colours, from a validated colour-blind-safe palette, in its fixed order: a series keeps its slot in
+# every figure. Text and axes stay grey, so colour only ever says which series.
+SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600"]
+TEXT = "#191919"
+TEXT_SECONDARY = "#666666"
+GRID = "#e5e5e5"
+FIGURE_SIZE = (8.0, 4.5)
+FIGURE_DPI = 150
+# Measured lines are solid, predicted ones dashed, the same in every figure.
+MEASURED_STYLE = {"linestyle": "-", "linewidth": 1.6}
+PREDICTED_STYLE = {"linestyle": "--", "linewidth": 1.6}
+
+
+# A figure with one plot, quiet axes: a light grid behind, no box on the top and right.
+def new_figure():
+    figure, axes = pyplot.subplots(figsize=FIGURE_SIZE, dpi=FIGURE_DPI, layout="constrained")
+    axes.grid(True, color=GRID, linewidth=0.8)
+    axes.set_axisbelow(True)
+    for side in ("top", "right"):
+        axes.spines[side].set_visible(False)
+    for side in ("left", "bottom"):
+        axes.spines[side].set_color(TEXT_SECONDARY)
+    axes.tick_params(colors=TEXT_SECONDARY, labelcolor=TEXT)
+    return figure, axes
+
+
+# The run's settings in small grey text under the plot, so a figure always says how it was made. As the figure's
+# own x label, the layout makes room for it below the axes' label.
+def add_settings_note(figure, text):
+    figure.supxlabel(text, x=0.01, ha="left", color=TEXT_SECONDARY, fontsize=8)
+
+
 def run_folder(simulation, out_root=OUT):
     folder = Path(out_root) / simulation
     folder.mkdir(parents=True, exist_ok=True)
