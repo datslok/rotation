@@ -6,6 +6,13 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 2: The shared core
 
+### `output` (Dec 6 2026)
+
+- `rotation/output.py`: CSVs with a name and unit per column, figures off screen, animations as `.mp4` with ffmpeg (found here, 9.0.2 from winget) or `.gif` through Pillow. README figures are copied to docs/figures/.
+- Numbers in `%.17g`, not Python's shortest exact form: both read back exactly, but `%.17g` is what C's printf, and so Caracal, writes too.
+- Every function takes its folders as arguments, so the tests write only into a temporary folder.
+- Tests: 11, in 0.5 s. Plants caught: 6 digits in place of 17, the unit left out of the header, the fallback picking `.mp4`, no copy for the README, the figure left open.
+
 ### `measurements` (Dec 6 2026)
 
 - `rotation/measure.py`: centre of mass, P, L and I about it, the best-fit slide and turn, and the energies (kinetic, spring, rigid, wobble). `lattice.last_columns` gives the far end's patch. The fit is in closed form, V = P / M and ω = L / I, checked against numpy's general least squares.

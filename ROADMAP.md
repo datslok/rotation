@@ -62,7 +62,7 @@ Milestone: in tests, L is kept to 1e-10 through a push, and a rigid rotation fed
 - [x] Forces: springs and dashpots along bonds, pure functions: `forces` ([core](docs/architecture/core.md))
 - [x] Velocity Verlet, the impulse, a force over time: `integrator` ([core](docs/architecture/core.md))
 - [x] Measurements: centre of mass, P, L, I, best-fit slide and turn, the energy split: `measurements` ([core](docs/architecture/core.md))
-- [ ] Output: CSV per run, figures off screen, animations (`.mp4`, `.gif` without ffmpeg)
+- [x] Output: CSV per run, figures off screen, animations (`.mp4`, `.gif` without ffmpeg): `output` ([core](docs/architecture/core.md))
 - [ ] The brief's checks as tests: P and L kept, L = J·d, rigid stays rigid, the time step halved
 
 ## Phase 3: The dumbbell and the rod
