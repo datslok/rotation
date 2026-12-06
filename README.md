@@ -14,7 +14,7 @@ This project shows, with simulations, that rigid-body rotation is what's left on
 
 ## The simulations
 
-A 2D body made of particles joined by springs that push or pull only along the line between them, with damping inside the bonds. Six simulations, each building on the one before:
+A 2D body made of particles joined by springs that push or pull only along the line between them, with damping inside the bonds. Seven simulations, each building on the one before:
 
 | # | Simulation | What it shows |
 |---|---|---|
@@ -24,6 +24,7 @@ A 2D body made of particles joined by springs that push or pull only along the l
 | 4 | Where you push | Through the centre it slides; off centre ω grows with the lever arm |
 | 5 | Slow and fast forces | τ = Iα is exact for slow forces and fails where deformation matters |
 | 6 | The wrong force law | A rule that "copies the force" across the body creates angular momentum out of nothing |
+| 7 | The least a body must bend | Spinning up faster needs more strain, with a floor set by the sound speed, and a limit where bonds break |
 
 None are built yet. The work order is in [ROADMAP.md](ROADMAP.md), the physics in [docs/THEORY.md](docs/THEORY.md).
 

@@ -62,8 +62,29 @@ The tempting rule "when particle A is pushed, particle B instantly feels the sam
 - Show that it creates or destroys angular momentum out of nothing (L is not conserved).
 - Point made: it's the *direction* of internal forces that allows rotation, not their speed. A non-central "copy the force" rule is what would forbid rotation, and it breaks angular momentum conservation to do it.
 
+### 7. The least a body must bend to start turning
+The causality argument behind the claim, tested in the lattice with the sound speed v_s in the role of c.
+
+During the first crossing time R / v_s, the pushed side accelerates while the far side can't know yet. With angular acceleration α and size R, that predicts a **minimum peak strain of about αR² / (2 v_s²)**, whatever the details of the push. It also predicts a **maximum angular acceleration** before bonds stretch past a breaking strain ε_break: α_max ≈ 2 ε_break v_s² / R².
+
+- Spin the body up with smooth torques of different strengths and durations. Record the peak bond strain against αR² / v_s².
+- Check whether the measured peak strain stays above the predicted line (it's a lower bound, not an equality). Find the real prefactor by fitting; report it, don't force ½.
+- Add a breaking strain (bonds removed past ε_break) and find the α at which the body starts to break. Compare with α_max.
+- Why it matters: in the real world v_s ≤ c, so the same argument with c gives a material-independent lower bound on strain for starting rotation, and a maximum angular acceleration of roughly c² / R². That relativistic version is the part that might be new (see "What's known" below). This simulation is its Newtonian twin and checks the reasoning.
+
 ### Stretch goal: the relativistic limit
 Only if it can be done honestly. A Newtonian lattice can't show Born rigidity or the speed-of-light cap, so don't fake it with a clamp on the wave speed. Options worth researching first: a 1D relativistic chain, or simply a figure of the Trachenko bound against measured sound speeds of real materials. Ask before starting.
+
+## What's known and what might be new
+
+Checked on Dec 6 2026. Don't present anything below as a discovery without reading the sources first.
+
+- **Known:** a Born-rigid body can't be spun up from rest (Herglotz 1909, Noether 1909; Ehrenfest's paradox). Changing rotation needs deformation.
+- **Known:** the total strain at the rim once spinning is about v² / 2c², from length contraction along the rim (Ehrenfest 1909).
+- **Known:** the stretching of the rim *during* spin-up has been computed for particular acceleration programs: Grøn, *Foundations of Physics* 9, 353 (1979); Pascual-Sánchez et al., arXiv gr-qc/0312087.
+- **Known, related:** a rod accelerated in a straight line can't stay rigid beyond a ≈ c² / L (the Rindler horizon).
+- **Not found:** a general, material-independent *lower bound* on strain as a function of angular acceleration (about αR² / 2c²), and the maximum angular acceleration about c² / R² that follows. Possibly new, possibly in Grøn 1979 or the rigid-rod literature; read those before claiming it.
+- **Framing, not physics:** rotation as what deformation settles into, with τ = Iα derived as an effective theory, is standard continuum mechanics arranged in an unusual order. It's the point of the project as a showcase, not a claim of novelty.
 
 ## How to build it
 
@@ -100,7 +121,7 @@ rotation/
   project.md          this file
   README.md           what the project shows, one section per simulation, with the figures
   rotation/           shared code (lattice, forces, integrator, measurements)
-  sims/               01_dumbbell.py ... 06_wrong_force_law.py
+  sims/               01_dumbbell.py ... 07_minimum_strain.py
   tests/              unittest tests
   out/                figures and animations (generated, not hand-edited)
 ```
