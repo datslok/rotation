@@ -8,6 +8,7 @@ description: Use when running a simulation in sims/ (to make its figures, check 
 The physics rules: `.claude/rules/physics.md`. CLAUDE.md rules 5 (honest results) and 11 (close what you start, low priority).
 
 1. **Run it at low priority, with a timeout, off screen:** `timeout 600 nice -n 10 .venv/Scripts/python -I sims/<file>.py` in Bash. The script sets matplotlib's `Agg` backend itself; never `plt.show()` unless the user asks for a window.
+   - **More than a few seconds:** `python -I tools/visible_run.py [--timeout S] sims/<file>.py`, so the user watches it in a window. Its main loop calls `rotation.progress.report_progress` (`docs/architecture/visible-runs.md`).
 2. **Longer than about two minutes** (a sweep): ask the user first, then run it in the background and write docs meanwhile. A script that is always slow goes in the hook's `SLOW_SCRIPTS` (`docs/architecture/hooks.md`).
 3. **Check it finished:** its exit code, and that the files it promises exist in `out/<simulation>/` (figures, CSVs, the animation). Nothing it started is left running.
 4. **Look at each figure** with Read (PNG) before describing it: axes labelled with units, prediction and result both drawn and both in the legend, nothing clipped. Animations: read a frame or two saved beside them, not the `.mp4`.

@@ -56,7 +56,7 @@ Milestone: `docs/THEORY.md` holds the derivation with sources, each prediction t
 Milestone: in tests, L is kept to 1e-10 through a push, and a rigid rotation fed in stays rigid.
 
 - [x] The project's own Python: `.venv`, numpy and matplotlib pinned in `requirements.txt`: `project-venv`
-- [ ] Visible runs: a window with a progress bar for the suite, simulations and long checks, as in Caracal: `visible-runs`
+- [x] Visible runs: a window with a progress bar for the suite, simulations and long checks, as in Caracal: `visible-runs` ([visible-runs](docs/architecture/visible-runs.md))
 - [ ] Lattices: the dumbbell and the triangular rod, bonds as index pairs
 - [ ] Forces: springs and dashpots along bonds, pure functions
 - [ ] Velocity Verlet, the impulse, a force over time

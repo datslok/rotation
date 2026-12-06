@@ -13,6 +13,9 @@ TOOLS_FOLDER = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS_FOLDER))
 
 import run_tests  # noqa: E402
+from rotation import progress  # noqa: E402  (run_tests put the repo root on the path)
+
+IN_WINDOW = {progress.WINDOW_VARIABLE: "1"}
 
 PASSING = "import unittest\n\nclass A(unittest.TestCase):\n    def test_a(self):\n        self.assertTrue(True)\n"
 FAILING = "import unittest\n\nclass B(unittest.TestCase):\n    def test_b(self):\n        self.assertTrue(False)\n"
@@ -44,6 +47,25 @@ class RunningTests(unittest.TestCase):
     def test_missing_folders_are_skipped(self):
         root = self.repo({"tools/test_pass_four.py": PASSING})
         self.assertTrue(run_tests.run_tests(root, ("tests", "tools"), io.StringIO()))
+
+    # In a window, a bar line as each test starts, counting every folder's tests together, the last line full.
+    def test_in_a_window_a_bar_line_per_test(self):
+        root = self.repo({"tests/test_pass_five.py": PASSING, "tools/test_pass_six.py": PASSING + PASSING.replace(
+            "class A", "class C")})
+        bars = io.StringIO()
+        run_tests.run_tests(root, ("tests", "tools"), io.StringIO(), environ=IN_WINDOW, progress_stream=bars)
+        lines = bars.getvalue().splitlines()
+        self.assertEqual(len(lines), 4)
+        self.assertEqual([line.split()[2] for line in lines], ["0/3", "1/3", "2/3", "3/3"])
+        self.assertIn("test_a", lines[0])
+        self.assertIn("100%", lines[-1])
+
+    # Outside a window the bar stays away, so Claude's runs print only unittest's dots.
+    def test_no_bar_outside_a_window(self):
+        root = self.repo({"tests/test_pass_seven.py": PASSING})
+        bars = io.StringIO()
+        run_tests.run_tests(root, ("tests",), io.StringIO(), environ={}, progress_stream=bars)
+        self.assertEqual(bars.getvalue(), "")
 
     # The suite's folders are the ones the docs name.
     def test_the_suites_folders(self):

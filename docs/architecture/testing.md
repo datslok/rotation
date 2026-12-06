@@ -7,6 +7,7 @@ Every test is Python's `unittest`, so nothing outside numpy and matplotlib is ne
 | Command | Does |
 |---|---|
 | `.venv/Scripts/python -I tools/run_tests.py` | The whole suite: every `test_*.py` in `tests/`, `tools/` and `tools/hooks/`, then the docs check; `PASSED` or `FAILED` last, exit code 0 only if all passed |
+| `python -I tools/visible_run.py tools/run_tests.py` | The same in a window on the user's screen, a bar line per test (`docs/architecture/visible-runs.md`) |
 | `nice -n 10 .venv/Scripts/python -I -B tests/test_<topic>.py` | One test file while iterating |
 | `python -I tools/test_run_tests.py` | The runner's own tests |
 
@@ -31,7 +32,8 @@ A `test_*.py` file in these folders is run without being listed anywhere.
 - **Each folder on its own:** `unittest` discovery with the folder as its own top level, as the tools' tests import the tool beside them. A folder that doesn't exist yet is skipped. The repo root goes on the path, so `tests/` imports the `rotation` package.
 - **No bytecode caches** (`sys.dont_write_bytecode`): a planted bug of the same size written in the same second would look unchanged to them.
 - **The docs check last,** as the commit hook runs it, so a passing suite means a commit will pass too.
-- **On stdout only:** PowerShell 5.1 wraps a program's stderr in error records, which clutter the log.
+- **A bar line per test in the window:** in the window `tools/visible_run.py` opens, unittest's result shows a bar line on stderr as each test starts, counting every folder's tests together (`rotation/progress.py`). Elsewhere only unittest's dots.
+- **Results on stdout:** PowerShell 5.1 wraps a program's stderr in error records, which clutter the log. Only the window's bar uses stderr, so it stays out of the log.
 
 ## Tests
 
