@@ -32,4 +32,4 @@ The model is the user's (CLAUDE.md rule 1), recorded in `docs/THEORY.md`, which 
 - The shared package `rotation/` holds the physics: building lattices, forces, the integrator, centre of mass, L, I, the best-fit slide and turn, the energy split. Each simulation is a short script in `sims/` that uses it, numbered from 01 (the dumbbell) to 07 (the minimum strain).
 - Pure functions on arrays: positions and velocities `(N, 2)` float64, masses `(N,)`, bonds `(B, 2)` integer index pairs. No hidden state; parameters passed in, or named constants at the top of a script.
 - In 2D, the cross product of two vectors is the scalar `x1 * y2 - y1 * x2`; one helper computes it, used everywhere.
-- Every run writes its numbers to CSV in `out/<simulation>/`, one column per quantity with its name and unit in the header, so a Caracal run can be compared value by value.
+- Every run writes its numbers to CSV in `out/<simulation>/`, one column per quantity with its name and unit in the header, so a Caracal run can be compared value by value. `out/` is git-ignored; the figures the README shows are also written to docs/figures/, made by the first simulation (`docs/THEORY.md`).
