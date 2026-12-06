@@ -11,6 +11,7 @@
 | [BUILDLOG.md](BUILDLOG.md) | When each roadmap item was built, why, and what was measured |
 | [MISTAKES.md](MISTAKES.md) | Mistakes in Claude's work, each counted; at 3, a rule, skill or hook against it |
 | [architecture/testing.md](architecture/testing.md) | The suite's runner and how tests are written |
+| [architecture/visible-runs.md](architecture/visible-runs.md) | A run in a window of its own, with a progress bar, so the user can watch it |
 | [architecture/docs-check.md](architecture/docs-check.md) | The docs check: budgets, roadmap lines, paths, the index, coverage, repeats |
 | [architecture/personal-check.md](architecture/personal-check.md) | Git's hooks keeping personal details out of commits |
 | [architecture/hooks.md](architecture/hooks.md) | Claude Code's hooks: branch flow, the roadmap line, heredocs, backups, low priority, docs reminders |

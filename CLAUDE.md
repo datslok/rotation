@@ -12,6 +12,7 @@ Same workflow as the user's Caracal and ClowderOS (local paths: `CLAUDE.local.md
 |---|---|
 | `.venv/Scripts/python -I tools/run_tests.py` | Every test, then the docs check, at low priority (`docs/architecture/testing.md`) |
 | `nice -n 10 .venv/Scripts/python -I sims/<file>.py` | One simulation (`run-sim` skill); figures, animations and CSVs go to `out/` |
+| `python -I tools/visible_run.py <script> [args]` | Any run of more than a few seconds, in a window on the user's screen with a progress bar (`docs/architecture/visible-runs.md`) |
 | `python -I tools/docs_check.py` | The docs check alone; `--report` for the end-of-phase warnings |
 
 What imports numpy or matplotlib runs on the project's own Python, `.venv/Scripts/python`; the tools use only the standard library and run on plain `python`. Once per clone: `git config core.hooksPath tools/githooks` (`docs/architecture/personal-check.md`), and the `.venv` made from `requirements.txt` (`docs/architecture/testing.md`).

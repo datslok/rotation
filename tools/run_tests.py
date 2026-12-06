@@ -12,6 +12,10 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
+# The progress bar is shared with the simulations, in the rotation package (standard library only).
+sys.path.insert(0, str(REPO_ROOT))
+from rotation import progress  # noqa: E402
+
 # Each folder is discovered on its own, as its own top level: the tools' tests import the tool beside them.
 TEST_FOLDERS = ("tests", "tools", "tools/hooks")
 
@@ -30,19 +34,38 @@ def lower_priority():
         os.nice(NICE_INCREMENT)
 
 
+# unittest's result, which also shows a bar line as each test starts. A subclass, as unittest asks for: this tool
+# is not ported to Caracal, so its no-inheritance rule doesn't reach here.
+def result_class_with_bar(run, counter):
+    class ResultWithBar(unittest.TextTestResult):
+        def startTest(self, test):
+            progress.report_progress(run, counter[0], test.id())
+            counter[0] += 1
+            super().startTest(test)
+
+    return ResultWithBar
+
+
 # Runs every test_*.py in the folders below root; whether all passed. The repo root goes on the path, so tests import
-# the rotation package.
-def run_tests(root, folders, stream):
+# the rotation package. In the window tools/visible_run.py opens, a bar line on progress_stream as each test starts,
+# counting all folders' tests together.
+def run_tests(root, folders, stream, environ=os.environ, progress_stream=sys.stderr):
     sys.path.insert(0, str(root))
-    passed = True
+    suites = []
     for folder in folders:
         path = root / folder
-        if not path.is_dir():
-            continue
-        suite = unittest.defaultTestLoader.discover(str(path), pattern="test_*.py", top_level_dir=str(path))
+        if path.is_dir():
+            suites.append((folder, unittest.defaultTestLoader.discover(str(path), pattern="test_*.py",
+                                                                       top_level_dir=str(path))))
+    total = sum(suite.countTestCases() for _, suite in suites)
+    run = progress.start_progress(total, environ=environ, stream=progress_stream, interval=0.0)
+    counter = [0]
+    passed = True
+    for folder, suite in suites:
         print(f"== {folder}", file=stream, flush=True)
-        result = unittest.TextTestRunner(stream=stream, verbosity=1).run(suite)
-        passed = passed and result.wasSuccessful()
+        runner = unittest.TextTestRunner(stream=stream, verbosity=1, resultclass=result_class_with_bar(run, counter))
+        passed = runner.run(suite).wasSuccessful() and passed
+    progress.report_progress(run, total, "done")
     return passed
 
 

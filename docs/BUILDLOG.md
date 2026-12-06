@@ -6,6 +6,16 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 2: The shared core
 
+### `visible-runs` (Dec 6 2026)
+
+- The user asked to see what runs, as in their other projects' tests, after a scratch check ran minutes with nothing to watch. `tools/visible_run.py` opens a window of its own, below normal and without taking the keyboard, and runs any script there with a progress bar.
+- In Python, not PowerShell like Caracal's visible tests script: no quoting through `Start-Process`, the timeout enforced by the launcher itself, and its inside testable without opening a window.
+- The bar, `rotation/progress.py`, is shared by the suite (a line per test) and the simulations (a line a second). It shows only when the window's variable is set and goes to stderr, so Claude's own runs and the logs stay as they were.
+- `rotation/` starts here, with the bar alone; the physics joins it in the next phase-2 steps.
+- Tests: progress 9, the launcher 8, the runner 2 more. Ten plants caught; one missed at first (the last line not forced) until the test's last report came too soon after the one before.
+- The plant script crashed on a relative forward-slash path to Python and left a plant in place, restored from its backup; both in `docs/MISTAKES.md`.
+- Run for real: the whole suite in the window, its log back in Claude's shell. Whether it opened without taking the focus is for the user to see; the flag is tested, Windows' behaviour isn't.
+
 ### `project-venv` (Dec 6 2026)
 
 - This PC's numpy lives in the user's own site-packages, which `python -I` hides, so the first simulation would have failed. The user chose a project `.venv` over installing into the main Python, for pinned versions (rule 10) and nothing shared.
