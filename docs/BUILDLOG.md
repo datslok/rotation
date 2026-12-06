@@ -24,6 +24,14 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 1: Research and the derivation
 
+### `derivation` (Dec 6 2026)
+
+- The brief's five steps rewritten in `docs/THEORY.md` as eight, each with its source in phase 1's research: momentum, angular momentum, the wave, settling, the rigid end state, ω = J·d / I, τ = Iα, the minimum strain.
+- Found while writing: the final ω uses the settled shape's I, larger than at rest by about (ωR / v)², so pushes stay small or I is measured settled. The brief's (T / t_force)² follows from the lag behind rigid motion, αT², with T the bending time.
+- The user chose, as Claude recommended: arrival at v_L and spin-up (ω first reaching J·d / I) through bending, each against its own prediction; `out/` git-ignored, with README figures written to `docs/figures/`.
+- Breaking bonds and simulation 7's bound and push stay open for phase 6, chosen with that simulation in view.
+- The spin-up's fraction of the bending period is not derived yet; it goes first in simulation 2's step.
+
 ### `damping-strength` (Dec 6 2026)
 
 - Derived in `docs/research/DAMPING.md`: bond dashpots make a Kelvin–Voigt solid; only wavelengths above π·c·v travel, and a front spreads as √(c·v·x). Each crossing damps the slowest wobble by about (σ/L)²·(ω₀L/v)², so a sharp front means slow settling for any body.

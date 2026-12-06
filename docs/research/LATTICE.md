@@ -116,7 +116,7 @@ The rod is a strip about 40 particles long and 6 rows thick, with free edges.
 
 ## What this means for the simulations
 
-Claude's reading; the choices are the user's, in `THEORY.md` "Still open".
+Claude's reading. The user chose both times, each against its own prediction (Dec 6 2026, recorded in `THEORY.md`): arrival at v_L, spin-up through bending.
 
 - **Simulation 3's slope survives either way.** With the shape fixed, every speed and frequency above is a pure number times a√(k/m). So the spin-up time scales as 1 / v_s with slope −1, whichever wave sets it; only the prefactor changes.
 - **"Arrival" in simulation 2 needs a definition.** The first motion at the far end comes at v_L but is tiny. Most of the sideways push arrives later and spread out, as bending. Choices: the first motion above a threshold (v_L), or the time the far end's turning peaks (bending).
