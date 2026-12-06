@@ -1,5 +1,6 @@
 """What the simulations measure: centre of mass, momentum P, angular momentum L and moment of inertia I (both about
-the centre of mass), the best-fit slide and turn, and the energy split into rigid and wobble (docs/THEORY.md).
+the centre of mass), the best-fit slide and turn, the kinetic energy split into rigid and wobble, and when the
+wobble has settled (docs/THEORY.md).
 
 Every function takes whichever particles it is given, so the far end's own slide and turn is the same fit on its
 patch alone (lattice.last_columns).
@@ -54,8 +55,19 @@ def rigid_energy(positions, velocities, masses):
     return 0.5 * np.sum(masses) * np.sum(V ** 2) + 0.5 * moment_of_inertia(positions, masses) * omega ** 2
 
 
-# Everything that is not the rigid slide and turn: the rest of the kinetic energy, and all the springs'. "Settled"
-# is this below 1e-6 of the energy the push put in (docs/THEORY.md).
-def wobble_energy(positions, velocities, masses, bonds, rest, k):
-    total = kinetic_energy(velocities, masses) + spring_energy(positions, bonds, rest, k)
-    return total - rigid_energy(positions, velocities, masses)
+# The kinetic energy the rigid slide and turn don't account for: the brief's split of the kinetic energy. The springs'
+# energy is left out on purpose: a spinning body holds a steady stretch that never decays, so counting it would set a
+# floor the wobble never gets under (docs/THEORY.md, "Settled").
+def wobble_energy(positions, velocities, masses):
+    return kinetic_energy(velocities, masses) - rigid_energy(positions, velocities, masses)
+
+
+# "Settled" is the wobble energy below the line and staying there for a wait (docs/THEORY.md). Carried from check to
+# check: the time the wobble went below and stayed below, or None while it is above. The kinetic wobble swaps with
+# the springs' energy and dips near zero twice a period, so a single dip must not count.
+def time_below_line(below_since, t, wobble, line):
+    if wobble >= line:
+        return None
+    if below_since is None:
+        return t
+    return below_since
