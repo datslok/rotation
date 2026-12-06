@@ -35,7 +35,7 @@ Milestone: the suite passes, and each check catches a planted bug.
 - [x] Docs check from Caracal, its C++ checks left out: `repo-setup`
 - [x] Claude hooks: branch flow, roadmap line, heredocs, backups, low priority, docs reminders: `repo-setup`
 - [x] The suite's runner, `tools/run_tests.py`, at low priority: `repo-setup`
-- [ ] The repo on GitHub, private, `main` pushed (waits on the user's go)
+- [x] The repo on GitHub, private, `main` pushed: `github-repo`
 
 ## Phase 1: Research and the derivation
 
