@@ -14,6 +14,14 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 1: Research and the derivation
 
+### `verlet-dashpots` (Dec 6 2026)
+
+- Derived in `docs/research/INTEGRATOR.md`: a kick along a bond and a straight drift each keep L, so any scheme built of them keeps it exactly, dashpots included. Measured |ΔL| ≤ 3 · 10⁻¹⁴ in every stable run.
+- Three schemes compared on a 20 × 4 strip: A (Groot–Warren, λ = ½) first order, B (solved exactly) and C (Shardlow's splitting, each bond exact) second order.
+- Dashpots along bonds damp each mode as c·ω², so damping the rod's bending wobble needs c near 50. There, A needs dt < 0.0066, and its blow-ups at c = 10 and 50 fell where the single-mode limit said. B and C stayed stable.
+- The integrator's choice went under "Still open" for the user, with C recommended.
+- The first comparison, on a 40 × 6 strip with B's dense solve, took minutes, so it was stopped and rerun smaller. The user's rule since: runs take seconds, minutes only when strictly needed (`.claude/rules/working.md`). A visible progress window went on the roadmap (`visible-runs`).
+
 ### `triangular-lattice` (Dec 6 2026)
 
 - Derived in `docs/research/LATTICE.md`: rigid by counting (Maxwell, Laman, Henneberg's moves), λ = μ = √3k/4 from the spring energy, v_T = √(3/8), v_L = √(9/8), bar speed 1, in units of a√(k/m). The constants match Audoly et al. (2025), eq. (4.2).
