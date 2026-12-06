@@ -6,6 +6,12 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 2: The shared core
 
+### `docs-review-phase2` (Dec 6 2026)
+
+- The phase closed: marked done, phase 3 current in the roadmap and CLAUDE.md.
+- Stale claims fixed: THEORY's derivation still had "settled" at 1e-6 (now 1e-9, held for half the slowest period); the README still called 36 km/s a hard limit, which the sound-speed research had made an order-of-magnitude scale, with diamond's 18 km/s the fastest real sound.
+- The core architecture doc described itself as growing through phase 2; a settle time measured in `brief-checks` left it, as this log already holds it.
+
 ### `brief-checks` (Dec 6 2026)
 
 - `tests/test_checks.py`: the brief's last two checks, as the user chose to read them: the far end's ω within 0.1 % of J·d / I once settled, and halving dt changing the whole body's ω by less than 1e-6. Halving dt moved the far end's ω by 3.3e-4 at t = 120, too much for 1e-6, while it still wobbles.

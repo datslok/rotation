@@ -8,8 +8,8 @@ description: Use when writing a new test (every feature gets its tests first): a
 How the suite works: `docs/architecture/testing.md`. CLAUDE.md rule 3: tests first, each seen to fail.
 
 1. **Before the code:** write the test and run it against the code as it is: it must fail, for the reason expected (a missing function, a wrong value), not a typo.
-2. **A physics test:** `unittest`, in `tests/test_<topic>.py`, one `test_<what_it_shows>` method per behaviour, named as a sentence (`test_a_push_through_the_centre_gives_no_spin`). A new file needs no listing.
-3. **Checks:** `assertEqual` for exact values, `assertLess(abs(a - b) / abs(b), tolerance)` for a relative tolerance, with the tolerance a named constant saying where it comes from (the brief's 1e-10 for L, 0.1 % for the final ω). Never `assertAlmostEqual`'s default places: it hides the tolerance.
+2. **A physics test:** `unittest`, in `tests/test_<topic>.py`, one `test_<what_it_shows>` method per behaviour, named as a sentence (`test_a_stretch_alone_is_no_wobble`). A new file needs no listing.
+3. **Checks:** `assertEqual` for exact values, `assertLess(abs(a - b) / abs(b), tolerance)` for a relative tolerance, with the tolerance a named constant saying where it comes from (the brief's 1e-10 for L, 0.1 % for the final ω). Never assertAlmostEqual's default places: it hides the tolerance.
 4. **What a physics test checks:** a law the derivation gives (L kept, L = J·d), never a number copied from an earlier run. A number copied from a run only proves the run happened.
 5. **Small and fast:** the smallest lattice and fewest steps that show the behaviour; seconds, not minutes. A slow check goes in a simulation, not a test.
 6. **Deterministic** (rule 10): no randomness without a fixed seed, no order between tests (each sets up what it needs).

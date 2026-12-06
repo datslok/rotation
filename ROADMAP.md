@@ -13,7 +13,7 @@ Each step is one short line: what it builds, its branch names (for `git log`) an
 - Caracal-ready: plain functions on arrays, every number also written to CSV.
 - Measure before optimising.
 
-**Status:** phases 0 and 1 done; **phase 2, the shared core, is current.**
+**Status:** phases 0 to 2 done; **phase 3, the dumbbell and the rod, is current.**
 
 ---
 
@@ -52,9 +52,9 @@ Milestone ✔: `docs/THEORY.md` holds the derivation with sources, each predicti
 - [x] The derivation written in `docs/THEORY.md`; the open choices decided by the user, one at a time: `derivation`
 - [x] Docs review closes the phase (`docs-review` skill): `docs-review-phase1`
 
-## Phase 2: The shared core ← current
+## Phase 2: The shared core (done, Dec 6 2026)
 
-Milestone: in tests, L is kept to 1e-10 through a push, and a rigid rotation fed in stays rigid.
+Milestone ✔: in tests, L is kept to 1e-10 through a push, and a rigid rotation fed in stays rigid, its strain growing as ω².
 
 - [x] The project's own Python: `.venv`, numpy and matplotlib pinned in `requirements.txt`: `project-venv`
 - [x] Visible runs: a window with a progress bar for the suite, simulations and long checks, as in Caracal: `visible-runs` ([visible-runs](docs/architecture/visible-runs.md))
@@ -64,8 +64,9 @@ Milestone: in tests, L is kept to 1e-10 through a push, and a rigid rotation fed
 - [x] Measurements: centre of mass, P, L, I, best-fit slide and turn, the energy split: `measurements` ([core](docs/architecture/core.md))
 - [x] Output: CSV per run, figures off screen, animations (`.mp4`, `.gif` without ffmpeg): `output` ([core](docs/architecture/core.md))
 - [x] The brief's checks as tests: P and L kept, L = J·d, rigid stays rigid, the time step halved: `brief-checks`
+- [x] Docs review closes the phase (`docs-review` skill): `docs-review-phase2`
 
-## Phase 3: The dumbbell and the rod
+## Phase 3: The dumbbell and the rod ← current
 
 Milestone: the deformation wave seen crossing the rod, and ω settling at J·d / I.
 
