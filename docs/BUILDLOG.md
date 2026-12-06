@@ -4,6 +4,15 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ---
 
+## Phase 1: Research and the derivation
+
+### `prior-work` (Dec 6 2026)
+
+- Four parallel searches, then the key quotes checked on their own pages: Giulini (Herglotz–Noether), Pascual-Sánchez et al., Rizzi & Ruggiero, Natário, Medina, Reid's abstract. Notes in `docs/research/PRIOR_WORK.md`.
+- Grøn 1979 is paywalled: read only through fragments and two citing papers. Its program is imposed from outside, so it holds no causal bound as far as those show. Toller 1990's abstract was not reached.
+- Found: the Newtonian twin's scaling αR² / v_s² is quasi-static elasticity (Reid 1972), so simulation 7's interest moves to its prefactor and the relativistic step v_s ≤ c.
+- A correction to the brief: the rigid rod's limit c² / L is on the front's acceleration, not the rear's.
+
 ## Phase 0: Setup
 
 ### `docs-review-phase0` (Dec 6 2026)

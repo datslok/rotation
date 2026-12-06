@@ -3,6 +3,7 @@
 | Doc | What it holds |
 |---|---|
 | [THEORY.md](THEORY.md) | The physics as decided: the claim, the model, each prediction with its formula, what's still open |
+| [research/PRIOR_WORK.md](research/PRIOR_WORK.md) | The prior work on spin-up and rigidity: Born, Herglotz–Noether, Ehrenfest, Grøn, the rigid rod; whether simulation 7's bound is known |
 | [BUILDLOG.md](BUILDLOG.md) | When each roadmap item was built, why, and what was measured |
 | [MISTAKES.md](MISTAKES.md) | Mistakes in Claude's work, each counted; at 3, a rule, skill or hook against it |
 | [architecture/testing.md](architecture/testing.md) | The suite's runner and how tests are written |
