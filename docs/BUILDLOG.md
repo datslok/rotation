@@ -6,6 +6,15 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 2: The shared core
 
+### `integrator` (Dec 6 2026)
+
+- `rotation/integrator.py`: the step of scheme C, the bond groups, the impulse; the outside force passed in at a step's two ends. `tests/helpers.py` now holds the momentum helpers the force tests had.
+- The brief's "rigid stays rigid: no strain appears" can't hold for springs: a spinning body stretches. The user chose to test that the strain grows as ω² and stays under twice the steady stretch (`docs/THEORY.md`).
+- Measured: L kept to 2e-15 (c = 0.5) and 6e-16 (c = 50) relative over 400 steps after a push. The 20 × 4 rod spun at ω = 0.01 reached a strain of 9.37e-3, 1.87 times the steady stretch of 5.0e-3; at ω/2 a quarter of that to 0.8 % (ratio 3.97).
+- First run: three failures. Two were the tests' own: L about the origin divided by zero, as the pushed particle sat there; and the steady stretch used the rod's length as N − 1 spacings, where the derivation for a row of N particles gives N (the measured 1.87 was then known; the derivation is in the test). The third was a finding: at c = 50 halving dt from 0.05 gave a ratio of 2.2, not 4. Second order appears only once c·dt is small (`docs/research/INTEGRATOR.md`), so the order test runs at c = 0.5 and 5.
+- The groups: 6 for the 40 × 6 rod (120, 119, 117, 117, 78, 78 bonds), by first fit in the bonds' order.
+- Tests: 11, in about 3.5 s. Plants caught: the second half not reversed (the order), a full dashpot step in each half (the exact decay, added for it), drag on velocities, the outside force at the start used twice, the springs not worked out again (only the spin test: the forces stay 0 and the particles drift), the impulse times the mass, groups checking one particle of a bond.
+
 ### `forces` (Dec 6 2026)
 
 - `rotation/forces.py`: rest lengths, strain, Hooke springs along bonds, and the dashpot kick of the splitting scheme. `rotation/vectors.py`: the one 2D cross product. The user chose springs linear in length and one k for the whole body.

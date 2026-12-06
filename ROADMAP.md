@@ -60,7 +60,7 @@ Milestone: in tests, L is kept to 1e-10 through a push, and a rigid rotation fed
 - [x] Visible runs: a window with a progress bar for the suite, simulations and long checks, as in Caracal: `visible-runs` ([visible-runs](docs/architecture/visible-runs.md))
 - [x] Lattices: the dumbbell and the triangular rod, bonds as index pairs: `lattices` ([core](docs/architecture/core.md))
 - [x] Forces: springs and dashpots along bonds, pure functions: `forces` ([core](docs/architecture/core.md))
-- [ ] Velocity Verlet, the impulse, a force over time
+- [x] Velocity Verlet, the impulse, a force over time: `integrator` ([core](docs/architecture/core.md))
 - [ ] Measurements: centre of mass, P, L, I, best-fit slide and turn, the energy split
 - [ ] Output: CSV per run, figures off screen, animations (`.mp4`, `.gif` without ffmpeg)
 - [ ] The brief's checks as tests: P and L kept, L = J·d, rigid stays rigid, the time step halved
