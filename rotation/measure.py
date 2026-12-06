@@ -44,6 +44,19 @@ def rigid_fit(positions, velocities, masses):
     return V, omega
 
 
+# How far a body has slid and turned from its rest shape, by least squares weighted by mass: the shift of the centre
+# of mass, and the angle that best lines the rest offsets a up with today's b. Minimising Σ m |b − R(θ) a|² gives
+# tan θ = Σ m (a × b) / Σ m (a · b), so again no solver. A deformation with no turn in it, such as an even stretch,
+# leaves the angle alone.
+def best_fit_turn(rest, positions, masses):
+    rest_centre = centre_of_mass(rest, masses)
+    centre = centre_of_mass(positions, masses)
+    a = rest - rest_centre
+    b = positions - centre
+    angle = np.arctan2(np.sum(masses * cross(a, b)), np.sum(masses * np.sum(a * b, axis=1)))
+    return centre - rest_centre, angle
+
+
 def kinetic_energy(velocities, masses):
     return 0.5 * np.sum(masses * np.sum(velocities ** 2, axis=1))
 

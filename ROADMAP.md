@@ -77,6 +77,10 @@ Milestone: the deformation wave seen crossing the rod, and ω settling at J·d /
   - [x] README section and the derived-and-measured table's first rows: `dumbbell-readme`
 - [x] The far end's spin-up derived from the modes: a whip, not a ramp: `spin-up-research` ([SPIN_UP](docs/research/SPIN_UP.md))
 - [ ] Simulation 2, the rod: strain animation, L, ω, energy split; arrival vs v_L, spin-up vs bending (derived first)
+  - [x] Two strain animations, c = 0.5: J = 0.01 magnified, J = 1 at true scale: `rod-animation`
+  - [ ] The arrival time against L / v_L, at c = 0.5
+  - [ ] The spin-up time against the damped modes, the energy split, L and ω, at c ≈ 50 (one run timed first)
+  - [ ] README section and the table's rows
 
 ## Phase 4: The limit
 
