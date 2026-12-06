@@ -41,7 +41,9 @@ Milestone: the suite passes, and each check catches a planted bug.
 
 Milestone: `docs/THEORY.md` holds the derivation with sources, each prediction the simulations test with its formula, and the model the user chose.
 
-- [ ] Sources checked: Born rigidity, Herglotz–Noether, the sound-speed bound (Trachenko et al. 2020)
+- [ ] Prior work read: Herglotz–Noether, Ehrenfest, Grøn 1979, Pascual-Sánchez et al., the rigid rod's c² / L limit
+- [ ] Sources checked: Born rigidity, the sound-speed bound (Trachenko et al. 2020)
+- [ ] The minimum-strain argument derived: peak strain ≥ about αR² / 2v_s², α_max ≈ 2ε_break v_s² / R²
 - [ ] The triangular lattice: why central springs make it rigid; its sound speeds, derived
 - [ ] Velocity Verlet with dashpots: what stays exact for L when forces depend on velocity
 - [ ] Damping strength: wobble gone in a few crossing times; "settled" as a measurable threshold
@@ -79,19 +81,28 @@ Milestone: the error of τ = Iα against T / t_force, its slope measured and rep
 - [ ] Simulation 5, slow and fast forces: the error against T / t_force, its slope against the predicted 2
 - [ ] Simulation 6, the wrong force law: "copy the force" breaks L; its test asserts it does
 
-## Phase 6: The write-up
+## Phase 6: The least a body must bend to start turning
+
+Milestone: the peak strain against αR² / v_s², every run above the predicted line, its prefactor fitted.
+
+- [ ] Breaking bonds, as the user chooses them in phase 1 (removed past ε_break)
+- [ ] Simulation 7: peak strain over many smooth spin-ups; the prefactor fitted, not forced to ½
+- [ ] The α at which the body starts to break, against α_max
+
+## Phase 7: The write-up
 
 Milestone: the README tells the whole story, figure by figure, in the user's voice.
 
 - [ ] README: the claim, the derivation in short, each figure, the derived-and-measured table
 - [ ] Docs review closes the project's Python part
 
-## Phase 7: The relativistic limit (stretch, only with the user's go)
+## Phase 8: The relativistic limit (stretch, only with the user's go)
 
 - [ ] Research first: a 1D relativistic chain, or the sound-speed bound against real materials' sound speeds
+- [ ] The minimum strain with c in place of v_s (about αR² / 2c²): new only if the prior work doesn't have it
 - [ ] The user decides whether and how; no wave-speed clamp passed off as relativity
 
-## Phase 8: Port to Caracal
+## Phase 9: Port to Caracal
 
 Waits on Caracal's arrays (its phase 6) and plotting (its phase 8).
 

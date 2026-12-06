@@ -6,6 +6,12 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 0: Setup
 
+### `brief-sim7` (Dec 6 2026)
+
+- The user's updated brief adds simulation 7, the least a body must bend to start turning, and a "What's known and what might be new" section. Simulation 7 got its own phase (6) before the write-up; the later phases moved down by one.
+- Phase 1 now opens by reading the prior work, and derives the minimum-strain argument. Breaking bonds wait under "Still open" in `docs/THEORY.md` for the user's choice, as they change the model.
+- The user's rule against presenting anything as a discovery before reading the sources went into `docs/THEORY.md` and `.claude/rules/physics.md`.
+
 ### `repo-setup` (Dec 6 2026)
 
 - The workflow copied from Caracal and ClowderOS: CLAUDE.md in their sections, the docs rules, the skills, git's personal check, the docs check and Claude Code's hooks, so this project works the same way from the first commit.
