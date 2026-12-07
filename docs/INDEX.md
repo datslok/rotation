@@ -12,7 +12,7 @@
 | [simulations/WHERE_YOU_PUSH.md](simulations/WHERE_YOU_PUSH.md) | Simulation 4's full story: the spin against the lever arm, the push through the centre, the slide |
 | [simulations/SLOW_AND_FAST.md](simulations/SLOW_AND_FAST.md) | Simulation 5's full story: when τ = Iα holds, a smooth push against a switched one |
 | [simulations/WRONG_FORCE.md](simulations/WRONG_FORCE.md) | Simulation 6's full story: two invented laws, the even split and the sideways dampers, and why the turning disappears |
-| [simulations/WHEEL.md](simulations/WHEEL.md) | Simulation 7's wheel: how little it can bend and still start turning, gentle and sudden pushes, small wheels |
+| [simulations/WHEEL.md](simulations/WHEEL.md) | Simulation 7's wheel: how little it can bend and still start turning, gentle and sudden pushes, small wheels, and the push that breaks it |
 | [research/PRIOR_WORK.md](research/PRIOR_WORK.md) | The prior work on spin-up and rigidity: Born, Herglotz–Noether, Ehrenfest, Grøn, the rigid rod; whether simulation 7's bound is known |
 | [research/SOUND_SPEED.md](research/SOUND_SPEED.md) | How fast a push can travel: the causal limit c, Trachenko's 36 km/s, real materials' sound speeds |
 | [research/MINIMUM_STRAIN.md](research/MINIMUM_STRAIN.md) | Simulation 7's bound derived three ways (causality, the wave, the contact), checked in a 1D chain |
@@ -24,6 +24,7 @@
 | [BUILDLOG.md](BUILDLOG.md) | When each roadmap item was built, why, and what was measured |
 | [buildlog/PHASE_1.md](buildlog/PHASE_1.md) | The build log's phase 1, research and the derivation |
 | [buildlog/PHASE_2.md](buildlog/PHASE_2.md) | The build log's phase 2, the shared core |
+| [buildlog/PHASE_3.md](buildlog/PHASE_3.md) | The build log's phase 3, the dumbbell and the rod |
 | [MISTAKES.md](MISTAKES.md) | Mistakes in Claude's work, each counted; at 3, a rule, skill or hook against it |
 | [architecture/core.md](architecture/core.md) | The shared package `rotation/`: the arrays, lattices, forces, integrator, measurements, modes, output and panels |
 | [architecture/core-tests.md](architecture/core-tests.md) | What each test of the shared package checks |

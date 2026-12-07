@@ -26,7 +26,7 @@ A 2D body made of particles joined by springs that push or pull only along the l
 | 6 | The wrong force law | Share the push evenly, or let forces point across the bonds, and the turning disappears: its angular momentum is gone |
 | 7 | The least a body must bend | Spinning up faster needs more strain, with a floor set by the sound speed, and a limit where bonds break |
 
-Simulations 1 to 6 are built. Of 7, the wheel is measured; the breaking bonds and a test of the sound-speed argument are still to come. The work order is in [ROADMAP.md](ROADMAP.md), the physics in [docs/THEORY.md](docs/THEORY.md). Every figure draws what the derivation predicts (dashed or dotted) beside what the simulation gave (solid), both labelled, even where they disagree.
+Simulations 1 to 6 are built. Of 7, the wheel is measured and broken; a test of the sound-speed argument is still to come. The work order is in [ROADMAP.md](ROADMAP.md), the physics in [docs/THEORY.md](docs/THEORY.md). Every figure draws what the derivation predicts (dashed or dotted) beside what the simulation gave (solid), both labelled, even where they disagree.
 
 Units throughout: each mass is 1, the springs are 1 long at rest with stiffness k = 1 (where stiffer ones join in, k = 1 is the softest), so one unit of time is √(m/k), the time a mass on a spring takes to swing through one radian of its oscillation.
 
@@ -116,7 +116,11 @@ The left wheel was pushed suddenly. Its rim is turning already, and its spokes, 
 
 Each ring of the wheel drags along everything inside it, so the rim bends most: by αr² / 8v² at distance r, where α is how quickly the spin grows and v the speed of the sideways wave. A gentle push needs just that much. A sudden one bends the wheel more.
 
-**The full story:** [docs/simulations/WHEEL.md](docs/simulations/WHEEL.md), with gentle and sudden pushes, small wheels that cheat, and how to turn a wheel without bending it.
+![A whole wheel beside a cracked one](docs/figures/breaking_t4.0.png)
+
+And if springs snap when stretched too far, every wheel has a fastest spin-up. The right wheel is held at the push that snapped its first spring, and it tears itself apart. The left one gets 10 % less, and the bending doesn't break it.
+
+**The full story:** [docs/simulations/WHEEL.md](docs/simulations/WHEEL.md), with gentle and sudden pushes, small wheels that cheat, how hard is too hard, and how to turn a wheel without bending it.
 
 ## Stiffer and stiffer, towards Newton
 
@@ -169,6 +173,8 @@ Each prediction, its formula from [docs/THEORY.md](docs/THEORY.md), and what the
 | 7 | The most any spring stretches, gentle push, radius 16 | ⅓ αR² for a smooth disc; 1.0519 of it solved exactly | 1.0526 of it | +5.3 %, +0.07 % |
 | 7 | The same at radius 5 | ⅓ αR²; 0.6649 of it solved exactly | 0.6657 of it | −33 %, +0.12 % |
 | 7 | It grows as R², radius 5 to 16 | power 2; 2.379 solved exactly | 2.378 | +19 %, −0.04 % |
+| 7 | The spin-up that snaps the first spring, at 0.1 % stretch, radius 16 | 8v² / R² × 0.1 % = 1.169e-5 for a smooth disc; 1.111e-5 solved exactly | 1.115e-5 | −4.7 %, +0.3 % |
+| 7 | The same at radius 5 | 1.197e-4; 1.801e-4 solved exactly | 1.825e-4 | +52 %, +1.3 % |
 
 ## Running it
 
