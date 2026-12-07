@@ -103,10 +103,20 @@ class SplittingCommands(unittest.TestCase):
 
 
 class SlowRuns(unittest.TestCase):
-    # Nothing is slow yet: the list starts empty, and with it nothing asks.
-    def test_empty_list_asks_nothing(self):
-        self.assertEqual(claude_hooks.SLOW_SCRIPTS, ())
-        for line in ["nice -n 10 python sims/03_stiffness_sweep.py", "python -m unittest"]:
+    # Simulation 5 takes over three minutes, so it asks; the visible window, where it is run, doesn't hide it.
+    def test_simulation_5_asks_in_the_window_too(self):
+        for line in ["nice -n 10 python sims/05_slow_and_fast.py",
+                     "python -I tools/visible_run.py sims/05_slow_and_fast.py",
+                     "python -I tools/visible_run.py --timeout 400 sims/05_slow_and_fast.py",
+                     "python -I tools/visible_run.py --timeout=400 sims/05_slow_and_fast.py",
+                     "python -I tools\\visible_run.py --timeout 400 'sims\\05_slow_and_fast.py'"]:
+            self.assertIsNotNone(claude_hooks.slow_run(line), line)
+
+    # The window's other runs pass, and so does one that only hands a slow script's name to another script.
+    def test_routine_runs_in_the_window_pass(self):
+        for line in ["python -I tools/visible_run.py tools/run_tests.py", "python -I tools/visible_run.py --timeout 400",
+                     "python -I tools/visible_run.py --timeout 300 sims/06_sideways.py",
+                     "python -I tools/visible_run.py check.py sims/05_slow_and_fast.py"]:
             self.assertIsNone(claude_hooks.slow_run(line), line)
 
     # A listed script asks the user first, however it is run.

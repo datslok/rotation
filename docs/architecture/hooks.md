@@ -32,7 +32,7 @@ The event is read as UTF-8 with an optional byte-order mark, which a PowerShell 
 
 **Backups:** a `cp`, `copy` or `Copy-Item` whose last word, the destination, is /tmp, C:/tmp or a path starting `..` is blocked; backups go in the session's scratchpad.
 
-**Slow runs:** a Python run of a script named in `SLOW_SCRIPTS` asks the user. The list is empty: each slow sweep is added when it arrives.
+**Slow runs** (the user's go, Dec 7 2026): a Python run of a script named in `SLOW_SCRIPTS` asks the user, in the visible window too: `script_run` reads past `tools/visible_run.py` and its options to the script it opens. The list holds simulations of more than about two minutes, each added when it arrives; so far `sims/05_slow_and_fast.py`.
 
 ## Before a commit
 
