@@ -12,6 +12,13 @@ When each roadmap item was built, why, what was measured, and what was tried and
 - Found: relativity's rigid solid is elastic, its longitudinal sound at c (Natário 2019); linearised, relativistic elasticity is Navier–Cauchy (its Eq. 76), so our lattice with v_L = c is the most rigid body relativity allows, to first order. A rigid body refusing to turn can't be simulated: Herglotz–Noether says no such motion exists.
 - Dropped: particles with light-delayed springs, which lose energy without a field (Clark, Franklin & Mann 2012); a full nonlinear relativistic solver, a research code, not seconds-cheap.
 
+## Phase 6: The least a body must bend to start turning
+
+### `slow-run-hook` (Dec 7 2026)
+
+- Simulation 5 takes 3 min 11 s and should ask the user first, but the list of slow scripts was empty, and the check didn't look inside `tools/visible_run.py`, where long runs go (`docs/architecture/hooks.md`, "Slow runs").
+- Tests: 2 new, replacing the empty list's; the first seen to fail before the check read the window's script. Plants caught, 3 of 3: the window not read, its `--timeout` value taken for the script, any word naming the script counted.
+
 ## Phase 5: When τ = Iα holds, and the wrong force law (simulation 6 started early)
 
 ### `docs-review-phase5` (Dec 7 2026)

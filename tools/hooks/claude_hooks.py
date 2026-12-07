@@ -44,8 +44,11 @@ MOST_UNSEEN_SECONDS = 10.0
 # What timeout's units are worth in seconds; a bare number is seconds.
 TIMEOUT_UNITS = {"": 1.0, "s": 1.0, "m": 60.0, "h": 3600.0, "d": 86400.0}
 
-# Simulations that take long: run only when the user asks. None yet; each slow sweep is added when it arrives.
-SLOW_SCRIPTS = ()
+# Simulations that take more than about two minutes: the user is asked first. Each is added when it arrives.
+SLOW_SCRIPTS = ("sims/05_slow_and_fast.py",)
+
+# What opens the visible window and runs the script named after it there.
+WINDOW_RUNNER = "tools/visible_run.py"
 
 # A heredoc's body (the text a script feeds a program), from its << line to its closing word.
 HEREDOC = re.compile(r"<<-?\s*['\"]?(\w+)['\"]?[^\n]*\n.*?\n\1\s*(\n|$)", re.DOTALL)
@@ -240,12 +243,27 @@ def backup_outside(command_line):
     return None
 
 
+# The script a command ends up running: the visible window's own script when it opens one, else Python's target.
+def script_run(command):
+    target = python_target(command)
+    if target is None or not target.endswith(WINDOW_RUNNER):
+        return target
+    words = [word.strip("\"'") for word in command.text.replace("\\", "/").split()]
+    after = iter(words[words.index(target) + 1:])
+    for word in after:
+        if word == "--timeout":
+            next(after, None)
+        elif not word.startswith("-"):
+            return word
+    return None
+
+
 # Why a command line needs the user's go first, or None for a routine one.
 def slow_run(command_line):
     for command in commands_run(command_line):
-        target = python_target(command)
-        if target is not None and target.endswith(SLOW_SCRIPTS) and SLOW_SCRIPTS:
-            return f"'{command.text}' is a slow run: the user asks for these themselves."
+        script = script_run(command)
+        if script is not None and script.endswith(SLOW_SCRIPTS):
+            return f"'{command.text}' is a slow run, more than about two minutes: is now a good time?"
     return None
 
 
