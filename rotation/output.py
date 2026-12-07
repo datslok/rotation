@@ -77,7 +77,7 @@ def magnified_positions(rest, positions, masses, factor):
     shift, angle = measure.best_fit_turn(rest, positions, masses)
     rest_centre = measure.centre_of_mass(rest, masses)
     offsets = rest - rest_centre
-    deformation = rotate(positions - rest_centre - shift, -angle) - offsets
+    deformation = measure.deformation(rest, positions, masses)
     return rest_centre + factor * shift + rotate(offsets + factor * deformation, factor * angle)
 
 

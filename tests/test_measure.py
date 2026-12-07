@@ -168,6 +168,22 @@ class TheBestFitTurn(unittest.TestCase):
         self.assertLess(abs(slope), ROUNDING_TOLERANCE)
 
 
+class TheDeformation(unittest.TestCase):
+    def setUp(self):
+        self.rest, self.masses, _ = lattice.triangular_rod(6, 3)
+        self.offsets = self.rest - measure.centre_of_mass(self.rest, self.masses)
+
+    def test_a_slide_and_turn_is_no_deformation(self):
+        moved = rotate(self.rest, 0.7) + np.array([3.0, -2.0])
+        self.assertLess(np.max(np.abs(measure.deformation(self.rest, moved, self.masses))), ROUNDING_TOLERANCE)
+
+    # An even stretch moves each particle outward by its offset times the stretch, whichever way the body has turned.
+    def test_a_stretch_is_found_in_the_bodys_own_frame(self):
+        moved = rotate(1.01 * self.offsets, 0.7) + np.array([3.0, -2.0])
+        found = measure.deformation(self.rest, moved, self.masses)
+        self.assertLess(np.max(np.abs(found - 0.01 * self.offsets)), ROUNDING_TOLERANCE)
+
+
 class TheSettledClock(unittest.TestCase):
     # The clock remembers when the wobble went below the line, and forgets it the moment the wobble rises again.
     def test_it_keeps_the_time_the_wobble_went_below_and_resets_above(self):

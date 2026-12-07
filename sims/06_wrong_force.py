@@ -73,6 +73,11 @@ def universes():
     return {"times": times, "bonds": bonds, "J_d": J_d, "panels": list(zip(titles, [wave, newton, shared]))}
 
 
+# Adding 0.0 turns a rounded −0.0 into 0.0.
+def L_text(L, J_d, decimals):
+    return f"angular momentum L = {round(L, decimals) + 0.0:.{decimals}f}   (the push's J·d = {J_d:.{decimals}f})"
+
+
 # Arrows pointing up, each ending at the particle it pushes, with a line of text saying what they are.
 def draw_push(axes, arrows):
     tips, length, text = arrows
@@ -82,14 +87,14 @@ def draw_push(axes, arrows):
     return quiver, label
 
 
-def animate(world):
-    bonds, times, J_d = world["bonds"], world["times"], world["J_d"]
-    panels = world["panels"]
+# One panel per body, stacked, on the same clock, axes and colour scale. Each panel is (title, dict): its frames and
+# strains, a readout text per frame, and, if it has them, the push's arrows. Returns the animation's path.
+def animate_panels(panels, bonds, times, limit, simulation, name, heading, note, stills, fps, height):
     every_frame = np.concatenate([panel["frames"] for _, panel in panels])
     low, high = rod.axes_limits(every_frame)
-    limit = np.quantile(np.abs(panels[0][1]["strains"]), rod.STRAIN_QUANTILE)
 
-    figure, all_axes = output.pyplot.subplots(3, 1, figsize=(10.0, 9.0), dpi=output.FIGURE_DPI, layout="constrained")
+    figure, all_axes = output.pyplot.subplots(len(panels), 1, figsize=(10.0, height), dpi=output.FIGURE_DPI,
+                                              layout="constrained")
     drawn = []
     for axes, (title, panel) in zip(all_axes, panels):
         axes.set_aspect("equal")
@@ -104,32 +109,41 @@ def animate(world):
         axes.add_collection(lines)
         readout = axes.text(0.99, 0.04, "", transform=axes.transAxes, ha="right", va="bottom", color=output.TEXT,
                             fontsize=9)
-        drawn.append((panel, lines, readout, draw_push(axes, panel["arrows"])))
+        push = draw_push(axes, panel["arrows"]) if "arrows" in panel else ()
+        drawn.append((panel, lines, readout, push))
     bar = figure.colorbar(drawn[0][1], ax=all_axes, shrink=0.5, pad=0.01)
     bar.set_label("bond strain: squeezed − / stretched +", color=output.TEXT)
     clock = figure.suptitle("", color=output.TEXT, x=0.01, ha="left")
-    output.add_settings_note(figure, f"The same push on each: J = {rod.J_HARD} straight up on the lower left corner, "
-                                     f"at true scale; c = {rod.C_WAVE}. Time in units of √(m/k).")
+    output.add_settings_note(figure, note)
 
     def draw(frame):
         for panel, lines, readout, push in drawn:
             lines.set_segments(rod.bond_segments(panel["frames"][frame], bonds))
             lines.set_array(panel["strains"][frame])
-            # Adding 0.0 turns a rounded −0.0 into 0.0.
-            L = round(panel["L"][frame], 3) + 0.0
-            readout.set_text(f"largest spring force: {panel['force_texts'][frame]}\n"
-                             f"angular momentum L = {L:.3f}   (the push's J·d = {J_d:.3f})")
+            readout.set_text(panel["readouts"][frame])
             for artist in push:
                 artist.set_visible(times[frame] <= PUSH_SHOWN_UNTIL)
-        clock.set_text(f"Three universes, one push.   t = {times[frame]:.0f}")
+        clock.set_text(f"{heading}   t = {times[frame]:.0f}")
 
-    for t in STILLS:
-        draw(int(round(t / rod.FRAME_EVERY)))
-        figure.savefig(output.run_folder(SIMULATION) / f"three_universes_t{t:03.0f}.png")
+    for t in stills:
+        draw(int(np.argmin(np.abs(times - t))))
+        figure.savefig(output.run_folder(simulation) / f"{name}_t{t:03.0f}.png")
     movie = output.animation.FuncAnimation(figure, draw, frames=len(times), blit=False)
     progress = start_progress(len(times))
-    return output.save_animation(movie, figure, SIMULATION, "three_universes", rod.FPS,
+    return output.save_animation(movie, figure, simulation, name, fps,
                                  progress_callback=lambda i, n: report_progress(progress, i + 1, "drawing"))
+
+
+def animate(world):
+    J_d, panels = world["J_d"], world["panels"]
+    for _, panel in panels:
+        panel["readouts"] = [f"largest spring force: {force}\n{L_text(L, J_d, 3)}"
+                             for force, L in zip(panel["force_texts"], panel["L"])]
+    limit = np.quantile(np.abs(panels[0][1]["strains"]), rod.STRAIN_QUANTILE)
+    note = (f"The same push on each: J = {rod.J_HARD} straight up on the lower left corner, at true scale; "
+            f"c = {rod.C_WAVE}. Time in units of √(m/k).")
+    return animate_panels(panels, world["bonds"], world["times"], limit, SIMULATION, "three_universes",
+                          "Three universes, one push.", note, STILLS, rod.FPS, height=9.0)
 
 
 def main():

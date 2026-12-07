@@ -1,6 +1,6 @@
 # The simulations
 
-Covers: `sims/`, `tests/test_dumbbell.py`, `tests/test_wrong_force.py`
+Covers: `sims/`, `tests/test_dumbbell.py`, `tests/test_wrong_force.py`, `tests/test_stiffer.py`
 
 Each simulation is a short script in `sims/`, numbered as in the brief, built on the shared package ([core.md](core.md)). What each one shows, and its results against the derivation, are in the README; the physics as decided is in [THEORY.md](../THEORY.md).
 
@@ -37,7 +37,18 @@ Each simulation is a short script in `sims/`, numbered as in the brief, built on
 - **Forces as numbers and arrows** ([SHOWING.md](../SHOWING.md)): each panel reads out its largest spring force (Newton's from `predict.steady_spin_forces`), and arrows show where the push lands until t = 30, a second of video.
 - **About 1.3 minutes** in the visible window (`python -I tools/visible_run.py --timeout 300 sims/06_wrong_force.py`); four frames saved as PNGs.
 
+## Simulation 6, stiffer and stiffer
+
+`sims/06_stiffer_to_newton.py` ([LIMIT.md](../LIMIT.md)): simulation 2's small push, drawn 100× larger, on four bodies stacked in one animation.
+
+- **`run_springs(body, J, k, until, every)`** scales c by √k and dt by 1 / √k, so a stiffer body is the same one on a faster clock. k = 100 takes 66,000 steps, about 40 s.
+- **The invented law and the drawing** come from simulation 6's first script: `share_the_push`, and `animate_panels`, which both animations use.
+- **The CSV** holds each body's L, largest bend (`measure.deformation`) and whole-body angle. `bend_ratios` compares matching moments, the soft rod at 10t with the stiff one at t; the two largest bends in the frames gave 10.83, as the stiff rod's peak falls between frames.
+- **About 1.5 minutes** in the visible window (`python -I tools/visible_run.py --timeout 300 sims/06_stiffer_to_newton.py`); a frame every 2 time units, five saved as PNGs, t = 150 also for the README.
+
 ## Tests
+
+`tests/test_stiffer.py`: on a small rod, 100 times stiffer bends a tenth as much ten times sooner, to 1e-3, and L is J·d at both stiffnesses, to 1e-10. Plants caught: the dashpots not scaled, the clock scaled by k instead of √k, a global drag.
 
 `tests/test_wrong_force.py`: the shared push keeps momentum to rounding, moves every particle together, and breaks angular momentum on purpose (L zero where real laws give J·d), as the brief asks of simulation 6's test. Plants caught: the push copied whole (momentum broken too), the push given to one particle (the real law).
 
