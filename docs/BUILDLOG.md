@@ -17,6 +17,7 @@ When each roadmap item was built, why, what was measured, and what was tried and
 ### `minimum-strain-plan` (Dec 7 2026)
 
 - The user chose a wheel pushed evenly round its rim (`docs/SHOWING.md`).
+- The user chose to test the causal bound too, on a row pushed lengthwise, as it is strict only there.
 - Found while planning: on that wheel the brief's line, αR² / 2v_L² = 4/9 αR², lies above the strain a slow push needs, ⅓ αR², so it can't be the floor there (`docs/research/MINIMUM_STRAIN.md`, "The wheel").
 
 ### `slow-run-hook` (Dec 7 2026)

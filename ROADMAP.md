@@ -107,6 +107,7 @@ Milestone: the peak strain against αR² / v_s², every run above the predicted 
 - [ ] The plan: which bound, how it pushes, breaking bonds; the user's choices ([THEORY](docs/THEORY.md), "Still open")
 - [ ] Breaking bonds, as the user chooses them (removed past ε_break)
 - [ ] Simulation 7: peak strain over many smooth spin-ups; the prefactor fitted, not forced to ½
+- [ ] Simulation 7, the train: a row pushed lengthwise, its strain against the causal bound aℓ / 2v²
 - [ ] The α at which the body starts to break, against α_max
 
 ## Phase 7: The write-up
