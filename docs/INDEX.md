@@ -8,6 +8,7 @@
 | [simulations/DUMBBELL.md](simulations/DUMBBELL.md) | Simulation 1's full story: L at once, the far mass's force, the breathing spring |
 | [simulations/ROD.md](simulations/ROD.md) | Simulation 2's full story: the two waves, the late turning, the settling, the heat |
 | [simulations/STIFFNESS.md](simulations/STIFFNESS.md) | Simulation 3's full story: arrival, spin-up and final spin against stiffness |
+| [simulations/WHERE_YOU_PUSH.md](simulations/WHERE_YOU_PUSH.md) | Simulation 4's full story: the spin against the lever arm, the push through the centre, the slide |
 | [research/PRIOR_WORK.md](research/PRIOR_WORK.md) | The prior work on spin-up and rigidity: Born, Herglotz–Noether, Ehrenfest, Grøn, the rigid rod; whether simulation 7's bound is known |
 | [research/SOUND_SPEED.md](research/SOUND_SPEED.md) | How fast a push can travel: the causal limit c, Trachenko's 36 km/s, real materials' sound speeds |
 | [research/MINIMUM_STRAIN.md](research/MINIMUM_STRAIN.md) | Simulation 7's bound derived three ways (causality, the wave, the contact), checked in a 1D chain |

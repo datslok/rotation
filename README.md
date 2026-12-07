@@ -26,7 +26,7 @@ A 2D body made of particles joined by springs that push or pull only along the l
 | 6 | The wrong force law | Share the push evenly across the body, instead of along its bonds, and it never turns: the push's angular momentum vanishes |
 | 7 | The least a body must bend | Spinning up faster needs more strain, with a floor set by the sound speed, and a limit where bonds break |
 
-Simulations 1 to 3 are built, 6 partly; the rest are planned. The work order is in [ROADMAP.md](ROADMAP.md), the physics in [docs/THEORY.md](docs/THEORY.md). Every figure draws what the derivation predicts (dashed or dotted) beside what the simulation gave (solid), both labelled, even where they disagree.
+Simulations 1 to 4 are built, 6 partly; the rest are planned. The work order is in [ROADMAP.md](ROADMAP.md), the physics in [docs/THEORY.md](docs/THEORY.md). Every figure draws what the derivation predicts (dashed or dotted) beside what the simulation gave (solid), both labelled, even where they disagree.
 
 Units throughout: each mass is 1, the springs are 1 long at rest with stiffness k = 1, so one unit of time is √(m/k), the time a mass on a spring takes to swing through one radian of its oscillation.
 
@@ -68,6 +68,18 @@ Where it ends never changes: all seven rods run to the end settled at J·d / I, 
 
 **The full story:** [docs/simulations/STIFFNESS.md](docs/simulations/STIFFNESS.md), with the final spins, and why the orange line is nearly flat.
 
+## Simulation 4: where you push
+
+Flick a pencil at its tip and it spins; flick it in the middle and it only slides. The same rod and push again, at six places along the rod.
+
+![The final spin against the lever arm](docs/figures/where_you_push.png)
+
+The spin follows J·d / I at both ends of the rod, a straight line through zero: twice as far from the centre, twice the spin. Pushed through the centre, the rod bends like a bow and slides off without turning.
+
+The slide is equally fast every time. A push at the end doesn't spend any of it on turning; it just leaves less for heat.
+
+**The full story:** [docs/simulations/WHERE_YOU_PUSH.md](docs/simulations/WHERE_YOU_PUSH.md), with the three rods side by side.
+
 ## Stiffer and stiffer, towards Newton
 
 Newton's rigid body turns the instant it is pushed. Is that because the push reaches every part at once? No: a push can reach every part at once and turn nothing. What matters is how it is shared.
@@ -104,6 +116,8 @@ Each prediction, its formula from [docs/THEORY.md](docs/THEORY.md), and what the
 | 3 | The spin-up time, dashpots growing as √k | slope −1 | −1.000 | none printed |
 | 3 | The spin-up time at k = 10 and 30, dashpots fixed | from the modes, 318.0 and 328.6 | 318.0, 328.6 | same to every digit printed |
 | 3 | The far end's final spin, seven rods | J·d / I | 0.9995 to 1.0005 of it | at most 0.055 % |
+| 4 | The final spin against the lever arm d, six pushes | J·d / I: slope 1, 0 at the centre | left end 1.00011, −0.0007; right end 0.99989, +0.0007 | at most 0.0056 spacings of lever arm |
+| 4 | The slide, wherever the push lands | J / M | J / M, all six | same to every digit printed |
 | 6 | 100 times stiffer bends a tenth as much, ten times sooner | soft bend at 10t / stiff bend at t = 10 | 9.996 to 10.010 | at most 0.1 % |
 | 6 | L is the same at both stiffnesses | J·d = −0.1975 | −0.1975, both | same to every digit printed |
 
