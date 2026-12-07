@@ -47,6 +47,12 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 3: The dumbbell and the rod
 
+### `rod-readme` (Dec 7 2026)
+
+- Simulation 2's README section: the animation as a `.gif`, the far half's late share, the far end's settling, six table rows.
+- Sizes tried: 800 pixels wide at 10 frames a second 2.4 MB, at 15 3.3 MB, 1000 wide 5.2 MB; 800 at 12.5 gives 2.9 MB.
+- Tests: 1 new, seen to fail while `for_readme` copied the `.mp4`, which GitHub can't play.
+
 ### `rod-settling` (Dec 7 2026)
 
 - One run timed first, as planned, and checked against the modes: at c = 50 the splitting spun the rod up at t = 668.5, not 356.5. Halving dt gave 377.5, so the step was wrong, not the physics. The research had said the path was less accurate there, not by how much.

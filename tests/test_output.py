@@ -159,6 +159,19 @@ class TheFiguresAndAnimations(unittest.TestCase):
         self.assertEqual(path, self.out / "02_rod" / "strain.gif")
         self.assertEqual(path.read_bytes()[:6], b"GIF89a")
 
+    # GitHub plays a .gif in a README but not an .mp4, so docs/figures/ gets one, small enough for git.
+    def test_a_readme_animation_is_a_small_gif_that_loops(self):
+        for ffmpeg_available in (output.animation.writers.is_available("ffmpeg"), False):
+            movie, figure = tiny_animation()
+            output.save_animation(movie, figure, "02_rod", "strain", fps=3, for_readme=True,
+                                  ffmpeg_available=ffmpeg_available, out_root=self.out, figures_root=self.figures)
+            self.assertEqual([path.name for path in self.figures.iterdir()], ["strain.gif"])
+            gif = (self.figures / "strain.gif").read_bytes()
+            self.assertEqual(gif[:6], b"GIF89a")
+            self.assertIn(b"NETSCAPE2.0", gif)
+            if ffmpeg_available:
+                self.assertEqual(int.from_bytes(gif[6:8], "little"), output.README_GIF_WIDTH)
+
 
 if __name__ == "__main__":
     unittest.main()

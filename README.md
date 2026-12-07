@@ -26,7 +26,7 @@ A 2D body made of particles joined by springs that push or pull only along the l
 | 6 | The wrong force law | Share the push evenly across the body, instead of along its bonds, and it never turns: the push's angular momentum vanishes |
 | 7 | The least a body must bend | Spinning up faster needs more strain, with a floor set by the sound speed, and a limit where bonds break |
 
-Simulation 1 is built, 2 and 6 are partly built; the rest are planned. The work order is in [ROADMAP.md](ROADMAP.md), the physics in [docs/THEORY.md](docs/THEORY.md). Every figure draws what the derivation predicts (dashed or dotted) beside what the simulation gave (solid), both labelled, even where they disagree.
+Simulations 1 and 2 are built, 6 partly; the rest are planned. The work order is in [ROADMAP.md](ROADMAP.md), the physics in [docs/THEORY.md](docs/THEORY.md). Every figure draws what the derivation predicts (dashed or dotted) beside what the simulation gave (solid), both labelled, even where they disagree.
 
 Units throughout: each mass is 1, the springs are 1 long at rest with stiffness k = 1, so one unit of time is √(m/k), the time a mass on a spring takes to swing through one radian of its oscillation.
 
@@ -68,6 +68,54 @@ L can't change, so the spin follows the length: ω = L / I, and a longer dumbbel
 
 `sims/01_dumbbell.py`: two unit masses one unit apart, one spring of stiffness k = 1 with a dashpot of strength c = 0.1 along it, stepped every 0.01 units of time with velocity Verlet ([docs/THEORY.md](docs/THEORY.md)). The dumbbell rests until t = 2, then the right mass gets J = 0.1 straight up. The run stops once the breathing's energy has stayed below 10⁻⁹ of the energy the push put in for half a breathing period, here at t = 76.45, about 2 seconds of computing. Every step's numbers are in `out/01_dumbbell/dumbbell.csv`; the predictions against the results are in the table below.
 
+## Simulation 2: the rod
+
+A body with something in the middle: 240 particles in a long thin lattice, 40 along and 6 across, each joined to its neighbours by springs. Push one corner, and the far end can only find out through the springs in between.
+
+![A bending wave crosses the rod, the far end whips, and the rod starts to turn](docs/figures/rod_wave_magnified.gif)
+
+The push goes up on the lower left corner. Red springs are stretched, blue ones squeezed. The near end bends first, while the far end lies still; then the bend arrives, the far end whips about, and the rod begins to turn. The motion is drawn 100 times larger than it is, because at its true size the rod hardly seems to move.
+
+Time is counted in *sound crossings*: one is the time the fastest sound in the rod needs from end to end.
+
+### The turning comes later than the sound
+
+The push sends out two waves. A faint one, stretching and squeezing, runs ahead at about the speed of sound. The big one is a bend, and it is slower.
+
+The faint one gets to the far end on time. The far corner has moved 1 % as far as a rigid rod's would in one crossing after 0.99 crossings, where the speed of sound predicts 1. How sharp that moment is depends on how small a movement counts: a ten-thousandth of a percent is there at 0.80, and 10 % only at 1.27.
+
+But the turning travels with the bend:
+
+![The whole rod has the push's angular momentum at once; its far half gets its share late](docs/figures/far_half_share.png)
+
+The rod as a whole has all of the push's angular momentum from the first instant, as the dumbbell did. Its far half has none. A rigid rod's far half would hold 24.7 % of it, and this one first reaches that after 2.0 crossings, four times later than sound passes the middle. Before that it even dips the wrong way. So the answer to "how much is the rod turning?" is settled at once, and the answer to "which part of it is?" takes a while.
+
+### The far end joins in
+
+After the push the far end is in no hurry to agree with the rest. With dashpots like the ones above, it would keep swinging for hundreds of crossings. So here is the same push with dashpots 100 times stronger, to see where it all ends:
+
+![The far end's spin swings about, then settles at J·d / I](docs/figures/far_end_spin.png)
+
+The far end first swings the wrong way, then overshoots to 1.8 times the final spin, and only then calms down. From 9.6 crossings on, it stays within 10 % of J·d / I, the spin of a rigid body given the same push. Once the wobble has died, it is 0.012 % away.
+
+That is the claim of this project in one curve. Nobody told the rod to be rigid. Its springs and dashpots only act between neighbours, and turning as one is what is left when they have finished.
+
+The dashed line is a prediction with no time steps in it. A small push splits into the rod's natural ways of wobbling, its *modes*; each one dies away at its own known rate, and adding them up again gives the far end's spin. The simulation stays on that line to about a millionth.
+
+How long this takes is the dashpots' doing as much as the rod's: ten times weaker ones would need about 91 crossings. Where it ends doesn't depend on them at all. Dashpots this strong also pass the push along ahead of the sound wave, which is why the far end stirs so early here; the arrival above was timed without any.
+
+### Most of the push becomes heat
+
+Only 1.6 % of the push's energy ends up as sliding and turning. The other 98.4 % goes into wobble, and from there into heat in the dashpots. One particle out of 240 took the whole push, so it shot off far faster than the rod as a whole could ever go, and most of that speed had to be lost to its neighbours. The dashpots take nearly all the energy and none of the angular momentum: they pull along the line between two particles, just as the springs do.
+
+### How it was made
+
+All with J = 0.01 and k = 1, stepped every 0.05 units of time; one sound crossing is 37.2 of them.
+
+- **The animation:** `sims/02_rod.py`, dashpots c = 0.5, about a minute and a half. It also makes one of a push 100 times harder, at its true size.
+- **The two waves and the arrival:** `sims/02_rod_waves.py` draws stretching and bending apart; `sims/02_rod_arrival.py` times the far corner (no dashpots) and the far half's share (c = 0.5).
+- **The settling:** `sims/02_rod_settling.py`, c = 50, about 10 seconds. The far end is the last 5 columns, and its spin is the turn that fits their motion best.
+
 ## Stiffer and stiffer, towards Newton
 
 Newton's rigid body turns the instant it is pushed. Is that because the push reaches every part at once? No: a push can reach every part at once and turn nothing. What matters is how it is shared.
@@ -93,12 +141,18 @@ Each prediction, its formula from [docs/THEORY.md](docs/THEORY.md), and what the
 | 1 | The far mass's force 0.01 after the push | along k J²t² / 2ℓ = 5.0000e-7, sideways k J³t³ / 2ℓ² = 5.0000e-10 | 5.0000e-7, 5.0000e-10 | same to every digit printed |
 | 1 | The settled spin, from the shape at rest (the brief's formula) | J·d / I = 0.1 | 0.0990221 | −0.98 % |
 | 1 | The settled spin, from the stretched shape | L / I with k (ℓ − ℓ₀) = μ ω² ℓ, 0.0990219 | 0.0990221 | +2.7e-6 |
+| 2 | The first signal reaches the far end (moved 1 % of a rigid rod's way) | L / v_L = 1 crossing | 0.992 | −0.8 % |
+| 2 | The same, for other thresholds: 0.0001 %, 0.01 %, 10 % | 1 crossing | 0.804, 0.881, 1.265 | −20 %, −12 %, +27 % |
+| 2 | The far end turns with the rod (within 10 % for good), c = 50 | from the modes, 9.57 crossings | 9.57 | none at the 0.013 between samples |
+| 2 | The far end's spin once settled | J·d / I = −6.073e-6 | −6.072e-6 | −0.012 % |
+| 2 | The push's energy left as sliding and turning | the rigid rod's, 1.6161 % | 1.6161 % | same to every digit printed |
+| 2 | L stays through the settling | J·d | J·d | largest drift 4e-15 |
 | 6 | 100 times stiffer bends a tenth as much, ten times sooner | soft bend at 10t / stiff bend at t = 10 | 9.996 to 10.010 | at most 0.1 % |
 | 6 | L is the same at both stiffnesses | J·d = −0.1975 | −0.1975, both | same to every digit printed |
 
 ## Running it
 
-Python 3 with numpy and matplotlib, their versions pinned in `requirements.txt`; ffmpeg for `.mp4` animations (without it they're saved as `.gif`). The project keeps its own copy of these in `.venv`, made once:
+Python 3 with numpy and matplotlib, their versions pinned in `requirements.txt`; ffmpeg for `.mp4` animations and the README's small `.gif` (without it every animation is saved as a `.gif`). The project keeps its own copy of these in `.venv`, made once:
 
 ```
 python -m venv .venv

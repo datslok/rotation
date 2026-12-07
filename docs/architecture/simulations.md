@@ -26,7 +26,7 @@ Each simulation is a short script in `sims/`, numbered as in the brief, built on
 - **`run_wave(J, c, until, every, label)`** pushes the corner and hands the stepping to `runs.run_frames`.
 - **`animate`** draws the bonds coloured by their true strain on a fixed blue–grey–red scale, ending at the 99.5 % quantile of the strain over the whole run, so the corner's first jolt doesn't wash out the wave. A dotted line marks the sound front, v_L·t from the pushed end; the clock counts sound crossings (`CROSSING`, 37.2). Six frames are saved as PNGs to check by eye.
 - **Two runs:** J = 0.01 drawn 100× larger, and J = 1 at true scale. The factor is their ratio, so a linear body would look the same in both: what differs is the nonlinearity.
-- **About 1.5 minutes** in the visible window (`python -I tools/visible_run.py --timeout 300 sims/02_rod.py`), most of it drawing the 662 frames. The animations stay in `out/02_rod/` until the README's way of showing them is chosen.
+- **About 1.5 minutes** in the visible window (`python -I tools/visible_run.py --timeout 300 sims/02_rod.py`), most of it drawing the 662 frames. The small push also goes to docs/figures/ as the README's `.gif`.
 
 ### Stretching and bending
 

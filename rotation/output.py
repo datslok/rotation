@@ -5,6 +5,7 @@ Matplotlib draws off screen: the Agg backend is set here, before pyplot is impor
 blocks a run (CLAUDE.md rule 11). Simulations import pyplot from this module, so the order can't go wrong.
 """
 
+import subprocess
 from pathlib import Path
 
 import matplotlib
@@ -123,6 +124,27 @@ def animation_writer(ffmpeg_available):
     return "pillow", ".gif"
 
 
+# GitHub plays a .gif in a README, but not an .mp4 kept in the repo. Git keeps every version of it, so it is small:
+# 800 pixels wide, 64 colours, and 12.5 frames a second, as a .gif counts its frames' times in hundredths of a second.
+# The last frame holds for a second before it loops. Without ffmpeg the animation is already a .gif, copied as it is.
+README_GIF_WIDTH = 800
+README_GIF_FILTER = (f"fps=12.5,scale={README_GIF_WIDTH}:-1:flags=lanczos,split[a][b];"
+                     "[a]palettegen=max_colors=64[colours];[b][colours]paletteuse=dither=none")
+README_GIF_TIMEOUT = 60.0
+
+
+def save_readme_gif(path, figures_root=README_FIGURES):
+    if path.suffix == ".gif":
+        copy_to_readme(path, figures_root)
+        return
+    figures = Path(figures_root)
+    figures.mkdir(parents=True, exist_ok=True)
+    subprocess.run([pyplot.rcParams["animation.ffmpeg_path"], "-v", "error", "-y", "-i", str(path),
+                    "-vf", README_GIF_FILTER, "-loop", "0", "-final_delay", "100", str(figures / f"{path.stem}.gif")],
+                   check=True, stdin=subprocess.DEVNULL, timeout=README_GIF_TIMEOUT)
+
+
+# for_readme also makes the README's .gif.
 # progress_callback(frame, n_frames), if given, is called as each frame is written, so a long one can show its bar.
 def save_animation(movie, figure, simulation, name, fps, for_readme=False, progress_callback=None,
                    ffmpeg_available=None, out_root=OUT,
@@ -134,5 +156,5 @@ def save_animation(movie, figure, simulation, name, fps, for_readme=False, progr
     movie.save(path, writer=writer, fps=fps, progress_callback=progress_callback)
     pyplot.close(figure)
     if for_readme:
-        copy_to_readme(path, figures_root)
+        save_readme_gif(path, figures_root)
     return path
