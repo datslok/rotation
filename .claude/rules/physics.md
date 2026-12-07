@@ -15,6 +15,7 @@ The model is the user's (CLAUDE.md rule 1), recorded in `docs/THEORY.md`, which 
 
 - **Internal forces are central:** equal, opposite and along the line between the two particles. That is what makes dL/dt equal the outside torque at every instant, mid-wave too.
 - **Damping is a dashpot on each bond:** a force along the bond, proportional to how fast it stretches. Never a drag on velocities, a thermostat or a velocity rescale: each of those removes angular momentum and would fake the result.
+- **Animations about the speed of sound use the user's switching dashpots** (`switch_on_strain`, the threshold printed on the figure); measurements never do (`docs/SHOWING.md`).
 - **The integrator keeps L to rounding;** a check that it does is a test, not a hope. A smaller time step is checked by halving it.
 - **Pushes go in as written:** an impulse adds Δv = J / m to one particle in one step; a force over time is applied over several steps, its shape a named function.
 - **Simulation 6 breaks L on purpose;** its rule lives in its own script, never in the shared package, and its test asserts the failure.
