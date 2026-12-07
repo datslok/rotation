@@ -10,6 +10,8 @@ from rotation.vectors import cross, rotate
 # Newton's method stops once a step moves the length by less than this many roundings of it.
 NEWTON_ROUNDINGS = 4.0
 NEWTON_MOST_STEPS = 100
+# How many times omega_from_modes works out at once: 2000 × the rod's 480 modes is 8 MB an array.
+TIMES_PER_BLOCK = 2000
 
 
 # The spin a short impulse J gives, once the body turns together: ω = J·d / I, the lever arm's cross product with J
@@ -74,6 +76,19 @@ def velocities_from_modes(rest, start_velocities, masses, bonds, k, c, times):
     shares = shapes.T @ (root_masses * start_velocities.reshape(-1))
     speeds = damped_mode_speeds(squared_frequencies, c / k, times) * shares
     return (speeds @ shapes.T / root_masses).reshape(len(times), len(rest), 2)
+
+
+# The spin of the chosen particles alone, from the modes: their best-fit turn is linear in the velocities, so each
+# mode has its own share of it. The times go in blocks, so a long stretch of them doesn't fill the memory.
+def omega_from_modes(rest, start_velocities, masses, bonds, k, c, times, chosen):
+    squared_frequencies, shapes = modes.all_modes(rest, masses, bonds, k)
+    root_masses = np.sqrt(np.repeat(masses, 2))
+    shares = shapes.T @ (root_masses * start_velocities.reshape(-1))
+    mode_velocities = (shapes / root_masses[:, None]).T.reshape(-1, len(rest), 2)
+    spins = shares * [measure.rigid_fit(rest[chosen], velocities[chosen], masses[chosen])[1]
+                      for velocities in mode_velocities]
+    return np.concatenate([damped_mode_speeds(squared_frequencies, c / k, times[first:first + TIMES_PER_BLOCK]) @ spins
+                           for first in range(0, len(times), TIMES_PER_BLOCK)])
 
 
 def reduced_mass(masses):

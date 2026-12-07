@@ -82,10 +82,10 @@ Milestone ✔: the deformation wave seen crossing the rod, and ω settling at J�
 
 Milestone: the key figure: spin-up time falls as 1 / v_s while the final ω stays at J·d / I.
 
-- [ ] Simulation 3, the stiffness sweep: spin-up time and final ω against v_s, log-log
+- [x] Simulation 3, the stiffness sweep: spin-up time and final ω against v_s, log-log
   - [x] The plan: the spin-up drawn twice, c = 50√k and c = 50: `sweep-plan` ([SHOWING](docs/SHOWING.md))
-  - [ ] `sims/03_stiffness.py`: both lines, the arrival, the final ω; tests of the run
-  - [ ] README section and the table's rows
+  - [x] `sims/03_stiffness.py`: both lines, the arrival, the final ω; tests of the run: `stiffness-sweep` ([simulations](docs/architecture/simulations.md))
+  - [x] README section and the table's rows: `stiffness-sweep`
 - [ ] Simulation 4, where you push: ω zero through the centre, linear in the lever arm
 
 ## Phase 5: When τ = Iα holds, and the wrong force law

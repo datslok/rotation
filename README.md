@@ -26,7 +26,7 @@ A 2D body made of particles joined by springs that push or pull only along the l
 | 6 | The wrong force law | Share the push evenly across the body, instead of along its bonds, and it never turns: the push's angular momentum vanishes |
 | 7 | The least a body must bend | Spinning up faster needs more strain, with a floor set by the sound speed, and a limit where bonds break |
 
-Simulations 1 and 2 are built, 6 partly; the rest are planned. The work order is in [ROADMAP.md](ROADMAP.md), the physics in [docs/THEORY.md](docs/THEORY.md). Every figure draws what the derivation predicts (dashed or dotted) beside what the simulation gave (solid), both labelled, even where they disagree.
+Simulations 1 to 3 are built, 6 partly; the rest are planned. The work order is in [ROADMAP.md](ROADMAP.md), the physics in [docs/THEORY.md](docs/THEORY.md). Every figure draws what the derivation predicts (dashed or dotted) beside what the simulation gave (solid), both labelled, even where they disagree.
 
 Units throughout: each mass is 1, the springs are 1 long at rest with stiffness k = 1, so one unit of time is √(m/k), the time a mass on a spring takes to swing through one radian of its oscillation.
 
@@ -116,6 +116,24 @@ All with J = 0.01 and k = 1, stepped every 0.05 units of time; one sound crossin
 - **The two waves and the arrival:** `sims/02_rod_waves.py` draws stretching and bending apart; `sims/02_rod_arrival.py` times the far corner (no dashpots) and the far half's share (c = 0.5).
 - **The settling:** `sims/02_rod_settling.py`, c = 50, about 10 seconds. The far end is the last 5 columns, and its spin is the turn that fits their motion best.
 
+## Simulation 3: the stiffness sweep
+
+Newton's rigid body starts turning the instant it is pushed. Real ones don't. So take simulation 2's rod, make its springs stiffer and stiffer, up to 10,000 times, and see where that leads.
+
+![Stiffer rods feel the push sooner; calming down takes dashpots too](docs/figures/stiffness_times.png)
+
+**The push arrives sooner** (green). Sound travels as the square root of the stiffness, so springs 100 times stiffer carry the push across in a tenth of the time. On these axes that is a straight line of slope −1, and the simulation gives −1.000.
+
+**The far end joins in sooner too, if the dashpots keep up** (blue). When they grow with the square root of the stiffness, a stiffer rod is the same rod on a faster clock, so this slope has to be −1. Getting it checks the simulation more than it tests nature.
+
+**If they don't keep up, stiffness hardly helps** (orange). A stiffer rod swings faster, but a dashpot only cares how fast its spring stretches, not how stiff it is. So each second it takes the same share of the wobble, however many swings that second holds. Stiff springs deliver the news; only dashpots make the far end settle down about it.
+
+![However stiff, every rod ends at the same spin](docs/figures/stiffness_omega.png)
+
+And every rod that was run until it settled ends at the same spin, J·d / I, to 0.05 %. The stiffness decides when, never whether, and never how much. So the end of the road, infinite stiffness, means "starts at once", and not "doesn't start".
+
+Made by `sims/03_stiffness.py` in about two minutes: J = 0.01, dashpots c = 50√k or c = 50, and none for the arrival. The time step shrinks as 1 / √k. The orange line beyond its three squares is a prediction only, from the modes, as those runs would take too long. Its small steps are real: which swing is the last one outside the 10 % band changes with the stiffness.
+
 ## Stiffer and stiffer, towards Newton
 
 Newton's rigid body turns the instant it is pushed. Is that because the push reaches every part at once? No: a push can reach every part at once and turn nothing. What matters is how it is shared.
@@ -148,6 +166,10 @@ Each prediction, its formula from [docs/THEORY.md](docs/THEORY.md), and what the
 | 2 | The far half's share of L once settled, c = 50 | the rigid rod's, 24.684 % | 24.682 % | −0.005 % of it |
 | 2 | The push's energy left as sliding and turning | the rigid rod's, 1.6161 % | 1.6161 % | same to every digit printed |
 | 2 | L stays through the settling | J·d | J·d | largest drift 4e-15 |
+| 3 | The push's arrival against the speed of sound | slope −1 | −1.000 at all four thresholds | at most 0.02 % |
+| 3 | The spin-up time, dashpots growing as √k | slope −1 | −1.000 | none printed |
+| 3 | The spin-up time at k = 10 and 30, dashpots fixed | from the modes, 318.0 and 328.6 | 318.0, 328.6 | same to every digit printed |
+| 3 | The far end's final spin, seven rods | J·d / I | 0.9995 to 1.0005 of it | at most 0.055 % |
 | 6 | 100 times stiffer bends a tenth as much, ten times sooner | soft bend at 10t / stiff bend at t = 10 | 9.996 to 10.010 | at most 0.1 % |
 | 6 | L is the same at both stiffnesses | J·d = −0.1975 | −0.1975, both | same to every digit printed |
 
