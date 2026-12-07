@@ -1,6 +1,6 @@
 # Showing the physics
 
-How each simulation shows what [THEORY.md](THEORY.md) derives: its pushes, its figures and animations, and the invented law simulation 6 draws for comparison. Each choice carries who made it and when; a standing rule is in bold. Split from THEORY.md's "Decided so far" on Dec 6 2026, word for word, when it passed its size budget.
+How each simulation shows what [THEORY.md](THEORY.md) derives: its pushes, its figures and animations, and the two invented laws simulation 6 draws for comparison. Each choice carries who made it and when; a standing rule is in bold. Split from THEORY.md's "Decided so far" on Dec 6 2026, word for word, when it passed its size budget.
 
 ## Decided so far
 

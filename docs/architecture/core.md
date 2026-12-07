@@ -49,7 +49,6 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 - **`best_fit_turn(rest, positions, masses)` returns the shift and the angle** a body has slid and turned from its rest shape, by least squares weighted by mass: tan θ = Σ m (a × b) / Σ m (a · b), with a and b the offsets from the centre of mass at rest and now. A deformation with no turn in it, such as an even stretch, leaves the angle alone.
 - **`deformation(rest, positions, masses)`** is what is left once that slide and turn are taken out: each particle's distance from the rigid shape, in the body's own frame.
 - **`angular_momentum_about(point, …)`** takes any fixed point, so a part of a body can be asked for its share; `angular_momentum` is the one about the centre of mass.
-- **`runs.run_frames(…, switch_on_strain)`** can start every dashpot off and switch each on, for good, once its spring has strained that much; `dashpots_on` says which are on in each frame. Without it, all are on.
 - **`stretch_and_bend(rest, bonds, strains)`** splits a rod's strain along its length, slice by slice, into a stretch and a curvature: a straight-line fit across each slice, from the bonds along the rows. Rows are interpolated to the same places, as odd ones sit half a spacing along and a bend would otherwise leak into the stretch.
 - **`lattice.last_columns(n_along, n_across, n_columns)`:** the far end's patch, the particles of a rod's last columns in index order; 5 columns for the spin-up time.
 - **`omegas`:** the chosen particles' own spin in every frame. **`last_time_outside`:** the spin-up time, None if the run ends outside the band.
@@ -80,8 +79,8 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 `rotation/runs.py` holds what animating simulations share.
 
 - **`run_frames(positions, velocities, masses, bonds, k, c, dt, until, every, progress_label)`:** steps a body from its start, a push already in its velocities, and keeps its positions, its velocities, every bond's strain and its L each `every` time units. The rest lengths come from the start, which must be unstressed. A push that lasts goes in as `outside_force`, a function from the time to every particle's force.
+- **`run_frames(…, switch_on_strain)`** can start every dashpot off and switch each on, for good, once its spring has strained that much; `dashpots_on` says which are on in each frame. Without it, all are on.
 - **`load_simulation(file_name)`:** a script in `sims/` as a module, so tests and other scripts can use its constants and functions; its name starts with a digit, which an import can't name.
-- **Tests** (`tests/test_runs.py`): a frame at the start and one each interval; each frame's strain its bonds' strain; L the push's in every frame, to 1e-10; the last frame equal, bit for bit, to stepping by hand.
 
 ## The output
 

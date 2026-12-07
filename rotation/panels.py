@@ -52,8 +52,8 @@ def plain_clock(t):
     return f"t = {t:.0f}"
 
 
-# One panel per body, stacked or side by side, on one clock, axes and colour scale. Each panel is (title, dict): its frames and
-# strains, a readout text per frame, and, if it has them, the push's arrows, a front (its x in each frame, NaN once it
+# One panel per body, stacked or side by side, on one clock, axes and colour scale. Each panel is (title, dict): its
+# frames and strains, a readout text per frame, and, if it has them, the push's arrows, a front (its x in each frame, NaN once it
 # has left, and its label), or a colour scale of its own (limit, label). A push that lasts has "pushed", its particles
 # and when it ends: the arrows then follow them. `clock` turns a time into the text after the heading. Returns the
 # animation's path.

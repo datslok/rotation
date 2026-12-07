@@ -14,6 +14,14 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 5: When τ = Iα holds, and the wrong force law (simulation 6 started early)
 
+### `docs-review-phase5` (Dec 7 2026)
+
+- The phase closed: marked done, phase 6 current in the roadmap and CLAUDE.md; the roadmap's substeps folded into their steps.
+- A gap found: the README's table had no row for the even split's lost L; added from simulation 6's CSV, at most 1.9e-15 where J·d is −0.1975. THEORY's prediction still named the brief's "copy the force", which the user had replaced with an even share.
+- Fixed: the roadmap had the user choosing the breaking bonds in phase 1, where THEORY leaves them to phase 6; phase 6 now opens with that plan.
+- Moved in `docs/architecture/`: the switching dashpots to the runs' section, `tests/test_runs.py`'s list to `core-tests.md`.
+- Rerun, as `rotation/runs.py` had changed: simulation 1, and simulation 2's settling and arrival, their README figures byte for byte the same. Simulations 5 and 6 (sideways) checked against their CSVs. The animations weren't rerun: `rotation/panels.py` draws stacked panels as before, by reading the change.
+
 ### `sideways-law` (Dec 7 2026)
 
 - Simulation 6's extra experiment, the user's go: the even split is instant and blind to direction at once, so a law that breaks only the direction (`docs/SHOWING.md`).
