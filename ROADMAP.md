@@ -97,12 +97,14 @@ Milestone: the error of τ = Iα against T / t_force, its slope measured and rep
   - [x] The plan: the far end's spin against Newton's, a smooth push and a switched one: `slow-fast-plan` ([SHOWING](docs/SHOWING.md))
   - [x] `sims/05_slow_and_fast.py`: the error's two lines, the spin curves, two rods animated; tests: `slow-and-fast` ([simulations](docs/architecture/simulations.md))
   - [x] Its page, README section and the table's rows: `slow-and-fast`
-- [ ] Simulation 6, the wrong force law: "copy the force" breaks L; its test asserts it does
+- [x] Simulation 6, the wrong force law: "copy the force" breaks L; its test asserts it does
   - [x] Three universes, one animation (brought forward): the lattice, Newton's rigid body, the shared push: `three-universes`
   - [x] Push arrows and spring forces on each panel; the invented law no longer called causal: `universe-forces`
   - [x] The invented law named "fully rigid relativity": `fully-rigid-name`
   - [x] Stiffer and stiffer, towards Newton: animation and explanation: `stiffer-to-newton` ([LIMIT](docs/LIMIT.md))
   - [x] Whether angular momentum is assumed or explained, in the user's chosen words: `why-L-is-kept` ([LIMIT](docs/LIMIT.md))
+  - [x] Sideways dampers, an extra experiment: only the direction changed; its page: `sideways-law` ([SHOWING](docs/SHOWING.md))
+- [ ] Docs review closes the phase (`docs-review` skill)
 
 ## Phase 6: The least a body must bend to start turning
 
