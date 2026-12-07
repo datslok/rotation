@@ -1,6 +1,6 @@
 # The simulations
 
-Covers: `sims/`, `tests/test_dumbbell.py`, `tests/test_wrong_force.py`, `tests/test_stiffer.py`, `tests/test_stiffness.py`, `tests/test_where_you_push.py`, `tests/test_slow_and_fast.py`, `tests/test_sideways.py`, `tests/test_wheel_strain.py`
+Covers: `sims/`, `tests/test_dumbbell.py`, `tests/test_wrong_force.py`, `tests/test_stiffer.py`, `tests/test_stiffness.py`, `tests/test_where_you_push.py`, `tests/test_slow_and_fast.py`, `tests/test_sideways.py`, `tests/test_wheel_strain.py`, `tests/test_breaking.py`
 
 Each simulation is a short script in `sims/`, numbered as in the brief, built on the shared package ([core.md](core.md)). What each one shows is on its page in `docs/simulations/`, its results against the derivation in the README; the physics as decided is in [THEORY.md](../THEORY.md).
 
@@ -149,7 +149,27 @@ Each simulation is a short script in `sims/`, numbered as in the brief, built on
 
 Growing over 0, 0.3, 1 and 3 crossings it is 1.251, 1.230, 1.150 and 1.057 with weak dashpots, and 1.686, 1.560, 1.160 and 1.056 with none.
 
+## Simulation 7, breaking the wheel
+
+`sims/07_breaking.py`, a little over two minutes (`python -I tools/visible_run.py --timeout 300 sims/07_breaking.py`): a figure, three CSVs and an animation. The wheel, its push and c = 0.5 come from `sims/07_wheel_strain.py`.
+
+- **`spin_up`** has its own loop, as the breaking rule stays out of the shared package. `whole`, true or false per bond, says which springs are left; their dashpots go with them.
+- **The push** grows steadily (`strength`), reaching bending's limit after 3 crossings, and is held from the first snap on. α is read at that snap.
+- **`predicted_snap`** adds the stretch from spinning, which grows as ω², to the bending's.
+
+| α at the first snap | Bending alone, solved exactly | Smooth disc, 8 v_T² / R² × 0.1 % | Simulated |
+|---|---|---|---|
+| R = 5 | 1.801e-4 | 1.197e-4 | 1.825e-4 |
+| R = 8 | 4.951e-5 | 4.517e-5 | 4.985e-5 |
+| R = 12 | 2.195e-5 | 2.105e-5 | 2.201e-5 |
+| R = 16 | 1.111e-5 | 1.169e-5 | 1.115e-5 |
+| Its power of R | −2.379 | −2 | −2.388 |
+
+Growing over 0.3, 1, 2, 3, 5 and 10 crossings at R = 16, as a share of bending alone: 1.166, 1.000, 0.999, 1.003, 0.988, 0.946 (with spinning, predicted 1.000, 0.999, 0.997, 0.994, 0.983, 0.944).
+
 ## Tests
+
+`tests/test_breaking.py`, on a wheel of radius 5: only a stretched spring snaps, and for good; the push grows, then is held, and its turn is that added up twice; the first snap at the slow solution's α, the same with half the time step; spinning bringing it forward; L equal to what the push gave while the wheel tears; a weaker push leaving it whole.
 
 `tests/test_wheel_strain.py`, on a wheel of radius 5: the push's growth, and the turn as that added up twice; L following the torque while the wheel turns, with no slide; an even shear giving its own strain in every direction; a crossing; the radius by mass; twice the push, twice the bend; a gentle push at the exact solution and a sudden one above it, dashpots or not; the brief's line by hand.
 
