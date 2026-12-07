@@ -23,10 +23,10 @@ A 2D body made of particles joined by springs that push or pull only along the l
 | 3 | The stiffness sweep | Stiffer bodies start turning sooner and end at the same spin |
 | 4 | Where you push | Through the centre it slides; off centre ω grows with the lever arm |
 | 5 | Slow and fast forces | τ = Iα gets better the more slowly the force changes, and fails for a quick push, while the body still bends |
-| 6 | The wrong force law | Share the push evenly across the body, instead of along its bonds, and it never turns: the push's angular momentum vanishes |
+| 6 | The wrong force law | Share the push evenly, or let forces point across the bonds, and the turning disappears: its angular momentum is gone |
 | 7 | The least a body must bend | Spinning up faster needs more strain, with a floor set by the sound speed, and a limit where bonds break |
 
-Simulations 1 to 5 are built, 6 partly; 7 is planned. The work order is in [ROADMAP.md](ROADMAP.md), the physics in [docs/THEORY.md](docs/THEORY.md). Every figure draws what the derivation predicts (dashed or dotted) beside what the simulation gave (solid), both labelled, even where they disagree.
+Simulations 1 to 6 are built; 7 is planned. The work order is in [ROADMAP.md](ROADMAP.md), the physics in [docs/THEORY.md](docs/THEORY.md). Every figure draws what the derivation predicts (dashed or dotted) beside what the simulation gave (solid), both labelled, even where they disagree.
 
 Units throughout: each mass is 1, the springs are 1 long at rest with stiffness k = 1 (where stiffer ones join in, k = 1 is the softest), so one unit of time is √(m/k), the time a mass on a spring takes to swing through one radian of its oscillation.
 
@@ -92,6 +92,18 @@ But lasting long isn't enough. A smooth push given 10 times more slowly is follo
 
 **The full story:** [docs/simulations/SLOW_AND_FAST.md](docs/simulations/SLOW_AND_FAST.md), with both kinds of push, and why nobody notices.
 
+## Simulation 6: the wrong force law
+
+What lets a thing turn? Here is the real rod beside one with a single thing changed: an invented damper on every bond, whose forces point sideways, across the bond.
+
+![Two rods after the same push: only the one with real forces is still turning](docs/figures/giving_up_t1100.png)
+
+Same push, same springs, nothing instant. The real rod keeps turning. The other one starts to, and then gives up, with nobody touching it. It still slides just as fast, but its angular momentum has vanished.
+
+So what lets a body turn is the direction of the forces inside it, not their speed.
+
+**The full story:** [docs/simulations/WRONG_FORCE.md](docs/simulations/WRONG_FORCE.md), with the first invented law, how fast the turning dies, and what real friction does instead.
+
 ## Stiffer and stiffer, towards Newton
 
 Newton's rigid body turns the instant it is pushed. Is that because the push reaches every part at once? No: a push can reach every part at once and turn nothing. What matters is how it is shared.
@@ -135,6 +147,8 @@ Each prediction, its formula from [docs/THEORY.md](docs/THEORY.md), and what the
 | 5 | The error itself at 10 bends, smooth and switched | from the modes, 0.3698 % and 2.1814 % | 0.3700 %, 2.1861 % | +0.05 %, +0.2 % |
 | 6 | 100 times stiffer bends a tenth as much, ten times sooner | soft bend at 10t / stiff bend at t = 10 | 9.996 to 10.010 | at most 0.1 % |
 | 6 | L is the same at both stiffnesses | J·d = −0.1975 | −0.1975, both | same to every digit printed |
+| 6 | Sideways dampers keep momentum | J | J | largest drift 2.7e-15 |
+| 6 | Sideways dampers lose L: what is left at t = 200, 500, 1100 | a rod turning as one (an estimate), 46.13 %, 14.45 %, 1.42 % | 46.65 %, 14.46 %, 1.39 % | at most 5.4 points, at t = 12 |
 
 ## Running it
 

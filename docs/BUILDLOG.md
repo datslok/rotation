@@ -14,6 +14,14 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 5: When τ = Iα holds, and the wrong force law (simulation 6 started early)
 
+### `sideways-law` (Dec 7 2026)
+
+- Simulation 6's extra experiment, the user's go: the even split is instant and blind to direction at once, so a law that breaks only the direction (`docs/SHOWING.md`).
+- The choice offered in terms of laws and dampers didn't get across; two people circling on a rope did, and is on the page.
+- Checked first, from the slow modes: the estimate of a rod turning as one holds although the rod still bends. At strength 0.5 (time constant 103) L is 41.8 % at t = 100 against 38.0 %; at 0.2, 71.0 % against 67.9 %.
+- Measured at 0.2: 1.39 % of L left at t = 1100, 1.42 % estimated; momentum kept to 2.7e-15; turned 8.9° as drawn, the real rod 38.3°.
+- Tests: 5 new. Plants caught, 5 of 5: the damper along the bond, the rate doubled, a global drag, a group of bonds left out, the wrong particle pushed.
+
 ### `slow-and-fast` (Dec 7 2026)
 
 - Simulation 5, as planned: smooth pushes' slope −2.069 from 3 to 10 bends, the modes' −2.069 there and −2.002 from 10 to 100; switched ones' −0.999 against −1.000.

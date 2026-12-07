@@ -1,6 +1,6 @@
 # The simulations
 
-Covers: `sims/`, `tests/test_dumbbell.py`, `tests/test_wrong_force.py`, `tests/test_stiffer.py`, `tests/test_stiffness.py`, `tests/test_where_you_push.py`, `tests/test_slow_and_fast.py`
+Covers: `sims/`, `tests/test_dumbbell.py`, `tests/test_wrong_force.py`, `tests/test_stiffer.py`, `tests/test_stiffness.py`, `tests/test_where_you_push.py`, `tests/test_slow_and_fast.py`, `tests/test_sideways.py`
 
 Each simulation is a short script in `sims/`, numbered as in the brief, built on the shared package ([core.md](core.md)). What each one shows is on its page in `docs/simulations/`, its results against the derivation in the README; the physics as decided is in [THEORY.md](../THEORY.md).
 
@@ -106,7 +106,7 @@ Each simulation is a short script in `sims/`, numbered as in the brief, built on
 
 ## Simulation 6, the wrong force law: three universes
 
-`sims/06_wrong_force.py`, so far its animation ([SHOWING.md](../SHOWING.md), "three universes"): simulation 2's rod, hard push (J = 1, true scale), damping and clock, under three sets of laws stacked in one animation, each panel titled with its laws and reading out its angular momentum against the push's J·d.
+`sims/06_wrong_force.py`, its first animation ([SHOWING.md](../SHOWING.md), "three universes"): simulation 2's rod, hard push (J = 1, true scale), damping and clock, under three sets of laws stacked in one animation, each panel titled with its laws and reading out its angular momentum against the push's J·d.
 
 - **It uses simulation 2's script** (`runs.load_simulation("02_rod.py")`) for the constants and the run, so the first panel is that run and nothing is copied.
 - **Ours:** `rod.run_wave`. **Newton's ideal rigid body:** `predict.rigid_body_after_impulse` at each frame's time, an idealisation drawn for comparison. **"Fully rigid relativity", the invented law:** `share_the_push`, Δv = J / M on every particle, then the same integrator, whose springs never stretch. The invented law lives in this script only.
@@ -122,7 +122,17 @@ Each simulation is a short script in `sims/`, numbered as in the brief, built on
 - **The CSV** holds each body's L, largest bend (`measure.deformation`) and whole-body angle. `bend_ratios` compares matching moments, the soft rod at 10t with the stiff one at t; the two largest bends in the frames gave 10.83, as the stiff rod's peak falls between frames.
 - **About 1.5 minutes** in the visible window (`python -I tools/visible_run.py --timeout 300 sims/06_stiffer_to_newton.py`); a frame every 2 time units, five saved as PNGs, t = 150 also for the README.
 
+## Simulation 6, the sideways dampers
+
+`sims/06_sideways.py` ([SHOWING.md](../SHOWING.md), "sideways"), just under two minutes (`python -I tools/visible_run.py --timeout 300 sims/06_sideways.py`): a figure, its CSV and an animation.
+
+- **`sideways_kick`** is the real dashpot's kick handed positions turned a quarter turn, so it acts across each bond; nothing is copied.
+- **`run_sideways`** has its own stepping loop, as the invented law stays out of the shared package: half a sideways kick before and after each ordinary step. At strength 0 it gives `runs.run_frames` bit for bit.
+- **`braking_rate`**, c Σ ℓ² / I, is the estimate's: exact for a body turning as one. The rod is still bending, so L strays from it by up to 5.35 points of J·d, at t = 12; by t = 500 the two are 14.46 % and 14.45 %.
+
 ## Tests
+
+`tests/test_sideways.py`, on an 8 × 4 rod: a body turning as one braked at the derived rate, by one short kick; that rate by hand; stretching along a bond left alone; momentum kept and L lost on purpose; with no sideways dampers, the real rod exactly.
 
 `tests/test_slow_and_fast.py`, on an 8 × 4 rod: both pushes deliver all of J, and the modes get the same ones; L follows the torque and P the force, with either dashpot scheme, on a push hard enough to turn the rod; the far end within 1e-4 of the modes; from 5 bends to 50, a smooth push's error 100 times smaller and a switched one's 10 times.
 

@@ -74,6 +74,7 @@ Each is derived here, then measured; the README reports both, even when they dis
 | The same small push on springs k times stiffer, c ∝ √k | the same bending, √k times smaller and √k times sooner ([LIMIT.md](LIMIT.md)) | 6 |
 | The error of τ = Iα against how fast the force changes | ∝ (T / t_force)², slope about 2, T the bending time, for a force that changes smoothly; ∝ T / t_force, slope 1, for one switched on and off ([SHOWING.md](SHOWING.md)) | 5 |
 | A non-central "copy the force" rule breaks L | L not conserved | 6 |
+| Dampers across the bonds kill the turning, and momentum is kept | once the body turns as one, L dies at the rate c Σ ℓ² / I *(derived here)*, ℓ the bonds' lengths | 6 |
 | The least a body must bend to start turning: a lower bound, not an equality; α = τ / I, the push through the surface | peak strain ≥ K·αR² / v², K and v set by the route ([research/MINIMUM_STRAIN.md](research/MINIMUM_STRAIN.md)): ½ with the fastest wave (causal), ⅛ with shear (a disc pushed evenly round its rim); which one to test is still open | 7 |
 | The fastest spin-up before bonds break | α_max ≈ ε_break v² / (K·R²), with the same K and v | 7 |
 
