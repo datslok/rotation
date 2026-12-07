@@ -5,7 +5,7 @@ value come from the same place (docs/THEORY.md, "Predictions the simulations tes
 import numpy as np
 
 from rotation import forces, measure, modes
-from rotation.vectors import cross, rotate
+from rotation.vectors import cross, rotate, sideways
 
 # Newton's method stops once a step moves the length by less than this many roundings of it.
 NEWTON_ROUNDINGS = 4.0
@@ -34,20 +34,49 @@ def rigid_body_after_impulse(rest, masses, pushed, J, t):
 def rigid_velocities_after_impulse(rest, masses, pushed, J):
     offsets = rest - measure.centre_of_mass(rest, masses)
     omega = omega_from_impulse(offsets[pushed], J, measure.moment_of_inertia(rest, masses))
-    return J / np.sum(masses) + omega * np.stack([-offsets[:, 1], offsets[:, 0]], axis=1)
+    return J / np.sum(masses) + omega * sideways(offsets)
+
+
+# The pull in each bond, positive when it pulls, when the springs alone balance a load on every particle. A small
+# displacement u makes them push back with −K u, so K u = load. The load must have no net force or torque, as springs
+# can't balance those. Adding the three rigid motions as if they were stiff makes the matrix solvable, and as the load
+# doesn't push along them, they stay 0 and change nothing.
+def balancing_pulls(positions, bonds, load, k):
+    offsets = positions - np.mean(positions, axis=0)
+    rigid = np.zeros((2 * len(positions), modes.RIGID_MOTIONS))
+    rigid[0::2, 0] = 1.0
+    rigid[1::2, 1] = 1.0
+    rigid[:, 2] = sideways(offsets).reshape(-1)
+    rigid /= np.linalg.norm(rigid, axis=0)
+    stiffness = modes.stiffness_matrix(positions, bonds, k) + k * rigid @ rigid.T
+    displacement = np.linalg.solve(stiffness, load.reshape(-1)).reshape(-1, 2)
+    along = forces.bond_vectors(positions, bonds) / forces.bond_lengths(positions, bonds)[:, None]
+    return k * np.sum(along * (displacement[bonds[:, 1]] - displacement[bonds[:, 0]]), axis=1)
 
 
 # The pull in each bond of a body spinning steadily at ω, positive when it pulls, in the limit of ever-stiffer springs.
-# Each particle needs the force m ω² a towards the centre, a its offset from it, and a small displacement u makes the
-# springs push back with −K u, so K u = m ω² a. The stretch falls as 1 / k and the force k × stretch doesn't depend on
-# k, so it is the rigid body's too. Rigidity alone wouldn't settle it: the lattice has more bonds than it needs, and
-# many sets of forces balance. Least squares leaves out the three rigid motions, which stretch nothing.
+# Each particle needs the force m ω² a towards the centre, a its offset from it, so the springs balance m ω² a. The
+# stretch falls as 1 / k and the force k × stretch doesn't depend on k, so it is the rigid body's too. Rigidity alone
+# wouldn't settle it: the lattice has more bonds than it needs, and many sets of forces balance.
 def steady_spin_forces(positions, masses, bonds, omega, k):
     offsets = positions - measure.centre_of_mass(positions, masses)
-    load = (omega ** 2 * masses[:, None] * offsets).reshape(-1)
-    displacement = np.linalg.lstsq(modes.stiffness_matrix(positions, bonds, k), load, rcond=None)[0].reshape(-1, 2)
-    along = forces.bond_vectors(positions, bonds) / forces.bond_lengths(positions, bonds)[:, None]
-    return k * np.sum(along * (displacement[bonds[:, 1]] - displacement[bonds[:, 0]]), axis=1)
+    return balancing_pulls(positions, bonds, omega ** 2 * masses[:, None] * offsets, k)
+
+
+# Each bond's strain while an outside push (a force on each particle, with no net force) spins a body up so slowly that
+# it has stopped wobbling. The whole body turns with α = τ / I, so a particle needs the force m α × a, and the springs
+# make up what the push doesn't give it. The stretch from spinning, which grows as ω², is left out.
+def slow_spin_up_strains(positions, masses, bonds, push, k):
+    offsets = positions - measure.centre_of_mass(positions, masses)
+    alpha = np.sum(cross(offsets, push)) / measure.moment_of_inertia(positions, masses)
+    load = push - alpha * masses[:, None] * sideways(offsets)
+    return balancing_pulls(positions, bonds, load, k) / (k * forces.bond_lengths(positions, bonds))
+
+
+# The same for a smooth disc pushed evenly round its rim: the shear strain there, αR² / 8v_T², with the triangular
+# lattice's shear speed, v_T² = 3k / 8m at m = 1 (docs/research/MINIMUM_STRAIN.md, route C).
+def smooth_disc_strain(alpha, radius, k):
+    return alpha * radius ** 2 / (8.0 * (3.0 * k / 8.0))
 
 
 # How a mode's speed goes after a kick of 1, for each time (rows) and mode (columns): ẍ + (c/k) ω² ẋ + ω² x = 0 with

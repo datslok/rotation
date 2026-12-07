@@ -1,6 +1,6 @@
 # The shared core's tests
 
-Covers: `tests/test_lattice.py`, `tests/test_forces.py`, `tests/test_integrator.py`, `tests/test_measure.py`, `tests/test_output.py`, `tests/test_modes.py`, `tests/test_predict.py`, `tests/test_runs.py`, `tests/test_checks.py`, `tests/test_joint_dashpots.py`
+Covers: `tests/test_lattice.py`, `tests/test_forces.py`, `tests/test_integrator.py`, `tests/test_measure.py`, `tests/test_output.py`, `tests/test_modes.py`, `tests/test_predict.py`, `tests/test_runs.py`, `tests/test_checks.py`, `tests/test_joint_dashpots.py`, `tests/test_wheel.py`
 
 What each test of the package `rotation/` checks; the code itself is in [core.md](core.md), the runner in [testing.md](testing.md).
 
@@ -11,6 +11,8 @@ What each test of the package `rotation/` checks; the code itself is in [core.md
 `tests/test_joint_dashpots.py`: the joint kick keeping P and L on a misshapen body, equal to the one-bond kick on one bond, two halves making a whole, turning with the body; the joint step meeting the other as dt², and following the modes at c = 50; the modes' formula against a matrix exponential.
 
 `tests/test_runs.py`: a frame at the start and one each interval; each frame's strain its bonds' strain; L the push's in every frame, to 1e-10; the last frame equal, bit for bit, to stepping by hand.
+
+`tests/test_wheel.py`: the radius 1 wheel by hand (7 particles, 12 bonds); every lattice point within the radius, against a rod's; the bonds by brute force; the same after a sixth of a turn; 3 zero modes; the rim, at radius 5 and 12; its push equal, along the rim, with no net force and the torque asked for, turned and moved too. The slow spin-up: Newton's second law on every particle; no strain when every particle is pushed, with unequal masses; radius 12 within 1/12 of the smooth disc; a simulated slow push straining every bond as predicted, to 1e-4 of the largest.
 
 `tests/test_modes.py`: a dumbbell's one wobble at √(k (1/m₁ + 1/m₂)), exact; the 40 × 6 rod's slowest at the research's 0.01955; four times stiffer, half the period.
 
