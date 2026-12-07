@@ -53,10 +53,10 @@ def plain_clock(t):
 
 
 # One panel per body, stacked or side by side, on one clock, axes and colour scale. Each panel is (title, dict): its
-# frames and strains, a readout text per frame, and, if it has them, the push's arrows, a front (its x in each frame, NaN once it
-# has left, and its label), or a colour scale of its own (limit, label). A push that lasts has "pushed", its particles
-# and when it ends: the arrows then follow them. `clock` turns a time into the text after the heading. Returns the
-# animation's path.
+# frames and strains, a readout text per frame, and, if it has them, the push's arrows, a front (its x in each frame,
+# NaN once it has left, and its label), or a colour scale of its own (limit, label). A push that lasts has "pushed",
+# its particles and when it ends: the arrows then follow them. `clock` turns a time into the text after the heading.
+# Returns the animation's path.
 def animate_panels(panels, bonds, times, limit, simulation, name, heading, note, stills, fps, height,
                    clock=plain_clock, side_by_side=False):
     every_frame = np.concatenate([panel["frames"] for _, panel in panels])

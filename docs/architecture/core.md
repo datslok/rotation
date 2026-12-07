@@ -52,6 +52,7 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 - **`rigid_fit(positions, velocities, masses)` returns V and ω:** the least-squares slide and turn, weighted by mass, which works out to V = P / M and ω = L / I exactly, so no solver is needed. That is why the whole body's ω is L / I at every instant, and why the spin-up time uses the far end's ω instead ([METHOD.md](../METHOD.md)).
 - **`best_fit_turn(rest, positions, masses)` returns the shift and the angle** a body has slid and turned from its rest shape, by least squares weighted by mass: tan θ = Σ m (a × b) / Σ m (a · b), with a and b the offsets from the centre of mass at rest and now. A deformation with no turn in it, such as an even stretch, leaves the angle alone.
 - **`deformation(rest, positions, masses)`** is what is left once that slide and turn are taken out: each particle's distance from the rigid shape, in the body's own frame.
+- **`local_bend(n_particles, bonds, strains)`:** how bent the lattice is at each particle, √2 times the root mean square strain of its bonds, which gives an even shear's own strain whichever way it points. Only rough on the edge.
 - **`angular_momentum_about(point, …)`** takes any fixed point, so a part of a body can be asked for its share; `angular_momentum` is the one about the centre of mass.
 - **`stretch_and_bend(rest, bonds, strains)`** splits a rod's strain along its length, slice by slice, into a stretch and a curvature: a straight-line fit across each slice, from the bonds along the rows. Rows are interpolated to the same places, as odd ones sit half a spacing along and a bend would otherwise leak into the stretch.
 - **`lattice.last_columns(n_along, n_across, n_columns)`:** the far end's patch, the particles of a rod's last columns in index order; 5 columns for the spin-up time.
@@ -79,7 +80,7 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 - **`steady_spin_forces(positions, masses, bonds, omega, k)`:** each bond's pull in a body spinning steadily, in the limit of ever-stiffer springs, from K u = m ω² a (`balancing_pulls`). The stretch falls as 1 / k, so the forces don't depend on k and are the rigid body's too; rigidity alone wouldn't settle them, as the lattice has more bonds than it needs.
 
 - **`balancing_pulls(positions, bonds, load, k)`:** each bond's pull when the springs balance a load, from K u = load. The 3 rigid motions, which springs can't resist, are made stiff so the matrix can be solved; a balanced load doesn't move them.
-- **`slow_spin_up_strains(positions, masses, bonds, push, k)`:** each bond's strain while a push spins a body up too slowly for it to wobble: the springs give each particle what it needs to turn with α = τ / I, less what the push gives it. **`smooth_disc_strain`** is the smooth disc's αR² / 8v_T².
+- **`slow_spin_up_strains(positions, masses, bonds, push, k)`:** each bond's strain while a push spins a body up too slowly for it to wobble: the springs give each particle what it needs to turn with α = τ / I, less what the push gives it. **`smooth_disc_strain`** is the smooth disc's αR² / 8v_T², **`briefs_strain`** the brief's αR² / 2v_L².
 
 ## The runs
 
