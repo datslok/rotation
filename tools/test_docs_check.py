@@ -55,6 +55,7 @@ BUDGETS = {
     "README.md": 20,
     "docs/architecture/lattice.md": 20,
     "docs/research/LATTICE.md": 20,
+    "docs/simulations/ROD.md": 20,
     "docs/THEORY.md": 20,
     "docs/BUILDLOG.md": 30,
     "docs/buildlog/phase-1.md": 30,
@@ -131,6 +132,10 @@ class Paths(RepoTest):
         problems = docs_check.check_paths(root)
         self.assertEqual(len(problems), 2, problems)
         self.assertIn("docs/architecture/a.md:3: `tools/gone.py`", problems[1])
+
+    def test_a_simulation_page_is_a_current_doc(self):
+        root = self.repo({"docs/simulations/ROD.md": "Made by `sims/gone.py`.\n"})
+        self.assertOneProblem(docs_check.check_paths(root), "docs/simulations/ROD.md:1", "`sims/gone.py`")
 
     def test_a_missing_bare_file_name_is_named(self):
         root = self.repo({"README.md": "Run `gone.ps1`.\n"})

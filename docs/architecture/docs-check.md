@@ -16,7 +16,7 @@ Every limit is a named constant at the top of the script.
 
 | Check | Fails when |
 |---|---|
-| Budgets | Root `CLAUDE.md` past 8 KB; a folder `CLAUDE.md`, rule or skill past 4 KB; `README.md`, `docs/THEORY.md`, an architecture or research file past 20 KB; the build log or a part of it (`docs/buildlog/`) past 30 KB |
+| Budgets | Root `CLAUDE.md` past 8 KB; a folder `CLAUDE.md`, rule or skill past 4 KB; `README.md`, `docs/THEORY.md`, an architecture, research or simulation file past 20 KB; the build log or a part of it (`docs/buildlog/`) past 30 KB |
 | Rule lines | A prose line past 400 characters in a file Claude reads as rules (`CLAUDE.md` files, rules, skills); tables and code blocks exempt |
 | Roadmap steps | A `ROADMAP.md` step or substep past 120 characters of prose; code spans and link targets do not count |
 | Paths | A path in backticks in a current doc does not exist (below) |
@@ -24,7 +24,7 @@ Every limit is a named constant at the top of the script.
 | Coverage | A code file (`.py`, `.ps1`, `.md`) in `rotation/`, `sims/`, `tests/` or `tools/` is on no architecture file's `Covers:` line |
 | Repeats | Twelve identical words in a row in two current docs (one fact with two homes) |
 
-**Current docs** are the ones saying how things are now: `CLAUDE.md` files, rules, skills, `README.md`, `docs/INDEX.md` and architecture files. The roadmap, build log, theory and research name what is planned or gone, so paths, repeats and the report skip them. Fenced code blocks are skipped everywhere: they hold examples, not claims.
+**Current docs** are the ones saying how things are now: `CLAUDE.md` files, rules, skills, `README.md`, `docs/INDEX.md`, architecture files and the simulations' pages (`docs/simulations/`). The roadmap, build log, theory and research name what is planned or gone, so paths, repeats and the report skip them. Fenced code blocks are skipped everywhere: they hold examples, not claims.
 
 ## What counts as a path
 

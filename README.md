@@ -32,107 +32,41 @@ Units throughout: each mass is 1, the springs are 1 long at rest with stiffness 
 
 ## Simulation 1: the dumbbell
 
-The simplest body that can turn: two masses joined by one spring. Push one of them sideways, sharply, and watch what the other one knows.
-
-### Angular momentum goes in at the instant of the push
-
-Angular momentum L measures how much a body is turning about its centre of mass: each mass's distance from it, times its speed across that line, added up. A push of size J at a distance d from the centre puts in exactly L = J·d, at the instant it lands. The spring can't change that afterwards: it pulls the two masses towards each other along the line between them, equally and oppositely, so its two turning effects cancel. It can only move L around inside the body.
+Two masses, one spring: the simplest body that can turn. Push one mass sideways and look at the other.
 
 ![L steps up at the push and stays](docs/figures/dumbbell_L.png)
 
-The simulation's L steps from 0 to J·d at the push, and stays there to 1.6e-14 of itself, which is rounding.
+The push's angular momentum, its size J times its distance d from the centre, is all there from the first instant, and the spring can't change it: it pulls both masses along one line, equally and oppositely. The far mass, meanwhile, has felt nothing yet.
 
-### The far mass feels nothing at first
+Then the spring stretches, because something has to hold the masses on their circle. A longer dumbbell turns more slowly, so this one settles 0.98 % below J·d / I, the spin of a dumbbell that can't stretch. (I, the moment of inertia, says how hard a body is to set turning.)
 
-At the instant of the push, the spring lies along the rod at its rest length, so it pulls on neither mass. The far mass gets no force at all, and certainly not a sideways one. Then the pushed mass moves off at speed J (its mass is 1), and the spring does two things at once: it tilts, by an angle of about Jt/ℓ after a time t, and it stretches, by about J²t² / 2ℓ, with ℓ the spring's length. The spring pulls only along itself, so the far mass is pulled along the rod by k J²t² / 2ℓ, and sideways only through the tilt: k J³t³ / 2ℓ².
-
-![The far mass's force grows as t² along the rod and t³ sideways](docs/figures/dumbbell_far_force.png)
-
-On log-log axes those are straight lines of slope 2 and 3. The simulation follows them to every digit printed 0.01 after the push, is 0.8 % below at 0.1, and drifts off by 1, as the bond has swung by then and the small-angle picture no longer holds.
-
-### The spin is there at once
-
-The surprise: the dumbbell's spin ω, how fast it turns, is J·d / I the instant the push lands, where I, the moment of inertia, adds up each mass times its distance from the centre squared. The centre of mass jumps to half the pushed mass's speed, since it is the average of the two masses. Seen from the centre, the pushed mass moves one way at J/2 and the far mass the other way at J/2, across the rod: that is already a turn at J·d / I. The far mass, still at rest, is already turning, about a centre of mass that has walked off without it.
-
-Nothing lies between the two masses, so nothing has to travel before the body turns. Where the turning has to cross the body as a wave, and takes its time, is simulation 2, the rod.
-
-### What wobbles is the spring breathing
-
-![ω starts at J·d / I, breathes, and settles 0.98 % below it](docs/figures/dumbbell_omega.png)
-
-The masses start moving straight, across the rod, but staying on a circle needs a pull towards the centre. So they fly outward until the spring has stretched enough to supply it: k (ℓ − ℓ₀) = μ ω² ℓ, where ℓ₀ is the rest length and μ, the reduced mass, is ½ for two unit masses. They overshoot, and the spring breathes in and out, while the dashpot inside it slowly takes the breathing away.
-
-L can't change, so the spin follows the length: ω = L / I, and a longer dumbbell has a larger I. The spin dips as the dumbbell stretches, swings back as it shortens, and settles where the stretch holds steady, **0.98 % below the brief's J·d / I** for this push. The brief's formula uses the shape at rest; a spinning body of springs has to be stretched, by an amount that grows as ω². So J·d / I is the limit of gentle pushes or stiff springs, and the settled ω matches the stretched shape's L / I to 2.7e-6.
-
-### How it was made
-
-`sims/01_dumbbell.py`: two unit masses one unit apart, one spring of stiffness k = 1 with a dashpot of strength c = 0.1 along it, stepped every 0.01 units of time with velocity Verlet ([docs/THEORY.md](docs/THEORY.md)). The dumbbell rests until t = 2, then the right mass gets J = 0.1 straight up. The run stops once the breathing's energy has stayed below 10⁻⁹ of the energy the push put in for half a breathing period, here at t = 76.45, about 2 seconds of computing. Every step's numbers are in `out/01_dumbbell/dumbbell.csv`; the predictions against the results are in the table below.
+**The full story:** [docs/simulations/DUMBBELL.md](docs/simulations/DUMBBELL.md), with what the far mass feels, and why the spin is there before it has moved.
 
 ## Simulation 2: the rod
 
-A body with something in the middle: 240 particles in a long thin lattice, 40 along and 6 across, each joined to its neighbours by springs. Push one corner, and the far end can only find out through the springs in between.
+Now a body with something in the middle: 240 particles, 40 along and 6 across, pushed on one corner.
 
-![A bending wave crosses the rod, the far end whips, and the rod starts to turn](docs/figures/rod_wave_magnified.gif)
+![The wave crossing the rod](docs/figures/rod_wave_magnified.gif)
 
-The push goes up on the lower left corner. Red springs are stretched, blue ones squeezed. The near end bends first, while the far end lies still; then the bend arrives, the far end whips about, and the rod begins to turn. The motion is drawn 100 times larger than it is, because at its true size the rod hardly seems to move.
+Red springs are stretched, blue ones squeezed, and the motion is drawn 100 times larger than it is. The far end lies still until the wave gets there. The first faint signal comes at the speed of sound; the turning comes with the slower bend, behind it.
 
-Time is counted in *sound crossings*: one is the time the fastest sound in the rod needs from end to end.
+![The far end's spin, settling](docs/figures/far_end_spin.png)
 
-### The turning comes later than the sound
+With strong dashpots, the dampers along the springs, the wobble dies, and the far end settles at J·d / I, to 0.012 %. Nobody told the rod to be rigid: turning as one is what is left when its springs and dashpots have finished.
 
-The push sends out two waves. A faint one, stretching and squeezing, runs ahead at about the speed of sound. The big one is a bend, and it is slower.
-
-The faint one gets to the far end on time. The far corner has moved 1 % as far as a rigid rod's would in one crossing after 0.99 crossings, where the speed of sound predicts 1. How sharp that moment is depends on how small a movement counts: a ten-thousandth of a percent is there at 0.80, and 10 % only at 1.27.
-
-But the turning travels with the bend:
-
-![The whole rod has the push's angular momentum at once; its far half gets its share late](docs/figures/far_half_share.png)
-
-The rod as a whole has all of the push's angular momentum from the first instant, as the dumbbell did. Its far half has none. A rigid rod's far half would hold 24.7 % of it, and this one first reaches that after 2.0 crossings, four times later than sound passes the middle. Before that it even dips the wrong way. So the answer to "how much is the rod turning?" is settled at once, and the answer to "which part of it is?" takes a while.
-
-### The far end joins in
-
-After the push the far end is in no hurry to agree with the rest. With dashpots like the ones above, it would keep swinging for hundreds of crossings. So here is the same push with dashpots 100 times stronger, to see where it all ends:
-
-![The far end's spin swings about, then settles at J·d / I](docs/figures/far_end_spin.png)
-
-The far end first swings the wrong way, then overshoots to 1.8 times the final spin, and only then calms down. From 9.6 crossings on, it stays within 10 % of J·d / I, the spin of a rigid body given the same push. Once the wobble has died, it is 0.012 % away.
-
-That is the claim of this project in one curve. Nobody told the rod to be rigid. Its springs and dashpots only act between neighbours, and turning as one is what is left when they have finished.
-
-The dashed line is a prediction with no time steps in it. A small push splits into the rod's natural ways of wobbling, its *modes*; each one dies away at its own known rate, and adding them up again gives the far end's spin. The simulation stays on that line to about a millionth.
-
-How long this takes is the dashpots' doing as much as the rod's: ten times weaker ones would need about 91 crossings. Where it ends doesn't depend on them at all. Dashpots this strong also pass the push along ahead of the sound wave, which is why the far end stirs so early here; the arrival above was timed without any.
-
-### Most of the push becomes heat
-
-Only 1.6 % of the push's energy ends up as sliding and turning. The other 98.4 % goes into wobble, and from there into heat in the dashpots. One particle out of 240 took the whole push, so it shot off far faster than the rod as a whole could ever go, and most of that speed had to be lost to its neighbours. The dashpots take nearly all the energy and none of the angular momentum: they pull along the line between two particles, just as the springs do.
-
-### How it was made
-
-All with J = 0.01 and k = 1, stepped every 0.05 units of time; one sound crossing is 37.2 of them.
-
-- **The animation:** `sims/02_rod.py`, dashpots c = 0.5, about a minute and a half. It also makes one of a push 100 times harder, at its true size.
-- **The two waves and the arrival:** `sims/02_rod_waves.py` draws stretching and bending apart; `sims/02_rod_arrival.py` times the far corner (no dashpots) and the far half's share (c = 0.5).
-- **The settling:** `sims/02_rod_settling.py`, c = 50, about 10 seconds. The far end is the last 5 columns, and its spin is the turn that fits their motion best.
+**The full story:** [docs/simulations/ROD.md](docs/simulations/ROD.md), with how late the turning is, and where 98.4 % of the push's energy went.
 
 ## Simulation 3: the stiffness sweep
 
-Newton's rigid body starts turning the instant it is pushed. Real ones don't. So take simulation 2's rod, make its springs stiffer and stiffer, up to 10,000 times, and see where that leads.
+The same rod and push, on springs up to 10,000 times stiffer.
 
 ![Stiffer rods feel the push sooner; calming down takes dashpots too](docs/figures/stiffness_times.png)
 
-**The push arrives sooner** (green). Sound travels as the square root of the stiffness, so springs 100 times stiffer carry the push across in a tenth of the time. On these axes that is a straight line of slope −1, and the simulation gives −1.000.
+The push reaches the far end sooner, exactly in step with the speed of sound (green). The far end also calms down sooner, as long as the dashpots grow with the springs (blue); if they don't, stiffness hardly helps (orange).
 
-**The far end joins in sooner too, if the dashpots keep up** (blue). When they grow with the square root of the stiffness, a stiffer rod is the same rod on a faster clock, so this slope has to be −1. Getting it checks the simulation more than it tests nature.
+Where it ends never changes: all seven rods run to the end settled at J·d / I, to 0.055 %. Stiffness decides when a body turns, never whether.
 
-**If they don't keep up, stiffness hardly helps** (orange). A stiffer rod swings faster, but a dashpot only cares how fast its spring stretches, not how stiff it is. So each second it takes the same share of the wobble, however many swings that second holds. Stiff springs deliver the news; only dashpots make the far end settle down about it.
-
-![However stiff, every rod ends at the same spin](docs/figures/stiffness_omega.png)
-
-And every rod that was run until it settled ends at the same spin, J·d / I, to 0.05 %. The stiffness decides when, never whether, and never how much. So the end of the road, infinite stiffness, means "starts at once", and not "doesn't start".
-
-Made by `sims/03_stiffness.py` in about two minutes: J = 0.01, dashpots c = 50√k or c = 50, and none for the arrival. The time step shrinks as 1 / √k. The orange line beyond its three squares is a prediction only, from the modes, as those runs would take too long. Its small steps are real: which swing is the last one outside the 10 % band changes with the stiffness.
+**The full story:** [docs/simulations/STIFFNESS.md](docs/simulations/STIFFNESS.md), with the final spins, and why the orange line is nearly flat.
 
 ## Stiffer and stiffer, towards Newton
 

@@ -5,6 +5,9 @@
 | [THEORY.md](THEORY.md) | The physics as decided: the claim, the model, each prediction with its formula, what's still open |
 | [LIMIT.md](LIMIT.md) | Why Newton's rigid body turns and an evenly shared push doesn't: the limit against exactly instant, and what relativity changes |
 | [SHOWING.md](SHOWING.md) | How each simulation shows the physics, as the user chose: pushes, figures, animations, simulation 6's invented law |
+| [simulations/DUMBBELL.md](simulations/DUMBBELL.md) | Simulation 1's full story: L at once, the far mass's force, the breathing spring |
+| [simulations/ROD.md](simulations/ROD.md) | Simulation 2's full story: the two waves, the late turning, the settling, the heat |
+| [simulations/STIFFNESS.md](simulations/STIFFNESS.md) | Simulation 3's full story: arrival, spin-up and final spin against stiffness |
 | [research/PRIOR_WORK.md](research/PRIOR_WORK.md) | The prior work on spin-up and rigidity: Born, Herglotz–Noether, Ehrenfest, Grøn, the rigid rod; whether simulation 7's bound is known |
 | [research/SOUND_SPEED.md](research/SOUND_SPEED.md) | How fast a push can travel: the causal limit c, Trachenko's 36 km/s, real materials' sound speeds |
 | [research/MINIMUM_STRAIN.md](research/MINIMUM_STRAIN.md) | Simulation 7's bound derived three ways (causality, the wave, the contact), checked in a 1D chain |

@@ -5,6 +5,7 @@ paths:
   - "tests/**"
   - "docs/THEORY.md"
   - "README.md"
+  - "docs/simulations/**"
 ---
 
 # Writing the physics

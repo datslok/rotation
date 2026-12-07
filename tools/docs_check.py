@@ -90,7 +90,7 @@ def budget_of(path):
         return RULE_FILE_KILOBYTES
     if path == "README.md":
         return README_KILOBYTES
-    if path == "docs/THEORY.md" or re.fullmatch(r"docs/(architecture|research)/[^/]+\.md", path):
+    if path == "docs/THEORY.md" or re.fullmatch(r"docs/(architecture|research|simulations)/[^/]+\.md", path):
         return REFERENCE_FILE_KILOBYTES
     # The build log's index and each of its parts.
     if path == "docs/BUILDLOG.md" or re.fullmatch(rf"{BUILD_LOG_PARTS_FOLDER}/[^/]+\.md", path):
@@ -169,7 +169,7 @@ def check_roadmap_steps(root):
 # Docs saying how things are now. The roadmap, build log, theory and research may name what is planned or gone.
 def is_current_doc(path):
     return bool(is_rule_file(path) or path in ("README.md", "docs/INDEX.md")
-                or re.fullmatch(r"docs/architecture/[^/]+\.md", path))
+                or re.fullmatch(r"docs/(architecture|simulations)/[^/]+\.md", path))
 
 
 # Whether a code span names a file or folder of the repo, rather than a command, a placeholder or another name.
