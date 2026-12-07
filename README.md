@@ -22,11 +22,11 @@ A 2D body made of particles joined by springs that push or pull only along the l
 | 2 | The rod | The deformation wave crossing the body, and the wobble dying while the rigid spin stays |
 | 3 | The stiffness sweep | Stiffer bodies start turning sooner and end at the same spin |
 | 4 | Where you push | Through the centre it slides; off centre ω grows with the lever arm |
-| 5 | Slow and fast forces | τ = Iα is exact for slow forces and fails where deformation matters |
+| 5 | Slow and fast forces | τ = Iα gets better the more slowly the force changes, and fails for a quick push, while the body still bends |
 | 6 | The wrong force law | Share the push evenly across the body, instead of along its bonds, and it never turns: the push's angular momentum vanishes |
 | 7 | The least a body must bend | Spinning up faster needs more strain, with a floor set by the sound speed, and a limit where bonds break |
 
-Simulations 1 to 4 are built, 6 partly; the rest are planned. The work order is in [ROADMAP.md](ROADMAP.md), the physics in [docs/THEORY.md](docs/THEORY.md). Every figure draws what the derivation predicts (dashed or dotted) beside what the simulation gave (solid), both labelled, even where they disagree.
+Simulations 1 to 5 are built, 6 partly; 7 is planned. The work order is in [ROADMAP.md](ROADMAP.md), the physics in [docs/THEORY.md](docs/THEORY.md). Every figure draws what the derivation predicts (dashed or dotted) beside what the simulation gave (solid), both labelled, even where they disagree.
 
 Units throughout: each mass is 1, the springs are 1 long at rest with stiffness k = 1 (where stiffer ones join in, k = 1 is the softest), so one unit of time is √(m/k), the time a mass on a spring takes to swing through one radian of its oscillation.
 
@@ -80,6 +80,18 @@ The slide is equally fast every time. A push at the end doesn't spend any of it 
 
 **The full story:** [docs/simulations/WHERE_YOU_PUSH.md](docs/simulations/WHERE_YOU_PUSH.md), with the three rods side by side.
 
+## Simulation 5: slow and fast forces
+
+Push a door gently and it swings; hit it with a hammer and it shudders first. The same rod and the same total push, given quickly or slowly.
+
+![The far end's spin against what τ = Iα gives, for a fast, a medium and a slow push](docs/figures/torque_spins.png)
+
+τ = Iα, the textbook rule for how a push changes a body's spin, is badly wrong about the far end when the push is quick. Spread the push over ten of the rod's own bending swings, and the far end follows the rule to 0.37 %.
+
+But lasting long isn't enough. A smooth push given 10 times more slowly is followed 100 times better; one switched on and off only 10 times better, because it still starts with a jolt. What the rule needs is a force that *changes* slowly.
+
+**The full story:** [docs/simulations/SLOW_AND_FAST.md](docs/simulations/SLOW_AND_FAST.md), with both kinds of push, and why nobody notices.
+
 ## Stiffer and stiffer, towards Newton
 
 Newton's rigid body turns the instant it is pushed. Is that because the push reaches every part at once? No: a push can reach every part at once and turn nothing. What matters is how it is shared.
@@ -118,6 +130,9 @@ Each prediction, its formula from [docs/THEORY.md](docs/THEORY.md), and what the
 | 3 | The far end's final spin, seven rods | J·d / I | 0.9995 to 1.0005 of it | at most 0.055 % |
 | 4 | The final spin against the lever arm d, six pushes | J·d / I: slope 1, 0 at the centre | left end 1.00011, −0.0007; right end 0.99989, +0.0007 | at most 0.0056 spacings of lever arm |
 | 4 | The slide, wherever the push lands | J / M | J / M, all six | same to every digit printed |
+| 5 | The error of τ = Iα, a smooth push | slope −2 for slow pushes; from the modes, −2.069 from 3 to 10 bends, −2.002 from 10 to 100 | −2.069 from 3 to 10 bends | same to every digit printed |
+| 5 | The error of τ = Iα, a push switched on and off | slope −1; from the modes, −1.000 | −0.999 from 3 to 10 bends | 0.1 % |
+| 5 | The error itself at 10 bends, smooth and switched | from the modes, 0.3698 % and 2.1814 % | 0.3700 %, 2.1861 % | +0.05 %, +0.2 % |
 | 6 | 100 times stiffer bends a tenth as much, ten times sooner | soft bend at 10t / stiff bend at t = 10 | 9.996 to 10.010 | at most 0.1 % |
 | 6 | L is the same at both stiffnesses | J·d = −0.1975 | −0.1975, both | same to every digit printed |
 

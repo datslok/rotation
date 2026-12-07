@@ -1,6 +1,6 @@
 # The simulations
 
-Covers: `sims/`, `tests/test_dumbbell.py`, `tests/test_wrong_force.py`, `tests/test_stiffer.py`, `tests/test_stiffness.py`, `tests/test_where_you_push.py`
+Covers: `sims/`, `tests/test_dumbbell.py`, `tests/test_wrong_force.py`, `tests/test_stiffer.py`, `tests/test_stiffness.py`, `tests/test_where_you_push.py`, `tests/test_slow_and_fast.py`
 
 Each simulation is a short script in `sims/`, numbered as in the brief, built on the shared package ([core.md](core.md)). What each one shows is on its page in `docs/simulations/`, its results against the derivation in the README; the physics as decided is in [THEORY.md](../THEORY.md).
 
@@ -87,6 +87,23 @@ Each simulation is a short script in `sims/`, numbered as in the brief, built on
 - **The ends are fitted separately:** what is left of the bend turns them opposite ways, and their mean would hide it.
 - **The animation** is `panels.animate_panels` with simulation 2's weak dashpots; the arrows' lengths are the push's shares.
 
+## Simulation 5, slow and fast forces
+
+`sims/05_slow_and_fast.py` ([SHOWING.md](../SHOWING.md), "Simulation 5"; the error in [METHOD.md](../METHOD.md)), just over three minutes (`python -I tools/visible_run.py --timeout 400 sims/05_slow_and_fast.py`): two figures, their CSVs and an animation. Times in bends, the slowest bending period.
+
+- **Each shape is written twice:** as a force over time for the run (`SHAPES`), and as a sum of exponentials for the modes (`TERMS`). A test holds them together.
+- **The switched push's last moment counts half.** A step averages the force over its two ends, so a jump needs the mean of its two sides for the total to be exactly J. A push's length is rounded to a whole number of steps for the same reason.
+- **`push`** gives the far end's spin and Newton's, which is L / I: L is the torque added up at the moment's own lever arm.
+- **Slopes are fitted from 3 bends on;** faster pushes still whip the far end about, and the lines aren't straight there.
+
+| The push lasts, bends | Smooth, predicted | Simulated | Switched, predicted | Simulated |
+|---|---|---|---|---|
+| 0.1 | 157.970 % | 157.985 % | 146.141 % | 146.148 % |
+| 0.3 | 115.282 % | 115.285 % | 72.726 % | 72.731 % |
+| 1 | 40.097 % | 40.102 % | 21.813 % | 21.814 % |
+| 3 | 4.4654 % | 4.4656 % | 7.2719 % | 7.2765 % |
+| 10 | 0.3698 % | 0.3700 % | 2.1814 % | 2.1861 % |
+
 ## Simulation 6, the wrong force law: three universes
 
 `sims/06_wrong_force.py`, so far its animation ([SHOWING.md](../SHOWING.md), "three universes"): simulation 2's rod, hard push (J = 1, true scale), damping and clock, under three sets of laws stacked in one animation, each panel titled with its laws and reading out its angular momentum against the push's J·d.
@@ -106,6 +123,8 @@ Each simulation is a short script in `sims/`, numbered as in the brief, built on
 - **About 1.5 minutes** in the visible window (`python -I tools/visible_run.py --timeout 300 sims/06_stiffer_to_newton.py`); a frame every 2 time units, five saved as PNGs, t = 150 also for the README.
 
 ## Tests
+
+`tests/test_slow_and_fast.py`, on an 8 × 4 rod: both pushes deliver all of J, and the modes get the same ones; L follows the torque and P the force, with either dashpot scheme, on a push hard enough to turn the rod; the far end within 1e-4 of the modes; from 5 bends to 50, a smooth push's error 100 times smaller and a switched one's 10 times.
 
 `tests/test_where_you_push.py`, on an 8 × 4 rod: the centre push's shares, with all of J and no L; lever arms; which columns the ends are; both ends at J·d / I once settled; the same slide for every push; L kept.
 

@@ -91,6 +91,32 @@ def omega_from_modes(rest, start_velocities, masses, bonds, k, c, times, chosen)
                            for first in range(0, len(times), TIMES_PER_BLOCK)])
 
 
+# How far the chosen particles' spin is from the rigid body's, L / I, while a force pushes and after: the wobbling
+# modes' part of it, from the modes alone, exact for small motions. `force` is every particle's force at strength 1, and
+# its strength over time is a sum of size · exp(rate · t), complex rates allowed, from t = 0 until `duration`.
+# A kick leaves a mode the speed (s₁ exp(s₁t) − s₂ exp(s₂t)) / (s₁ − s₂), with s₁ and s₂ the roots of
+# s² + (c/k) ω² s + ω² = 0, and a force is a kick at every moment, so each term's integral is worked out in closed form.
+def spin_gap_from_modes(rest, force, masses, bonds, k, c, times, chosen, terms, duration):
+    squared_frequencies, shapes = modes.all_modes(rest, masses, bonds, k)
+    squared, shapes = squared_frequencies[modes.RIGID_MOTIONS:], shapes[:, modes.RIGID_MOTIONS:]
+    root_masses = np.sqrt(np.repeat(masses, 2))
+    shares = shapes.T @ (force.reshape(-1) / root_masses)
+    spins = shares * [measure.rigid_fit(rest[chosen], velocities[chosen], masses[chosen])[1]
+                      for velocities in (shapes / root_masses[:, None]).T.reshape(-1, len(rest), 2)]
+    half_rates = c / k * squared / 2.0
+    fast = -half_rates - np.sqrt(half_rates ** 2 - squared + 0j)
+    # The two roots multiply to ω², which keeps the digits a difference would lose.
+    slow = squared / fast
+    t = times[:, None]
+    pushed_for = np.minimum(t, duration)
+    speeds = np.zeros((len(times), len(squared)), dtype=complex)
+    for root, sign in ((slow, 1.0), (fast, -1.0)):
+        for size, rate in terms:
+            speeds += (sign * size * root * (np.exp(rate * pushed_for + root * (t - pushed_for)) - np.exp(root * t))
+                       / (rate - root))
+    return (speeds / (slow - fast)).real @ spins
+
+
 def reduced_mass(masses):
     return masses[0] * masses[1] / (masses[0] + masses[1])
 

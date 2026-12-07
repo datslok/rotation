@@ -14,6 +14,15 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 5: When τ = Iα holds, and the wrong force law (simulation 6 started early)
 
+### `slow-and-fast` (Dec 7 2026)
+
+- Simulation 5, as planned: smooth pushes' slope −2.069 from 3 to 10 bends, the modes' −2.069 there and −2.002 from 10 to 100; switched ones' −0.999 against −1.000.
+- Found: below about 2 bends the switched push has the smaller error, perhaps as the smooth one packs its force into the middle of its time (a reading, not checked).
+- Foreseen in the plan: on the 10-bend push the rod turns half a degree while pushed, which moves the lever arm by up to 0.2 %, against an error of 0.37 %. So Newton's spin uses each moment's torque.
+- The run took 3 min 11 s, where the plan said a minute and a half for the pushes alone.
+- Figures fixed after looking: an error printed as 1.2e+02 %, a legend on a curve, the animation's panels put side by side.
+- Tests: 6 new. Plants caught, 9 of 9: the force a step late, its clock restarted each frame, a global drag, the switched push's last moment counted whole, the smooth push half as strong, the modes' push missing a term, never ending or at half the damping, and the whole rod taken as the far end.
+
 ### `slow-fast-plan` (Dec 7 2026)
 
 - The user chose what simulation 5 calls the error: the far end's ω against Newton's (`docs/METHOD.md`).

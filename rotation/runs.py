@@ -36,13 +36,14 @@ def groups_on(groups, indices, on):
 
 # Steps the body from its start until `until`, keeping the positions, the velocities and every bond's strain each
 # `every` time units.
-# The rest lengths come from the starting positions, so the body must start unstressed. No outside force acts: a push
-# goes into the starting velocities.
+# The rest lengths come from the starting positions, so the body must start unstressed. A short push goes into the
+# starting velocities; one that lasts is outside_force, a function from the time to every particle's force. Each step
+# averages it over the step's two ends, so where it jumps it should give the mean of the two sides.
 # With switch_on_strain, each dashpot starts off, and stays on from when its spring is first stretched or squeezed that
 # much (docs/SHOWING.md, "dashpots that switch on"); "dashpots_on" says which are, frame by frame.
 # With joint_dashpots, they are solved together (integrator.joint_step), as strong ones must be; all are then on.
 def run_frames(positions, velocities, masses, bonds, k, c, dt, until, every, progress_label,
-               switch_on_strain=None, joint_dashpots=False):
+               switch_on_strain=None, joint_dashpots=False, outside_force=None):
     if joint_dashpots and switch_on_strain is not None:
         raise ValueError("dashpots that switch on can't be solved together: their matrix is made once")
     rest = forces.rest_lengths(positions, bonds)
@@ -51,6 +52,7 @@ def run_frames(positions, velocities, masses, bonds, k, c, dt, until, every, pro
     on = np.full(len(bonds), switch_on_strain is None)
     spring = forces.spring_forces(positions, bonds, rest, k)
     no_force = np.zeros_like(positions)
+    outside_now = outside_next = no_force if outside_force is None else outside_force(0.0)
     half_matrix = forces.joint_dashpot_matrix(positions, masses, bonds, c, dt / 2) if joint_dashpots else None
     steps_per_frame = round(every / dt)
     n_frames = round(until / every) + 1
@@ -72,13 +74,16 @@ def run_frames(positions, velocities, masses, bonds, k, c, dt, until, every, pro
         report_progress(progress, frame, progress_label)
         if frame == n_frames - 1:
             break
-        for _ in range(steps_per_frame):
+        for step in range(frame * steps_per_frame, (frame + 1) * steps_per_frame):
+            if outside_force is not None:
+                outside_now, outside_next = outside_next, outside_force((step + 1) * dt)
             if joint_dashpots:
                 positions, velocities, spring = integrator.joint_step(
-                    positions, velocities, spring, masses, bonds, rest, k, dt, half_matrix, no_force, no_force)
+                    positions, velocities, spring, masses, bonds, rest, k, dt, half_matrix, outside_now,
+                    outside_next)
                 continue
             positions, velocities, spring = integrator.step(
-                positions, velocities, spring, masses, bonds, rest, k, c, dt, active, no_force, no_force)
+                positions, velocities, spring, masses, bonds, rest, k, c, dt, active, outside_now, outside_next)
             if switch_on_strain is not None:
                 on = on | (np.abs(forces.bond_strain(positions, bonds, rest)) >= switch_on_strain)
                 active = groups_on(groups, indices, on)
