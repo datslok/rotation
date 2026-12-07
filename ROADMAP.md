@@ -99,6 +99,7 @@ Milestone: the error of τ = Iα against T / t_force, its slope measured and rep
   - [x] Push arrows and spring forces on each panel; the invented law no longer called causal: `universe-forces`
   - [x] The invented law named "fully rigid relativity": `fully-rigid-name`
   - [x] Stiffer and stiffer, towards Newton: animation and explanation: `stiffer-to-newton` ([LIMIT](docs/LIMIT.md))
+  - [x] Whether angular momentum is assumed or explained, in the user's chosen words: `why-L-is-kept` ([LIMIT](docs/LIMIT.md))
 
 ## Phase 6: The least a body must bend to start turning
 
