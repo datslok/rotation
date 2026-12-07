@@ -28,6 +28,13 @@ def rigid_body_after_impulse(rest, masses, pushed, J, t):
     return centre + J / np.sum(masses) * t + rotate(offsets, omega * t)
 
 
+# How fast each particle of that rigid body moves the instant it is pushed: J / M + ω × offset.
+def rigid_velocities_after_impulse(rest, masses, pushed, J):
+    offsets = rest - measure.centre_of_mass(rest, masses)
+    omega = omega_from_impulse(offsets[pushed], J, measure.moment_of_inertia(rest, masses))
+    return J / np.sum(masses) + omega * np.stack([-offsets[:, 1], offsets[:, 0]], axis=1)
+
+
 # The pull in each bond of a body spinning steadily at ω, positive when it pulls, in the limit of ever-stiffer springs.
 # Each particle needs the force m ω² a towards the centre, a its offset from it, and a small displacement u makes the
 # springs push back with −K u, so K u = m ω² a. The stretch falls as 1 / k and the force k × stretch doesn't depend on

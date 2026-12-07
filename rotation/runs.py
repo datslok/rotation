@@ -22,7 +22,8 @@ def load_simulation(file_name):
     return module
 
 
-# Steps the body from its start until `until`, keeping the positions and every bond's strain each `every` time units.
+# Steps the body from its start until `until`, keeping the positions, the velocities and every bond's strain each
+# `every` time units.
 # The rest lengths come from the starting positions, so the body must start unstressed. No outside force acts: a push
 # goes into the starting velocities.
 def run_frames(positions, velocities, masses, bonds, k, c, dt, until, every, progress_label):
@@ -33,11 +34,13 @@ def run_frames(positions, velocities, masses, bonds, k, c, dt, until, every, pro
     steps_per_frame = round(every / dt)
     n_frames = round(until / every) + 1
     frames = np.zeros((n_frames, len(positions), 2))
+    frame_velocities = np.zeros_like(frames)
     strains = np.zeros((n_frames, len(bonds)))
     L = np.zeros(n_frames)
     progress = start_progress(n_frames - 1)
     for frame in range(n_frames):
         frames[frame] = positions
+        frame_velocities[frame] = velocities
         strains[frame] = forces.bond_strain(positions, bonds, rest)
         L[frame] = measure.angular_momentum(positions, velocities, masses)
         report_progress(progress, frame, progress_label)
@@ -46,4 +49,5 @@ def run_frames(positions, velocities, masses, bonds, k, c, dt, until, every, pro
         for _ in range(steps_per_frame):
             positions, velocities, spring = integrator.step(
                 positions, velocities, spring, masses, bonds, rest, k, c, dt, groups, no_force, no_force)
-    return {"times": np.arange(n_frames) * every, "frames": frames, "strains": strains, "L": L}
+    return {"times": np.arange(n_frames) * every, "frames": frames, "velocities": frame_velocities,
+            "strains": strains, "L": L}

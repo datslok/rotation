@@ -170,5 +170,20 @@ class TheFarMassAtFirst(unittest.TestCase):
             self.assertLess(relative_difference(far[n][1], sideways), EARLY_TOLERANCE)
 
 
+
+class TheRigidBodysVelocities(unittest.TestCase):
+    # The one motion that keeps the push's P and L and stretches no bond.
+    def test_they_carry_the_pushes_P_and_L_and_stretch_nothing(self):
+        rest, masses, bonds = lattice.triangular_rod(8, 3)
+        J = np.array([0.02, 0.1])
+        velocities = predict.rigid_velocities_after_impulse(rest, masses, 0, J)
+        J_d = predict.omega_from_impulse(rest[0] - measure.centre_of_mass(rest, masses), J, 1.0)
+        self.assertLess(np.max(np.abs(measure.momentum(velocities, masses) - J)), 1e-12)
+        self.assertLess(abs(measure.angular_momentum(rest, velocities, masses) - J_d), 1e-12)
+        along = rest[bonds[:, 1]] - rest[bonds[:, 0]]
+        stretching = np.sum(along * (velocities[bonds[:, 1]] - velocities[bonds[:, 0]]), axis=1)
+        self.assertLess(np.max(np.abs(stretching)), 1e-12)
+
+
 if __name__ == "__main__":
     unittest.main()
