@@ -1,6 +1,6 @@
 # The simulations
 
-Covers: `sims/`, `tests/test_dumbbell.py`, `tests/test_wrong_force.py`, `tests/test_stiffer.py`
+Covers: `sims/`, `tests/test_dumbbell.py`, `tests/test_wrong_force.py`, `tests/test_stiffer.py`, `tests/test_stiffness.py`
 
 Each simulation is a short script in `sims/`, numbered as in the brief, built on the shared package ([core.md](core.md)). What each one shows, and its results against the derivation, are in the README; the physics as decided is in [THEORY.md](../THEORY.md).
 
@@ -68,6 +68,15 @@ Each simulation is a short script in `sims/`, numbered as in the brief, built on
 - **The spin-up time is c's as much as the rod's** (from the modes): 3396 at c = 5, 836 at 20, 357 at 50, 227 at 100.
 - **Not for arrival times:** at this c the far end stirs at about 0.2 crossings, as the dashpots pass the push on at once between neighbours. The figure says so.
 
+## Simulation 3, the stiffness sweep
+
+`sims/03_stiffness.py` ([SHOWING.md](../SHOWING.md), "Simulation 3"), just under two minutes (`python -I tools/visible_run.py --timeout 300 sims/03_stiffness.py`): two figures and three CSVs, every time in the softest rod's √(m/k).
+
+- **`settle(body, J, far, k, c, until)`** pushes a body and gives its spin-up time, when it settled and the far end's spin then. The step and the sampling shrink as 1 / √k.
+- **Runs:** k = 1 to 10⁴ with c = 50√k; k = 10 and 30 with c = 50, as a fixed c costs √k times more steps. The fixed-c line beyond them is the modes' (`predict.omega_from_modes`).
+- **`arrivals`** reads all four of simulation 2's thresholds, without dashpots; the figure draws the 1 % one.
+- **The final ω** is 0.999877 of J·d / I for every growing-c rod, and 1.000458 and 0.999452 at fixed c: less damped per swing, they are caught at another point of their wobble (a reading, not checked).
+
 ## Simulation 6, the wrong force law: three universes
 
 `sims/06_wrong_force.py`, so far its animation ([SHOWING.md](../SHOWING.md), "three universes"): simulation 2's rod, hard push (J = 1, true scale), damping and clock, under three sets of laws stacked in one animation, each panel titled with its laws and reading out its angular momentum against the push's J·d.
@@ -87,6 +96,8 @@ Each simulation is a short script in `sims/`, numbered as in the brief, built on
 - **About 1.5 minutes** in the visible window (`python -I tools/visible_run.py --timeout 300 sims/06_stiffer_to_newton.py`); a frame every 2 time units, five saved as PNGs, t = 150 also for the README.
 
 ## Tests
+
+`tests/test_stiffness.py`, on an 8 × 4 rod 25 times stiffer: five times sooner with growing dashpots, hardly sooner with fixed ones, the same final spin, L kept, the modes' times matched; the arrival five times sooner; the patch's spin from the modes equal to the fit.
 
 `tests/test_stiffer.py`: on a small rod, 100 times stiffer bends a tenth as much ten times sooner, to 1e-3, and L is J·d at both stiffnesses, to 1e-10. Plants caught: the dashpots not scaled, the clock scaled by k instead of √k, a global drag.
 

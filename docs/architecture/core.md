@@ -68,7 +68,7 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 `rotation/predict.py` holds what the derivation predicts, each formula in one function, so a figure's prediction line and a test's expected value come from the same place ([THEORY.md](../THEORY.md), "Predictions the simulations test").
 
 - **`omega_from_impulse(lever, J, I)`:** J·d / I, the lever arm crossed with J over I; the tests' expected spins use it too.
-- **`velocities_from_modes`:** a small push's velocities at any time, each mode decaying on its own (`damped_mode_speeds`), with no time step.
+- **`velocities_from_modes`:** a small push's velocities at any time, each mode decaying on its own (`damped_mode_speeds`), with no time step. `omega_from_modes` gives a patch's spin alone, for long stretches of time.
 - **`dumbbell_settled_length(L, masses, k, rest)`:** the stretched length where the spring holds each mass on its circle, k (ℓ − ℓ₀) ℓ³ = L² / μ with μ the reduced mass. Newton's method from the rest length: the left side is convex past ℓ₀, so the first step overshoots and the rest come back down, the same steps every run; it stops once a step moves ℓ by under 4 roundings, and raises after 100 steps. The quartic's closed form was left out: long, and it loses digits to cancellation.
 - **`dumbbell_settled_omega`:** L / (μ ℓ²) of that length, below the rest shape's J·d / I.
 - **`dumbbell_far_force_early(J, m_pushed, k, length, t)`:** the far mass's force just after the push, along the rod k v²t² / (2ℓ) and sideways k v³t³ / (2ℓ²), v = J / m; valid for t well below √(m/k).

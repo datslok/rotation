@@ -47,6 +47,12 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 4: The limit
 
+### `stiffness-sweep` (Dec 7 2026)
+
+- Simulation 3, as planned: slopes −1.000, the fixed-c times on the modes' (318.0, 328.6), every final ω within 0.055 % of J·d / I.
+- The modes' fixed-c line isn't smooth: it runs from 285 to 357 below k = 10, in steps, as the last swing outside the 10 % band changes. The plan's table had missed the 285, at k = 1.8, and a first figure with 4 points a decade hid the steps.
+- Tests: 7 new. Plants caught, 8 of 8: c scaled twice, k left at 1 (settling and arrival), the final ω read early, the threshold not scaled, a global drag, a block's clock restarted, the modes' masses left out.
+
 ### `sweep-plan` (Dec 7 2026)
 
 - The user chose to draw the spin-up time with fixed dashpots too, beside the ones that grow with √k (`docs/SHOWING.md`).
