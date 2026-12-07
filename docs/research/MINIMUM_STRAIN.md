@@ -66,8 +66,10 @@ A throwaway chain of 100 and 400 particles, pushed at one end; the script is not
 
 ## What it means for simulation 7
 
-The choices are the user's, in `docs/THEORY.md`'s "Still open".
+The user chose the wheel for C and a row pushed lengthwise for A ([SHOWING.md](../SHOWING.md)); how bonds break is in `docs/THEORY.md`.
 
 - **Which bound to test.** C is sharp and exact, but it is textbook and is set by the contact. A is the causal one, the only one that carries over to c, but it is loose, and in 2D it is proven only on average.
+- **The wheel: the brief's line isn't a floor for slow pushes** *(derived here, Dec 7 2026; not simulated yet)*. In the lattice v_T² = 3/8 and v_L² = 9/8. Route C's rim strain, αR² / 8v_T², is then ⅓ αR², and the brief's αR² / 2v_L² is 4/9 αR². A push that grows slowly strains the wheel by route C's value only, so it ends up below the brief's line. Nothing is violated: route A bounds the strain by the turn angle reached in the first crossing, which is tiny for a slow push, and in 2D only on average.
+- **A lattice wheel is not a smooth disc** (a scratch check, Dec 7 2026: the static balance solved, no time steps, equal sideways forces on every particle with fewer than 6 bonds). The largest bond strain over ⅓ αR², at R = 5, 8, 12 and 16: 0.67, 0.91, 0.96, 1.05, with R from the wheel's own I, R² = 2I / M. So ⅓ αR² is the smooth disc's floor, and small wheels fall below it; the likely reason is that their outermost springs sit well inside the rim (the largest strain at r = 4.0 for R = 5; a reading, not checked). Sharing the force by arc length instead changes it by at most 0.02.
 - **How to push.** A push on one particle tests C's αR³ law; a push spread over the rim tests the αR² law. A torque on every particle tests nothing (zero strain), which is a useful control.
 - **What is still possibly new.** Route C with v ≤ c is textbook elasticity plus a causal cap on the modulus. Route A in relativity, a bound from causality alone that holds for every material, was not found in the sources checked ([PRIOR_WORK.md](PRIOR_WORK.md)). In 1D it is three lines long, so it may well be in a textbook not yet read.

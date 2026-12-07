@@ -14,6 +14,14 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 6: The least a body must bend to start turning
 
+### `minimum-strain-plan` (Dec 7 2026)
+
+- The user chose a wheel pushed evenly round its rim (`docs/SHOWING.md`).
+- The user chose to test the causal bound too, on a row pushed lengthwise, as it is strict only there.
+- The user chose bonds that really break, at 0.1 % stretch (`docs/THEORY.md`).
+- Checked before building: lattice wheels of R = 5 to 16 strain by 0.67 to 1.05 of the smooth disc's ⅓ αR², so small ones fall below its floor (`docs/research/MINIMUM_STRAIN.md`).
+- Found while planning: on that wheel the brief's line, αR² / 2v_L² = 4/9 αR², lies above the strain a slow push needs, ⅓ αR², so it can't be the floor there (`docs/research/MINIMUM_STRAIN.md`, "The wheel").
+
 ### `slow-run-hook` (Dec 7 2026)
 
 - Simulation 5 takes 3 min 11 s and should ask the user first, but the list of slow scripts was empty, and the check didn't look inside `tools/visible_run.py`, where long runs go (`docs/architecture/hooks.md`, "Slow runs").
