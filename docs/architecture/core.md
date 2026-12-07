@@ -1,6 +1,6 @@
 # The shared core
 
-Covers: `rotation/lattice.py`, `tests/test_lattice.py`, `rotation/forces.py`, `rotation/vectors.py`, `tests/test_forces.py`, `rotation/integrator.py`, `tests/test_integrator.py`, `rotation/measure.py`, `tests/test_measure.py`, `rotation/output.py`, `tests/test_output.py`, `rotation/panels.py`, `rotation/modes.py`, `tests/test_modes.py`, `rotation/predict.py`, `tests/test_predict.py`, `rotation/runs.py`, `tests/test_runs.py`, `tests/test_checks.py`
+Covers: `rotation/lattice.py`, `tests/test_lattice.py`, `rotation/forces.py`, `rotation/vectors.py`, `tests/test_forces.py`, `rotation/integrator.py`, `tests/test_integrator.py`, `rotation/measure.py`, `tests/test_measure.py`, `rotation/output.py`, `tests/test_output.py`, `rotation/panels.py`, `rotation/modes.py`, `tests/test_modes.py`, `rotation/predict.py`, `tests/test_predict.py`, `rotation/runs.py`, `tests/test_runs.py`, `tests/test_checks.py`, `tests/test_joint_dashpots.py`
 
 The package `rotation/` holds the physics every simulation shares, as plain functions on numpy arrays, so each one ports to Caracal function for function: the lattices, the forces, the integrator, the measurements, the modes and the output.
 
@@ -35,6 +35,7 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 
 - **`step(positions, velocities, spring, masses, bonds, rest, k, c, dt, groups, outside_now, outside_next)`:** half a dashpot step over the groups; velocity Verlet for the springs and the outside force; the other half dashpot step, the groups in reverse order, which makes the step symmetric in time and so second order. It returns the new positions, velocities and spring forces; the caller hands the forces back next step, so each step works them out once, and nothing is kept between steps.
 - **The outside force** comes in at the step's start and end, as two arrays, and velocity Verlet averages them. A pulse's shape is a named function in its simulation, which fills the arrays; with no outside force both are zeros.
+- **`joint_step`:** the same step with all the dashpots solved together, for strong ones and small strains (scheme D there). `forces.joint_dashpot_matrix` is made once per run, `forces.joint_dashpot_kick` applies it; `run_frames(…, joint_dashpots=True)` uses it. Both steps share `spring_step`.
 - **`dashpot_groups(bonds)`:** each bond goes into the first group holding neither of its particles, in the bonds' listed order. Fixed by the bonds alone, and works for any body, one with broken bonds too. The 40 × 6 rod gets 6 groups, the fewest possible, as each particle inside has 6 bonds.
 - **`impulse(velocities, masses, particle, J)`:** Δv = J / m on one particle, between two steps, as the physics rules ask.
 - **Second order only once c·dt is small** (below about 0.1; measured in [research/INTEGRATOR.md](../research/INTEGRATOR.md)). L stays exact at any c and dt.
@@ -51,6 +52,7 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 - **`runs.run_frames(…, switch_on_strain)`** can start every dashpot off and switch each on, for good, once its spring has strained that much; `dashpots_on` says which are on in each frame. Without it, all are on.
 - **`stretch_and_bend(rest, bonds, strains)`** splits a rod's strain along its length, slice by slice, into a stretch and a curvature: a straight-line fit across each slice, from the bonds along the rows. Rows are interpolated to the same places, as odd ones sit half a spacing along and a bend would otherwise leak into the stretch.
 - **`lattice.last_columns(n_along, n_across, n_columns)`:** the far end's patch, the particles of a rod's last columns in index order; 5 columns for the spin-up time.
+- **`omegas`:** the chosen particles' own spin in every frame. **`last_time_outside`:** the spin-up time, None if the run ends outside the band.
 - **The energies:** `kinetic_energy`; `spring_energy`, ½k(ℓ − ℓ₀)² over the bonds; `rigid_energy`, ½MV² + ½Iω² from the fit; `wobble_energy`, the kinetic energy minus the rigid part. The springs' energy is left out of the wobble on purpose: a spinning body's steady stretch never decays.
 - **`time_below_line(below_since, t, wobble, line)`:** the clock for "settled" ([THEORY.md](../THEORY.md)): the time the wobble went below the line and stayed below, or None while above. A run carries it from check to check and has settled once it is half the slowest period old, so a single dip, as kinetic energy swaps with the springs', doesn't count. The line's fraction, 1e-9, is `SETTLED_FRACTION`, in one place for every run and test.
 
@@ -66,6 +68,7 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 `rotation/predict.py` holds what the derivation predicts, each formula in one function, so a figure's prediction line and a test's expected value come from the same place ([THEORY.md](../THEORY.md), "Predictions the simulations test").
 
 - **`omega_from_impulse(lever, J, I)`:** J·d / I, the lever arm crossed with J over I; the tests' expected spins use it too.
+- **`velocities_from_modes`:** a small push's velocities at any time, each mode decaying on its own (`damped_mode_speeds`), with no time step.
 - **`dumbbell_settled_length(L, masses, k, rest)`:** the stretched length where the spring holds each mass on its circle, k (ℓ − ℓ₀) ℓ³ = L² / μ with μ the reduced mass. Newton's method from the rest length: the left side is convex past ℓ₀, so the first step overshoots and the rest come back down, the same steps every run; it stops once a step moves ℓ by under 4 roundings, and raises after 100 steps. The quartic's closed form was left out: long, and it loses digits to cancellation.
 - **`dumbbell_settled_omega`:** L / (μ ℓ²) of that length, below the rest shape's J·d / I.
 - **`dumbbell_far_force_early(J, m_pushed, k, length, t)`:** the far mass's force just after the push, along the rod k v²t² / (2ℓ) and sideways k v³t³ / (2ℓ²), v = J / m; valid for t well below √(m/k).
@@ -101,6 +104,8 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 `tests/test_checks.py`, the brief's checks on a settled body, as the user chose to read them: an 8 × 4 rod pushed on its first corner at c = 50 settles with its far end's ω, the last 2 columns, within 0.1 % of J·d / I; and halving dt changes the whole body's ω by less than 1e-6 at t = 200, past settling. A run that hasn't settled by t = 400 fails rather than hangs. The brief's other checks sit with the code they test, in `tests/test_integrator.py`.
 
 `tests/test_predict.py`: a steady spin's forces, a dumbbell's by hand (m ω² ℓ / 2), a rod's adding up to each particle's pull towards the centre, the same at k = 1 and 10⁴; Newton's rigid body starting at its rest shape, sliding at J / M and turning at J·d / I (by the best-fit turn, to 1e-13), keeping every bond's length; J·d / I by hand for a dumbbell (exactly −J / ℓ) and equal to L / I after a push on a rod; the settled length balancing the spring against the circling, to 8 roundings of k ℓ (the stretch is a small difference, so it is not checked relative to itself), and keeping L, for equal and unequal masses; a gentle spin's stretch at its first-order L² / (μ k ℓ₀³); the settled ω below the rest shape's; the far mass's force zero at the push, then within 1 % of the t² and t³ laws over five steps at c = 0.1.
+
+`tests/test_joint_dashpots.py`: the joint kick keeping P and L on a misshapen body, equal to the one-bond kick on one bond, two halves making a whole, turning with the body; the joint step meeting the other as dt², and following the modes at c = 50; the modes' formula against a matrix exponential.
 
 `tests/test_modes.py`: a dumbbell's one wobble at √(k (1/m₁ + 1/m₂)), exact; the 40 × 6 rod's slowest at the research's 0.01955; four times stiffer, half the period.
 

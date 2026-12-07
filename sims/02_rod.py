@@ -59,11 +59,11 @@ STRAIN_QUANTILE = 0.995
 
 # Steps the rod from the push on its corner until `until`, keeping the positions and the bonds' strain every `every`
 # time units.
-def run_wave(J, c, until, every, progress_label, switch_on_strain=None):
+def run_wave(J, c, until, every, progress_label, switch_on_strain=None, joint_dashpots=False):
     positions, masses, bonds = lattice.triangular_rod(N_ALONG, N_ACROSS)
     velocities = integrator.impulse(np.zeros_like(positions), masses, PUSHED, J * DIRECTION)
     wave = runs.run_frames(positions, velocities, masses, bonds, K, c, DT, until, every, progress_label,
-                           switch_on_strain)
+                           switch_on_strain, joint_dashpots)
     return wave | {"rest": positions, "masses": masses, "bonds": bonds}
 
 

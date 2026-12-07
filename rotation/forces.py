@@ -56,3 +56,35 @@ def dashpot_kick(positions, velocities, masses, group, c, tau):
     kicked[first] -= impulse / masses[first][:, None]
     kicked[second] += impulse / masses[second][:, None]
     return kicked
+
+
+# All the dashpots solved together, for strong ones: taken in turn at c = 50, each undoes part of what the last did,
+# and the slow bending ends up damped too little (docs/research/INTEGRATOR.md, scheme D).
+# With s every bond's stretching speed, the dashpots give ds/dt = −c G s, where G says how fast an impulse along one
+# bond changes the stretching of each. So over tau the bonds' impulses add up to (1 − exp(−c G tau)) / G times s, and
+# this matrix is that factor, worked out once from the rest shape. G holds only angles between bonds, so it doesn't
+# change as the body turns, and changes by about the strain as it deforms: for small pushes only.
+def joint_dashpot_matrix(positions, masses, bonds, c, tau):
+    directions = bond_vectors(positions, bonds) / bond_lengths(positions, bonds)[:, None]
+    stretching = np.zeros((len(bonds), len(positions), 2))
+    rows = np.arange(len(bonds))
+    stretching[rows, bonds[:, 0]] = -directions
+    stretching[rows, bonds[:, 1]] = directions
+    weighted = (stretching / np.sqrt(masses)[None, :, None]).reshape(len(bonds), -1)
+    rates, shapes = np.linalg.eigh(weighted @ weighted.T)
+    factors = np.full(len(rates), c * tau)
+    moving = rates != 0.0
+    factors[moving] = -np.expm1(-c * tau * rates[moving]) / rates[moving]
+    return (shapes * factors) @ shapes.T
+
+
+# The impulses go equally and oppositely along the bonds where they are now, so momentum and angular momentum stay as
+# they were, however good the matrix is.
+def joint_dashpot_kick(positions, velocities, masses, bonds, matrix):
+    directions = bond_vectors(positions, bonds) / bond_lengths(positions, bonds)[:, None]
+    speeds = np.sum((velocities[bonds[:, 1]] - velocities[bonds[:, 0]]) * directions, axis=1)
+    impulses = (matrix @ speeds)[:, None] * directions
+    change = np.zeros_like(velocities)
+    np.add.at(change, bonds[:, 0], impulses)
+    np.add.at(change, bonds[:, 1], -impulses)
+    return velocities + change / masses[:, None]

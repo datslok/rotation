@@ -40,14 +40,18 @@ def groups_on(groups, indices, on):
 # goes into the starting velocities.
 # With switch_on_strain, each dashpot starts off, and stays on from when its spring is first stretched or squeezed that
 # much (docs/SHOWING.md, "dashpots that switch on"); "dashpots_on" says which are, frame by frame.
+# With joint_dashpots, they are solved together (integrator.joint_step), as strong ones must be; all are then on.
 def run_frames(positions, velocities, masses, bonds, k, c, dt, until, every, progress_label,
-               switch_on_strain=None):
+               switch_on_strain=None, joint_dashpots=False):
+    if joint_dashpots and switch_on_strain is not None:
+        raise ValueError("dashpots that switch on can't be solved together: their matrix is made once")
     rest = forces.rest_lengths(positions, bonds)
     groups = integrator.dashpot_groups(bonds)
     indices = group_indices(bonds, groups)
     on = np.full(len(bonds), switch_on_strain is None)
     spring = forces.spring_forces(positions, bonds, rest, k)
     no_force = np.zeros_like(positions)
+    half_matrix = forces.joint_dashpot_matrix(positions, masses, bonds, c, dt / 2) if joint_dashpots else None
     steps_per_frame = round(every / dt)
     n_frames = round(until / every) + 1
     frames = np.zeros((n_frames, len(positions), 2))
@@ -69,6 +73,10 @@ def run_frames(positions, velocities, masses, bonds, k, c, dt, until, every, pro
         if frame == n_frames - 1:
             break
         for _ in range(steps_per_frame):
+            if joint_dashpots:
+                positions, velocities, spring = integrator.joint_step(
+                    positions, velocities, spring, masses, bonds, rest, k, dt, half_matrix, no_force, no_force)
+                continue
             positions, velocities, spring = integrator.step(
                 positions, velocities, spring, masses, bonds, rest, k, c, dt, active, no_force, no_force)
             if switch_on_strain is not None:

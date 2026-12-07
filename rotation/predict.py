@@ -48,6 +48,34 @@ def steady_spin_forces(positions, masses, bonds, omega, k):
     return k * np.sum(along * (displacement[bonds[:, 1]] - displacement[bonds[:, 0]]), axis=1)
 
 
+# How a mode's speed goes after a kick of 1, for each time (rows) and mode (columns): ẍ + (c/k) ω² ẋ + ω² x = 0 with
+# x = 0 and ẋ = 1 at the start (docs/THEORY.md, "Two times"). A slow mode swings as it dies, a fast one creeps back,
+# and a rigid motion, ω = 0, keeps its speed for good.
+def damped_mode_speeds(squared_frequencies, c_over_k, times):
+    t = times[:, None]
+    half_rates = c_over_k * squared_frequencies / 2.0
+    gap = half_rates ** 2 - squared_frequencies
+    root = np.sqrt(np.abs(gap))
+    # np.sinc(x) is sin(πx) / πx, which holds at ω = 0 and at critical damping, where the root is 0.
+    swinging = np.exp(-half_rates * t) * (np.cos(root * t) - half_rates * t * np.sinc(root * t / np.pi))
+    creeping = gap > 0.0
+    fast = half_rates[creeping] + root[creeping]
+    slow = squared_frequencies[creeping] / fast
+    speeds = swinging
+    speeds[:, creeping] = (fast * np.exp(-fast * t) - slow * np.exp(-slow * t)) / (fast - slow)
+    return speeds
+
+
+# Every particle's velocity at each time after a small push, from the modes alone, with no time step: the push is
+# split into modes, each goes its own way, and they are added up again. Exact for small motions.
+def velocities_from_modes(rest, start_velocities, masses, bonds, k, c, times):
+    squared_frequencies, shapes = modes.all_modes(rest, masses, bonds, k)
+    root_masses = np.sqrt(np.repeat(masses, 2))
+    shares = shapes.T @ (root_masses * start_velocities.reshape(-1))
+    speeds = damped_mode_speeds(squared_frequencies, c / k, times) * shares
+    return (speeds @ shapes.T / root_masses).reshape(len(times), len(rest), 2)
+
+
 def reduced_mass(masses):
     return masses[0] * masses[1] / (masses[0] + masses[1])
 

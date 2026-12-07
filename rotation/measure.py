@@ -118,3 +118,20 @@ def time_below_line(below_since, t, wobble, line):
     if below_since is None:
         return t
     return below_since
+
+
+# The spin of the chosen particles alone, in every frame of a run: their own best-fit turn.
+def omegas(frames, velocities, masses, chosen):
+    return np.array([rigid_fit(positions[chosen], speeds[chosen], masses[chosen])[1]
+                     for positions, speeds in zip(frames, velocities)])
+
+
+# The last time the values are more than `band` from the target, which is what "spun up" means (docs/THEORY.md, "Two
+# times"). None if they end outside the band: not there yet.
+def last_time_outside(times, values, target, band):
+    outside = np.flatnonzero(np.abs(values - target) > band)
+    if len(outside) == 0:
+        return times[0]
+    if outside[-1] == len(times) - 1:
+        return None
+    return times[outside[-1]]

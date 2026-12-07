@@ -41,17 +41,34 @@ def dashpot_half_step(positions, velocities, masses, groups, c, tau):
     return velocities
 
 
-# One step of length dt. `spring` is the spring forces at `positions`, carried from the last step so each step works
-# them out once. `outside_now` and `outside_next` are the outside forces at the step's start and end, so a force that
-# changes in time is averaged over the step as velocity Verlet does. The second half dashpot step takes the groups in
-# reverse order: that makes the step symmetric in time, which is what makes it second order.
+# Velocity Verlet for the springs and the outside forces, the dashpots left out. `spring` is the spring forces at
+# `positions`, carried from the last step so each step works them out once. `outside_now` and `outside_next` are the
+# outside forces at the step's start and end, so a force that changes in time is averaged over the step.
 # Returns the new positions, velocities and spring forces.
-def step(positions, velocities, spring, masses, bonds, rest, k, c, dt, groups, outside_now, outside_next):
+def spring_step(positions, velocities, spring, masses, bonds, rest, k, dt, outside_now, outside_next):
     inverse_masses = (1.0 / masses)[:, None]
-    velocities = dashpot_half_step(positions, velocities, masses, groups, c, dt / 2)
     velocities = velocities + (dt / 2) * (spring + outside_now) * inverse_masses
     positions = positions + dt * velocities
     spring = forces.spring_forces(positions, bonds, rest, k)
     velocities = velocities + (dt / 2) * (spring + outside_next) * inverse_masses
+    return positions, velocities, spring
+
+
+# One step of length dt. The second half dashpot step takes the groups in reverse order: that makes the step symmetric
+# in time, which is what makes it second order.
+def step(positions, velocities, spring, masses, bonds, rest, k, c, dt, groups, outside_now, outside_next):
+    velocities = dashpot_half_step(positions, velocities, masses, groups, c, dt / 2)
+    positions, velocities, spring = spring_step(
+        positions, velocities, spring, masses, bonds, rest, k, dt, outside_now, outside_next)
     velocities = dashpot_half_step(positions, velocities, masses, groups[::-1], c, dt / 2)
+    return positions, velocities, spring
+
+
+# The same step with every dashpot solved together, for strong dashpots and small strains. `half_matrix` is
+# forces.joint_dashpot_matrix for half a step, dt / 2, and holds c.
+def joint_step(positions, velocities, spring, masses, bonds, rest, k, dt, half_matrix, outside_now, outside_next):
+    velocities = forces.joint_dashpot_kick(positions, velocities, masses, bonds, half_matrix)
+    positions, velocities, spring = spring_step(
+        positions, velocities, spring, masses, bonds, rest, k, dt, outside_now, outside_next)
+    velocities = forces.joint_dashpot_kick(positions, velocities, masses, bonds, half_matrix)
     return positions, velocities, spring

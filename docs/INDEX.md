@@ -9,7 +9,7 @@
 | [research/SOUND_SPEED.md](research/SOUND_SPEED.md) | How fast a push can travel: the causal limit c, Trachenko's 36 km/s, real materials' sound speeds |
 | [research/MINIMUM_STRAIN.md](research/MINIMUM_STRAIN.md) | Simulation 7's bound derived three ways (causality, the wave, the contact), checked in a 1D chain |
 | [research/LATTICE.md](research/LATTICE.md) | The triangular lattice: why central springs make it rigid, its elastic constants and wave speeds, a thin strip's bending |
-| [research/INTEGRATOR.md](research/INTEGRATOR.md) | Stepping springs with dashpots: why L stays exact, three schemes compared, damping that grows as ω² |
+| [research/INTEGRATOR.md](research/INTEGRATOR.md) | Stepping springs with dashpots: why L stays exact, four schemes compared, damping that grows as ω² |
 | [research/DAMPING.md](research/DAMPING.md) | How strong the dashpots are: settling against a sharp wave, why no one c does both, what "settled" means |
 | [research/RELATIVITY.md](research/RELATIVITY.md) | Can a simulation show a rigid body refusing to turn: relativity's rigid solid (sound at c), its linear equations, honest models and their costs |
 | [research/SPIN_UP.md](research/SPIN_UP.md) | The far end after a push: a whip of bending waves, not a ramp; why a sharp push is mostly wobble (4m / M) |
