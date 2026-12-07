@@ -47,6 +47,11 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 3: The dumbbell and the rod
 
+### `switching-dashpots` (Dec 7 2026)
+
+- The user didn't like the split animation without dashpots, and had it drawn with their own idea: dashpots that stay off until their spring has strained enough (`docs/SHOWING.md`). Claude had advised against it; it looks best of the three.
+- Tests: 4 new. Plants caught, 3 of 3: a dashpot that switches off again, only stretching counted, and the marks read in the wrong order, missed until a test repeated a step by hand.
+
 ### `sharp-front` (Dec 7 2026)
 
 - The user asked why the rod was blue ahead of the sound front. The dashpots, mostly: the split animation is now drawn without them, and `docs/SHOWING.md` says what the front is and isn't.

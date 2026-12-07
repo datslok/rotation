@@ -58,5 +58,50 @@ class TheRunAfterAPush(unittest.TestCase):
         self.assertTrue(np.array_equal(self.run["frames"][-1], positions))
 
 
+
+# Dashpots that start off, and stay on once their spring has stretched or shrunk enough (docs/SHOWING.md).
+class DashpotsThatSwitchOn(unittest.TestCase):
+    THRESHOLD = 1e-3
+
+    def setUp(self):
+        self.positions, self.masses, self.bonds = lattice.triangular_rod(6, 3)
+        self.velocities = integrator.impulse(np.zeros_like(self.positions), self.masses, 0, J)
+
+    # A frame every step, so the strains kept are all the strains there were.
+    def run_with(self, c, switch_on_strain):
+        return runs.run_frames(self.positions, self.velocities, self.masses, self.bonds, K, c, DT, until=10.0,
+                               every=DT, progress_label="test", switch_on_strain=switch_on_strain)
+
+    def test_one_is_on_exactly_from_when_its_spring_first_passes_the_threshold(self):
+        run = self.run_with(C, self.THRESHOLD)
+        passed = np.logical_or.accumulate(np.abs(run["strains"]) >= self.THRESHOLD, axis=0)
+        self.assertTrue(np.array_equal(run["dashpots_on"], passed))
+        self.assertTrue(0 < np.sum(passed[len(passed) // 4]) < len(self.bonds))
+
+    def test_a_threshold_never_reached_is_no_dashpots_and_zero_is_all_of_them(self):
+        self.assertTrue(np.array_equal(self.run_with(C, 1e9)["frames"], self.run_with(0.0, None)["frames"]))
+        self.assertTrue(np.array_equal(self.run_with(C, 0.0)["frames"], self.run_with(C, None)["frames"]))
+
+    # One step by hand from a frame with some on and some off, its groups made by looking each bond up.
+    def test_only_the_ones_that_are_on_act(self):
+        run = self.run_with(C, self.THRESHOLD)
+        some = int(np.argmax(np.sum(run["dashpots_on"], axis=1) > len(self.bonds) // 3))
+        self.assertLess(np.sum(run["dashpots_on"][some]), len(self.bonds))
+        on = {tuple(bond) for bond in self.bonds[run["dashpots_on"][some]].tolist()}
+        groups = [[bond for bond in group.tolist() if tuple(bond) in on]
+                  for group in integrator.dashpot_groups(self.bonds)]
+        groups = [np.array(group) for group in groups if group]
+        rest = forces.rest_lengths(self.positions, self.bonds)
+        positions, velocities = run["frames"][some], run["velocities"][some]
+        no_force = np.zeros_like(positions)
+        stepped = integrator.step(positions, velocities, forces.spring_forces(positions, self.bonds, rest, K),
+                                  self.masses, self.bonds, rest, K, C, DT, groups, no_force, no_force)
+        self.assertTrue(np.array_equal(stepped[1], run["velocities"][some + 1]))
+
+    def test_L_is_kept_while_they_switch(self):
+        L = self.run_with(C, self.THRESHOLD)["L"]
+        self.assertLess(np.max(np.abs(L - L[0])) / abs(L[0]), 1e-10)
+
+
 if __name__ == "__main__":
     unittest.main()
