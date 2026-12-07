@@ -109,6 +109,7 @@ Milestone: the peak strain against αR² / v_s², measured against both predicte
 - [x] Simulation 7, the wheel's bend: inside it, gentle and sudden, by size: `wheel-strain` ([simulations](docs/architecture/simulations.md))
 - [x] Breaking the wheel: springs gone past 0.1 % stretch: `breaking-wheel`, `breaking-turn` ([simulations](docs/architecture/simulations.md))
 - [x] The α at which the wheel starts to break, by size, against α_max: `breaking-wheel`
+- [x] The lattice's tail ahead of the front checked; the causal bound made twice as strong: `train-research` ([MINIMUM_STRAIN](docs/research/MINIMUM_STRAIN.md))
 - [ ] Simulation 7, the train: a row pushed lengthwise, its strain against the causal bound aℓ / 2v²
 
 ## Phase 7: The write-up

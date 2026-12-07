@@ -43,7 +43,7 @@ The material where the push enters carries all of it, at every instant, fast or 
 ## Route A: nothing can know yet (the brief's argument)
 
 - **In 1D, strictly:** until T = ℓ / v the far end hasn't moved. The centre of mass has moved exactly x_rigid(T) = ∫∫a dt dt, because dP / dt = F exactly. The far end's displacement is zero, so some point has moved at least x_rigid(T): the mean displacement of the moving part is x_rigid times M over the moving mass, which is at least x_rigid. Displacement changes only through strain along the rod, so the **peak strain ≥ x_rigid(ℓ / v) / ℓ**. For a steady push that is aℓ / 2v², the brief's ½.
-- **Why the ½ is loose:** the argument assumes nothing about the material, so it can't know that the pushed end actually runs ahead of the rigid motion. Under a steady push the true mean strain is twice the bound (route B).
+- **The ½ is loose:** under a steady push the true mean strain is twice the bound (route B). A sharper argument closes the gap, still with nothing assumed about the material ("Route A made sharp", below).
 - **In relativity:** the same steps go through with c, since nothing outruns light (a requirement on every viable model of matter; [SOUND_SPEED.md](SOUND_SPEED.md)), and dP / dt = F holds there too. So in 1D, **peak strain ≥ aℓ / 2c² for a steady push**, for any material. That is to leading order in v / c, with the centre of mass read as the centre of energy (to check).
 - **In 2D, for rotation:** the same steps give a point displaced by at least (I / ρ∫|r| dA)·Θ, where Θ = ∫∫α dt dt is the rigid turn angle by time T. For a disc that point is ¾R·Θ. But turning to strain needs care: a patch can be displaced by turning without straining at all. The tool for this is **Korn's inequality**, which bounds how far a displacement can be from a rigid motion by the size of its strain. It holds for the mean square, with a constant that depends only on the shape, and fails point by point (Gmeineder et al., [arXiv:2307.16243](https://arxiv.org/abs/2307.16243), §1, read: "for p = 1, ∞ inequalities … do not hold"). So the 2D causal bound is on the root-mean-square strain, with Korn's constant in the prefactor.
 - **Korn's constant:** Horgan, *SIAM Review* 37, 491 (1995), reviews it (abstract only). No value for a disc or a rectangle was found. For thin bodies it grows like 1 / thickness (Harutyunyan, [arXiv:1709.04572](https://arxiv.org/abs/1709.04572), abstract), so a thin rod's causal bound is weak.
@@ -62,7 +62,33 @@ A throwaway chain of 100 and 400 particles, pushed at one end; the script is not
 
 - **The last row is a lattice effect.** A free bar under a step force never carries more than F / A in a continuum (Tomlin's solution). A lattice can't carry a sharp front, so the front rings behind it, at 1.27 to 1.50 times the continuum peak for both sizes.
 - **Lesson for simulation 7:** smooth pushes, as the brief asks, or the ringing will be measured as strain.
-- **A lattice is not strictly causal either:** its response far from the push is tiny but not zero before the front arrives. Route A holds in it only approximately (*from memory*: the tail falls off faster than exponentially; to check in the lattice step).
+- **A lattice is not strictly causal either:** its response far from the push is tiny but not zero before the front arrives. Route A holds in it only approximately (the tail falls off faster than exponentially, checked below).
+
+## Route A made sharp, and the tail ahead of the front
+
+Worked out Dec 7 2026, before the train; Claude's derivation, to be checked by the user.
+
+- **The ½ can go: peak strain ≥ 2·x_rigid(T) / ℓ,** which is aℓ / v² for a steady push, twice the brief's. The far end hasn't moved at T = ℓ / v. If no part is strained by more than ε, a point at distance s from the far end has moved at most ε·s, so the centre of mass of a uniform row at most εℓ / 2. But it has moved x_rigid(T) exactly. Nothing about the material is used, only that the mass is spread evenly. The argument above was loose because it asked only that *some* point had moved x_rigid, not that the average had.
+- **It can't be improved:** a smooth elastic row under a sudden steady push has the same strain, aℓ / v², everywhere at T (route B), so it sits exactly on the bound.
+- **With a tail it stays exact** if the far end's own motion is taken off: peak strain ≥ 2(x_rigid − x_far) / ℓ, pure geometry.
+- **The tail, checked.** An impulse on the end of a long row (m = k = 1, v = 1) gives particle n the speed J₂ₙ(2t) + J₂ₙ₊₂(2t) (the Bessel solution of a harmonic chain, [arXiv:1608.00616](https://arxiv.org/abs/1608.00616), search summary only; the free end by mirroring, derived here). At a fixed time, J_ν(z) goes as (ez / 2ν)^ν / √(2πν) for large ν ([DLMF 10.19.1](https://dlmf.nist.gov/10.19)), so far ahead it falls faster than exponentially. Near the front it is an Airy function whose width grows as n^⅓ (DLMF 10.19.8). Computed at t = 100, as a share of the largest speed then: 0.58 at the front, 0.04 five springs ahead, 7e-4 ten ahead, 1e-8 twenty ahead.
+- **Dashpots let the news through early,** since they act at once between neighbours. A scratch row of N particles under a sudden steady push, at T = ℓ / v:
+
+| N | c | The far end has moved, of x_rigid | Peak strain until T / (2·x_rigid / ℓ) | The same, the far end's motion taken off |
+|---|---|---|---|---|
+| 10 | 0 | 4.5 % | 1.35 | 1.42 |
+| 10 | 0.5 | 20 % | 1.11 | 1.39 |
+| 10 | 5 | 64 % | 0.85 | 2.35 |
+| 10 | 50 | 93 % | 0.16 | 2.49 |
+| 40 | 0 | 2.3 % | 1.29 | 1.32 |
+| 40 | 0.5 | 13 % | 1.03 | 1.18 |
+| 40 | 50 | 81 % | 0.54 | 2.91 |
+| 160 | 0 | 1.1 % | 1.28 | 1.29 |
+| 160 | 0.5 | 7.6 % | 1.01 | 1.09 |
+
+- **So strong dashpots break the bound,** as they break its one assumption, the speed limit. Without dashpots the peak sits about 1.3 times above it, from the ringing behind a lattice's front, while the mean strain is 1.00 of it at N = 40 and 160.
+- **Other pushes, N = 40, no dashpots,** over the bound: fading to nothing 1.80, rising over 0.3 crossings 1.44, growing steadily 3.00.
+- **Prior work:** one more search found no bound of this form. Natário's rigid rod ([arXiv:1406.0634](https://arxiv.org/abs/1406.0634), search summary only) is pushed by a constant force with a compression wave at c, so it could test the relativistic version exactly.
 
 ## What it means for simulation 7
 
