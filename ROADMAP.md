@@ -93,10 +93,10 @@ Milestone ✔: the key figure: spin-up time falls as 1 / v_s while the final ω 
 
 Milestone: the error of τ = Iα against T / t_force, its slope measured and reported.
 
-- [ ] Simulation 5, slow and fast forces: the error against T / t_force, its slope against the predicted 2
+- [x] Simulation 5, slow and fast forces: the error against T / t_force, its slope against the predicted 2
   - [x] The plan: the far end's spin against Newton's, a smooth push and a switched one: `slow-fast-plan` ([SHOWING](docs/SHOWING.md))
-  - [ ] `sims/05_slow_and_fast.py`: the error's two lines, the spin curves; tests of the run
-  - [ ] Its page, README section and the table's rows
+  - [x] `sims/05_slow_and_fast.py`: the error's two lines, the spin curves, two rods animated; tests: `slow-and-fast` ([simulations](docs/architecture/simulations.md))
+  - [x] Its page, README section and the table's rows: `slow-and-fast`
 - [ ] Simulation 6, the wrong force law: "copy the force" breaks L; its test asserts it does
   - [x] Three universes, one animation (brought forward): the lattice, Newton's rigid body, the shared push: `three-universes`
   - [x] Push arrows and spring forces on each panel; the invented law no longer called causal: `universe-forces`

@@ -8,7 +8,7 @@ from matplotlib.collections import LineCollection
 from rotation import output
 from rotation.progress import report_progress, start_progress
 
-# The push lasts an instant; its arrows stay up this long, a second of video, so they can be seen.
+# A push that lasts an instant keeps its arrows this long, a second of video, so they can be seen.
 PUSH_SHOWN_UNTIL = 30.0
 
 
@@ -52,16 +52,18 @@ def plain_clock(t):
     return f"t = {t:.0f}"
 
 
-# One panel per body, stacked, on the same clock, axes and colour scale. Each panel is (title, dict): its frames and
+# One panel per body, stacked or side by side, on one clock, axes and colour scale. Each panel is (title, dict): its frames and
 # strains, a readout text per frame, and, if it has them, the push's arrows, a front (its x in each frame, NaN once it
-# has left, and its label), or a colour scale of its own (limit, label). `clock` turns a time into the text after the
-# heading. Returns the animation's path.
+# has left, and its label), or a colour scale of its own (limit, label). A push that lasts has "pushed", its particles
+# and when it ends: the arrows then follow them. `clock` turns a time into the text after the heading. Returns the
+# animation's path.
 def animate_panels(panels, bonds, times, limit, simulation, name, heading, note, stills, fps, height,
-                   clock=plain_clock):
+                   clock=plain_clock, side_by_side=False):
     every_frame = np.concatenate([panel["frames"] for _, panel in panels])
     low, high = axes_limits(every_frame)
 
-    figure, all_axes = output.pyplot.subplots(len(panels), 1, figsize=(10.0, height), dpi=output.FIGURE_DPI,
+    rows, columns, width = (1, len(panels), 14.0) if side_by_side else (len(panels), 1, 10.0)
+    figure, all_axes = output.pyplot.subplots(rows, columns, figsize=(width, height), dpi=output.FIGURE_DPI,
                                               layout="constrained")
     drawn = []
     for axes, (title, panel) in zip(all_axes, panels):
@@ -94,8 +96,11 @@ def animate_panels(panels, bonds, times, limit, simulation, name, heading, note,
             lines.set_segments(bond_segments(panel["frames"][frame], bonds))
             lines.set_array(panel["strains"][frame])
             readout.set_text(panel["readouts"][frame])
+            particles, push_ends = panel.get("pushed", (None, PUSH_SHOWN_UNTIL))
             for artist in push:
-                artist.set_visible(times[frame] <= PUSH_SHOWN_UNTIL)
+                artist.set_visible(times[frame] <= push_ends)
+            if particles is not None:
+                push[0].set_offsets(panel["frames"][frame][particles])
             if front:
                 move_front(front, panel["front"][0][frame])
         clock_text.set_text(f"{heading}   {clock(times[frame])}")

@@ -68,7 +68,7 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 `rotation/predict.py` holds what the derivation predicts, each formula in one function, so a figure's prediction line and a test's expected value come from the same place ([THEORY.md](../THEORY.md), "Predictions the simulations test").
 
 - **`omega_from_impulse(lever, J, I)`:** J·d / I, the lever arm crossed with J over I; the tests' expected spins use it too.
-- **`velocities_from_modes`:** a small push's velocities at any time, each mode decaying on its own (`damped_mode_speeds`), with no time step. `omega_from_modes` gives a patch's spin alone, for long stretches of time.
+- **`velocities_from_modes`:** a small push's velocities at any time, each mode decaying on its own (`damped_mode_speeds`), with no time step. `omega_from_modes` gives a patch's spin alone, for long stretches of time. `spin_gap_from_modes` gives how far a patch's spin is from L / I during and after a force that lasts, its strength a sum of exponentials.
 - **`dumbbell_settled_length(L, masses, k, rest)`:** the stretched length where the spring holds each mass on its circle, k (ℓ − ℓ₀) ℓ³ = L² / μ with μ the reduced mass. Newton's method from the rest length: the left side is convex past ℓ₀, so the first step overshoots and the rest come back down, the same steps every run; it stops once a step moves ℓ by under 4 roundings, and raises after 100 steps. The quartic's closed form was left out: long, and it loses digits to cancellation.
 - **`dumbbell_settled_omega`:** L / (μ ℓ²) of that length, below the rest shape's J·d / I.
 - **`dumbbell_far_force_early(J, m_pushed, k, length, t)`:** the far mass's force just after the push, along the rod k v²t² / (2ℓ) and sideways k v³t³ / (2ℓ²), v = J / m; valid for t well below √(m/k).
@@ -79,7 +79,7 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 
 `rotation/runs.py` holds what animating simulations share.
 
-- **`run_frames(positions, velocities, masses, bonds, k, c, dt, until, every, progress_label)`:** steps a body from its start, a push already in its velocities, and keeps its positions, its velocities, every bond's strain and its L each `every` time units. The rest lengths come from the start, which must be unstressed.
+- **`run_frames(positions, velocities, masses, bonds, k, c, dt, until, every, progress_label)`:** steps a body from its start, a push already in its velocities, and keeps its positions, its velocities, every bond's strain and its L each `every` time units. The rest lengths come from the start, which must be unstressed. A push that lasts goes in as `outside_force`, a function from the time to every particle's force.
 - **`load_simulation(file_name)`:** a script in `sims/` as a module, so tests and other scripts can use its constants and functions; its name starts with a digit, which an import can't name.
 - **Tests** (`tests/test_runs.py`): a frame at the start and one each interval; each frame's strain its bonds' strain; L the push's in every frame, to 1e-10; the last frame equal, bit for bit, to stepping by hand.
 
@@ -95,7 +95,7 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 - **The figures' look, in one place:** `SERIES`, the first colours of a validated colour-blind-safe palette in its fixed order (a series keeps its slot in every figure), grey text and grid, and the styles for measured (solid) and predicted (dashed) lines. `new_figure()` gives one plot with quiet axes; `add_settings_note(figure, text)` puts the run's settings in grey under it, as the figure's own x label so the layout makes room.
 - **Strain colours:** `strain_colormap()`, squeezed blue, unstrained grey, stretched red, the palette's diverging pair.
 - **`magnified_positions(rest, positions, masses, factor)`:** where to draw a body whose motion is too small to see. The best-fit slide (`measure.best_fit_turn`) is magnified as a slide and the turn as a turn, so a rod doesn't look stretched by its own rotation; the deformation left over is magnified in the body's own frame. A factor of 1 draws the body where it is.
-- **`panels.animate_panels`** (`rotation/panels.py`) draws several bodies stacked in one animation, bonds coloured, on one clock, each with its readout and, if given, the push's arrows, a moving front or a colour scale of its own.
+- **`panels.animate_panels`** (`rotation/panels.py`) draws several bodies in one animation, stacked or `side_by_side`, bonds coloured, on one clock, each with its readout and, if given, the push's arrows (which follow the particles of a push that lasts), a moving front or a colour scale of its own.
 - **`save_animation(..., progress_callback=None)`** passes matplotlib a callback per frame written, so a long animation shows its bar in the visible window.
 - **Every function takes the folders as arguments,** defaulting to the repo's own, so tests write to a temporary folder only.
 
