@@ -160,5 +160,21 @@ class TheFiguresAndAnimations(unittest.TestCase):
         self.assertEqual(path.read_bytes()[:6], b"GIF89a")
 
 
+class TheTwoWaveColours(unittest.TestCase):
+    GREY = np.array(output.matplotlib.colors.to_rgb(output.STRAIN_NONE))
+
+    def colours(self, first, second):
+        return output.two_wave_colours(np.array([first]), np.array([second]), "#0000ff", "#996633")[0]
+
+    def test_no_wave_is_grey_and_a_full_one_its_own_colour(self):
+        self.assertLess(np.max(np.abs(self.colours(0.0, 0.0) - self.GREY)), 1e-12)
+        self.assertLess(np.max(np.abs(self.colours(1.0, 0.0) - [0.0, 0.0, 1.0])), 1e-12)
+        self.assertLess(np.max(np.abs(self.colours(0.0, 5.0) - [0.6, 0.4, 0.2])), 1e-12)
+
+    def test_both_at_once_is_darker_than_either(self):
+        both = self.colours(1.0, 1.0)
+        self.assertTrue(np.all(both <= self.colours(1.0, 0.0)) and np.all(both <= self.colours(0.0, 1.0)))
+
+
 if __name__ == "__main__":
     unittest.main()

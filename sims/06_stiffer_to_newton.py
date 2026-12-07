@@ -16,7 +16,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from rotation import integrator, lattice, measure, output, predict, runs  # noqa: E402
+from rotation import integrator, lattice, measure, output, panels, predict, runs  # noqa: E402
 
 SIMULATION = "06_stiffer_to_newton"
 NAME = "stiffer_to_newton"
@@ -82,21 +82,21 @@ def animate(result):
         "newton": "Newton's ideal rigid body, from its formula: the limit the springs are heading for.",
         "even": "The invented even split (\"fully rigid relativity\"): not where they are heading. It never turns.",
     }
-    panels = []
+    drawn_bodies = []
     for name, motion in result["bodies"].items():
         drawn = np.array([output.magnified_positions(result["rest"], positions, result["masses"], rod.MAGNIFY)
                           for positions in motion["frames"]])
         # The angle stays out of the readout: the whole-body fit matches Newton's even while the far end is at rest.
         readouts = [f"largest bend: {bend:.5f}\n{universes.L_text(L, result['J_d'], 4)}"
                     for bend, L in zip(motion["bend"], motion["L"])]
-        panels.append((titles[name], {"frames": drawn, "strains": motion["strains"], "readouts": readouts}))
+        drawn_bodies.append((titles[name], {"frames": drawn, "strains": motion["strains"], "readouts": readouts}))
     limit = np.quantile(np.abs(result["bodies"]["soft"]["strains"]), rod.STRAIN_QUANTILE)
     note = (f"The same push on each: J = {rod.J_SMALL} straight up on the lower left corner. Motion drawn "
             f"{rod.MAGNIFY:.0f}× larger; numbers and colours are the true ones.\nDashpots c = {rod.C_WAVE}·√k. "
             f"Time in units of √(m/k) of the k = 1 rod. Bend: the farthest any particle is from the rigid shape, "
             f"in spacings.")
-    return universes.animate_panels(panels, result["bonds"], result["times"], limit, SIMULATION, NAME,
-                                    "Stiffer and stiffer, towards Newton.", note, STILLS, FPS, height=11.0)
+    return panels.animate_panels(drawn_bodies, result["bonds"], result["times"], limit, SIMULATION, NAME,
+                                 "Stiffer and stiffer, towards Newton.", note, STILLS, FPS, height=11.0)
 
 
 # The soft rod's bend at 10 t over the stiff one's at t: the same moment of the same bending. The two largest bends

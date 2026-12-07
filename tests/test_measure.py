@@ -184,6 +184,31 @@ class TheDeformation(unittest.TestCase):
         self.assertLess(np.max(np.abs(found - 0.01 * self.offsets)), ROUNDING_TOLERANCE)
 
 
+class TheStretchAndBend(unittest.TestCase):
+    def setUp(self):
+        self.rest, _, self.bonds = lattice.triangular_rod(12, 6)
+        ends = self.rest[self.bonds]
+        self.centres = ends.mean(axis=1)
+        self.height = self.centres[:, 1] - np.mean(self.rest[:, 1])
+        self.slanted = np.abs(ends[:, 1, 1] - ends[:, 0, 1]) > 0.1
+
+    # Only the bonds along the rod are read, so the slanted ones get a strain that would spoil any answer.
+    def split(self, strains):
+        return measure.stretch_and_bend(self.rest, self.bonds, np.where(self.slanted, 1e3, strains))
+
+    def test_an_even_stretch_is_all_stretching(self):
+        _, stretch, curvature = self.split(np.full(len(self.bonds), 0.01))
+        self.assertLess(np.max(np.abs(stretch - 0.01)), ROUNDING_TOLERANCE)
+        self.assertLess(np.max(np.abs(curvature)), ROUNDING_TOLERANCE)
+
+    # Odd rows sit half a spacing along, so a bend that grows along the rod would leak into the stretch if the rows
+    # were compared column by column.
+    def test_a_bend_that_grows_along_the_rod_is_all_bending(self):
+        x, stretch, curvature = self.split(0.01 * self.centres[:, 0] * self.height)
+        self.assertLess(np.max(np.abs(stretch)), ROUNDING_TOLERANCE)
+        self.assertLess(np.max(np.abs(curvature - 0.01 * x)), ROUNDING_TOLERANCE)
+
+
 class TheSettledClock(unittest.TestCase):
     # The clock remembers when the wobble went below the line, and forgets it the moment the wobble rises again.
     def test_it_keeps_the_time_the_wobble_went_below_and_resets_above(self):

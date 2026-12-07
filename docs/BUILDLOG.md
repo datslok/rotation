@@ -47,6 +47,15 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 3: The dumbbell and the rod
 
+### `stretch-and-bend` (Dec 7 2026)
+
+- The user's idea, from a chat with another agent: the early signal and the big wave in different colours. Split as stretching and bending instead of area and shear (`docs/SHOWING.md`).
+- Measured: the stretching wave at speed 1.002, 1 predicted (the bar speed); at x = 20 it peaks at t = 22.5, bending at 44.5 and 28 times larger.
+- Found: the first tremor is a faint squeeze that arrives before v_L's time, as the dashpots smear the front; the arrival time's threshold is open again (`docs/THEORY.md`). Claude had first read the leading edge as bending, from a frame where the squeeze was too faint to see.
+- The panel drawing moved from simulation 6 to `rotation/panels.py`; the older stills of simulations 2 and 6 came out byte for byte the same.
+- The user then asked for both waves in the same rod, in different colours: a second animation, blue and orange.
+- Tests: 4 new. Plants caught, 5 of 5: the rows not lined up, the slanted bonds read too, heights from the bottom row, the tints averaged instead of multiplied, a strength past 1 not cut off.
+
 ### `rod-animation` (Dec 6 2026)
 
 - The user chose both animations ("one of each"): J = 0.01 magnified and J = 1 at true scale, recorded in `docs/THEORY.md`.
