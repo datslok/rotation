@@ -20,6 +20,8 @@ In 2D: N particles of mass mᵢ at positions **r**ᵢ with velocities **v**ᵢ, 
 7. **Slow forces give τ = Iα.** A force that changes over a time t_force bends the body, so it lags the rigid motion by an angle of about αT², where T is the bending time from step 3 (the quasi-static strain, Reid 1972, [research/MINIMUM_STRAIN.md](research/MINIMUM_STRAIN.md)). The lag changes at a rate of about αT² / t_force, while ω itself is about α·t_force. So τ = Iα is out by a fraction of about **(T / t_force)²** *(an estimate, derived here; simulation 5 measures the slope)*.
 8. **Changing rotation needs strain.** During the first crossing the pushed side moves while the far side can't know yet, so the body must strain by at least about αR² / v², with a prefactor that depends on the route ([research/MINIMUM_STRAIN.md](research/MINIMUM_STRAIN.md)). Simulation 7 measures it.
 
+Why the limit of ever-stiffer springs keeps L, how it differs from a push shared instantly and evenly, and which of Newton's assumptions relativity drops: [LIMIT.md](LIMIT.md).
+
 ## Prior work
 
 What the sources say, read Dec 6 2026: [research/PRIOR_WORK.md](research/PRIOR_WORK.md).

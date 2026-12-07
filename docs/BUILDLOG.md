@@ -14,6 +14,14 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 5: When τ = Iα holds, and the wrong force law (simulation 6 started early)
 
+### `stiffer-to-newton` (Dec 7 2026)
+
+- The user asked why Newton's limit keeps L when a push shared at once doesn't, and wanted the difference made very clear: `docs/LIMIT.md`, a README section, and a second animation for simulation 6.
+- Measured: L = −0.1975 at k = 1 and k = 100, as J·d; the bend at matching moments 9.996 to 10.010 times smaller, 10 predicted. The largest bends in the frames gave 10.83 first: the stiff rod's peak falls between frames.
+- Corrected: the README said simulation 6's rule "creates angular momentum out of nothing"; about the centre of mass it makes the push's vanish.
+- `animate` in `sims/06_wrong_force.py` split into `animate_panels`, shared by both animations; the three universes' four stills came out byte for byte the same.
+- Tests: 4 new. Plants caught, 5 of 5: the dashpots not scaled, the clock scaled by k, a global drag, the deformation turned the wrong way, and left in the outside frame.
+
 ### `fully-rigid-name` (Dec 6 2026)
 
 - The user named simulation 6's invented law "fully rigid relativity". The panel keeps "invented law, push felt everywhere at once" beside it, as real relativity forbids that push (`docs/SHOWING.md`).

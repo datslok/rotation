@@ -9,7 +9,7 @@ patch alone (lattice.last_columns).
 import numpy as np
 
 from rotation import forces
-from rotation.vectors import cross
+from rotation.vectors import cross, rotate
 
 # Settled: the wobble energy below this fraction of the energy the push put in, for half the slowest wobble's period
 # (docs/THEORY.md, "Settled").
@@ -55,6 +55,14 @@ def best_fit_turn(rest, positions, masses):
     b = positions - centre
     angle = np.arctan2(np.sum(masses * cross(a, b)), np.sum(masses * np.sum(a * b, axis=1)))
     return centre - rest_centre, angle
+
+
+# How far each particle is from where the best-fit slide and turn alone would put it, seen in the body's own frame:
+# what is left of the motion once the rigid part is taken out.
+def deformation(rest, positions, masses):
+    _, angle = best_fit_turn(rest, positions, masses)
+    offsets = positions - centre_of_mass(positions, masses)
+    return rotate(offsets, -angle) - (rest - centre_of_mass(rest, masses))
 
 
 def kinetic_energy(velocities, masses):
