@@ -47,6 +47,12 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 3: The dumbbell and the rod
 
+### `sharp-front` (Dec 7 2026)
+
+- The user asked why the rod was blue ahead of the sound front. The dashpots, mostly: the split animation is now drawn without them, and `docs/SHOWING.md` says what the front is and isn't.
+- Found: the stretching wave's faintness was largely the dashpots' doing; its colours need 5 times the sensitivity, not 50. Its speed is still measured at c = 0.5 (1.002).
+- The README's far end "doesn't know anything has happened" became "has barely felt a thing".
+
 ### `late-turning` (Dec 7 2026)
 
 - The user asked whether angular momentum travels slower than sound. Measured on angular momentum itself: the far half has its rigid share at 2.02 sound crossings, four times later than sound passes the middle (`docs/architecture/simulations.md`).

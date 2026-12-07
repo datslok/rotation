@@ -1,11 +1,11 @@
-"""Simulation 2's wave, split in two: the same run as its small push, drawn once by how much each slice of the rod is
-stretched and once by how much it is bent (docs/SHOWING.md, "stretching and bending").
+"""Simulation 2's wave, split in two: its small push again, without dashpots, drawn once by how much each slice of the
+rod is stretched and once by how much it is bent (docs/SHOWING.md, "stretching and bending").
 
-What it shows: the push sends two waves. A faint stretching wave runs ahead, at the bar speed 1 (docs/research/
+What it shows: the push sends two waves. A fainter stretching wave runs ahead, at the bar speed 1 (docs/research/
 LATTICE.md); the big bending wave, the one that turns the rod, comes behind it.
 
 Run from the repo root: python -I tools/visible_run.py --timeout 200 sims/02_rod_waves.py
-Writes out/02_rod_waves/: the animation, a few of its frames as PNGs, and the CSV.
+Writes out/02_rod_waves/: the animation, a few of its frames as PNGs, and a CSV of each run.
 """
 
 import sys
@@ -27,8 +27,11 @@ UNTIL = 120.0
 FRAME_EVERY = 0.5
 FPS = 30
 STILLS = (5.0, 20.0, 30.0, 45.0, 100.0)
-# The stretching is so much fainter that its colours are this many times more sensitive.
-STRETCH_SENSITIVITY = 50.0
+# Drawn without dashpots, which smear the sound front (docs/SHOWING.md). The wave's speed is measured with the usual
+# ones: they calm the short ripples, which would otherwise be mistaken for its peak.
+C_DRAWN = 0.0
+# The stretching is fainter, so its colours are this many times more sensitive.
+STRETCH_SENSITIVITY = 5.0
 # The colours are read in millionths of a bond's length: 100 is a metre stretched by a tenth of a millimetre.
 MILLIONTHS = 1e6
 SCALE_LABEL = "squeezed − / stretched +\n(millionths of its length)"
@@ -41,8 +44,8 @@ FIT_FROM, FIT_TO = 10.0, 30.0
 PLACES = (10.0, 20.0, 30.0)
 
 
-def run():
-    wave = rod.run_wave(rod.J_SMALL, rod.C_WAVE, UNTIL, FRAME_EVERY, "small push")
+def run(c):
+    wave = rod.run_wave(rod.J_SMALL, c, UNTIL, FRAME_EVERY, f"c = {c}")
     split = [measure.stretch_and_bend(wave["rest"], wave["bonds"], strains) for strains in wave["strains"]]
     y = wave["rest"][:, 1] - np.mean(wave["rest"][:, 1])
     return wave | {"x": split[0][0], "stretch": np.array([stretch for _, stretch, _ in split]),
@@ -59,13 +62,13 @@ def fitted_speed(x, arrival):
     return 1.0 / np.polyfit(x[chosen], arrival[chosen], 1)[0]
 
 
-def write_numbers(wave):
+def write_numbers(wave, name):
     columns = [("t", "sqrt(m/k)", wave["times"])]
     for place in PLACES:
         at = int(np.argmin(np.abs(wave["x"] - place)))
         columns += [(f"stretch_x{place:.0f}", "1", wave["stretch"][:, at]),
                     (f"bend_top_row_x{place:.0f}", "1", wave["curvature"][:, at] * wave["half_height"])]
-    output.write_csv(output.run_folder(SIMULATION) / f"{NAME}.csv", columns)
+    output.write_csv(output.run_folder(SIMULATION) / f"{name}.csv", columns)
 
 
 # Every bond takes the colour of its place in the rod: the slice's stretch, or its bend at that height.
@@ -81,16 +84,16 @@ def animate(wave):
     front = np.where(front <= wave["rest"][:, 0].max(), front, np.nan)
     shared = {"frames": drawn, "readouts": [""] * len(drawn), "front": (front, "sound front")}
     both = [
-        (f"Stretching: what top and bottom do alike. Faint and fast (colours {STRETCH_SENSITIVITY:.0f}× more "
+        (f"Stretching: what top and bottom do alike. Fainter and fast (colours {STRETCH_SENSITIVITY:.0f}× more "
          f"sensitive).", shared | {"strains": MILLIONTHS * stretch,
                                  "scale": (MILLIONTHS * limit / STRETCH_SENSITIVITY, SCALE_LABEL)}),
         ("Bending: what top and bottom do oppositely. Big and slow: this is what turns the rod.",
          shared | {"strains": MILLIONTHS * bend, "scale": (MILLIONTHS * limit, SCALE_LABEL)}),
     ]
-    note = (f"One run, drawn twice: J = {rod.J_SMALL} straight up on the lower left corner, c = {rod.C_WAVE}. Motion "
+    note = (f"One run, drawn twice: J = {rod.J_SMALL} straight up on the lower left corner, no dashpots. Motion "
             f"drawn {rod.MAGNIFY:.0f}× larger. Red stretched, blue squeezed.\nThe strain along the rod, fitted slice "
-            f"by slice as stretch + bend × height; shear is not shown.\nThe dashpots "
-            f"smear the sound front, so a faint squeeze shows ahead of it. {rod.CROSSING_NOTE}")
+            f"by slice as stretch + bend × height; shear is not shown.\nThe rod is "
+            f"made of particles, so the front is a few spacings wide. {rod.CROSSING_NOTE}")
     return panels.animate_panels(both, wave["bonds"], wave["times"], None, SIMULATION, NAME,
                                  "One push, two waves.", note, STILLS, FPS, height=7.0, clock=rod.crossings_clock)
 
@@ -100,6 +103,7 @@ def report(wave):
     stretch_peaks = peak_times(wave["times"], wave["stretch"])
     bend_peaks = peak_times(wave["times"], wave["curvature"])
     speed = fitted_speed(wave["x"], stretch_peaks)
+    print(f"with dashpots, c = {rod.C_WAVE}:")
     print(f"stretching wave's speed: predicted {V_BAR:.3f} (bar speed), measured {speed:.3f}")
     middle = int(np.argmin(np.abs(wave["x"] - 20.0)))
     stretch = np.max(np.abs(wave["stretch"][:, middle]))
@@ -109,10 +113,12 @@ def report(wave):
 
 
 def main():
-    wave = run()
-    write_numbers(wave)
-    report(wave)
-    print(f"wrote {animate(wave)}")
+    measured = run(rod.C_WAVE)
+    write_numbers(measured, f"{NAME}_dashpots")
+    report(measured)
+    drawn = run(C_DRAWN)
+    write_numbers(drawn, NAME)
+    print(f"wrote {animate(drawn)}")
 
 
 if __name__ == "__main__":
