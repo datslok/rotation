@@ -45,6 +45,13 @@ When each roadmap item was built, why, what was measured, and what was tried and
 - L in `run_frames` was added before its test, the wrong order; the test followed, and its plant was caught.
 - Tests: 9 new. Plants caught, 6 of 6: L not kept, a frame off its time, Newton's body not sliding or turning the wrong way, the push copied whole, the push on one particle.
 
+## Phase 4: The limit
+
+### `sweep-plan` (Dec 7 2026)
+
+- The user chose to draw the spin-up time with fixed dashpots too, beside the ones that grow with √k (`docs/SHOWING.md`).
+- Timed: 10,000 steps in 3.9 s at k = 100, c = 50, within 2.2e-5 of the modes. A settled run at fixed c costs √k times more steps, so k = 100 would take about 80 s: only k = 10 and 30 are to be simulated, the modes' line going on to 10⁴.
+
 ## Phase 3: The dumbbell and the rod
 
 ### `docs-review-phase3` (Dec 7 2026)
