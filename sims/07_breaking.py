@@ -38,6 +38,8 @@ RAMPS = (0.3, 1.0, 2.0, 3.0, 5.0, 10.0)
 # The animation: one wheel's push held from its first snap, the other's held at this share of it.
 SAFE_SHARE = 0.9
 ANIMATE_UNTIL = 7.0
+# The wheels really turn by about 7 degrees, too little to see, so their turn is drawn this many times larger.
+TURN_DRAWN = 20.0
 # How long the weaker push is followed, off screen, to see when the growing spin snaps that wheel too.
 FOLLOW_WEAKER_UNTIL = 14.0
 FRAME_EVERY = 0.5
@@ -222,6 +224,13 @@ def how_close_to_snapping(body, strains, whole):
     return closest
 
 
+# The body turned further round, as one, so its whole turn is TURN_DRAWN times larger. Cracks and gaps stay true.
+def turned_further(body, frame):
+    positions, masses, _ = body
+    _, angle = measure.best_fit_turn(positions, frame, masses)
+    return rotate(frame, (TURN_DRAWN - 1.0) * angle)
+
+
 # The weaker push grows along with the stronger one and stops growing sooner. Also says when, in crossings, the weaker
 # one's wheel snaps after all.
 def animated_runs(body, snap_alpha):
@@ -249,6 +258,7 @@ def wheels_figure(body, animated, snap_alpha, weaker_snaps):
     _, _, bonds = body
     figure, all_axes = output.pyplot.subplots(1, 2, figsize=(12.0, 7.0), dpi=100, layout="constrained")
     colours = LinearSegmentedColormap.from_list("stretch", wheel.BEND_COLOURS)
+    lines_through = wheel.spokes(body[0])
     reach = wheel.RADIUS + 2.0
     artists = []
     for axes, run, title in zip(all_axes, animated, (f"Held at {100 * SAFE_SHARE:.0f} % of the push that snaps a spring",
@@ -258,15 +268,17 @@ def wheels_figure(body, animated, snap_alpha, weaker_snaps):
         axes.set_title(title, loc="left", color=output.TEXT)
         dots = axes.scatter(*run["frames"][0].T, c=np.zeros(len(body[0])), cmap=colours, vmin=0.0, vmax=1.0, s=70,
                             linewidths=0)
-        snapped = LineCollection([], colors=output.SERIES[1], linewidths=2.0)
+        lines = [axes.plot([], [], color=output.TEXT, linewidth=1.6)[0] for _ in lines_through]
+        snapped = LineCollection([], colors=output.SERIES[1], linewidths=2.0, zorder=3)
         axes.add_collection(snapped)
         readout = axes.text(0.5, -0.01, "", transform=axes.transAxes, ha="center", va="top", color=output.TEXT)
-        artists.append((run, dots, snapped, readout))
+        artists.append((run, dots, lines, snapped, readout))
     bar = figure.colorbar(artists[0][1], ax=all_axes, shrink=0.6, pad=0.01)
     bar.set_label("each particle's most stretched spring (1 snaps)", color=output.TEXT)
     clock = figure.suptitle("", x=0.01, ha="left", color=output.TEXT)
     crossing = wheel.crossing_time(body)
-    output.add_settings_note(figure, f"Drawn at true scale. Orange: springs that have snapped, stretched by more than "
+    output.add_settings_note(figure, f"The turn is drawn {TURN_DRAWN:g} times larger; cracks and gaps are true. "
+                                     f"Orange: springs that have snapped, stretched by more than "
                                      f"{100 * BREAKING_STRAIN:g} %. Both are pushed evenly round the rim. Weak "
                                      f"dashpots, c = {wheel.C_WEAK}.\n"
                                      f"A crossing: the time a shear wave takes from the rim to the centre, "
@@ -276,10 +288,12 @@ def wheels_figure(body, animated, snap_alpha, weaker_snaps):
                                      f"follow the lattice's rows, and loose pieces can drift through each other.")
 
     def draw(frame):
-        for run, dots, snapped, readout in artists:
-            positions, whole = run["frames"][frame], run["whole"][frame]
+        for run, dots, lines, snapped, readout in artists:
+            positions, whole = turned_further(body, run["frames"][frame]), run["whole"][frame]
             dots.set_offsets(positions)
             dots.set_array(how_close_to_snapping(body, run["strains"][frame], whole))
+            for line, particles in zip(lines, lines_through):
+                line.set_data(*positions[particles].T)
             snapped.set_segments(panels.bond_segments(positions, bonds[~whole]))
             readout.set_text(f"push: {100 * run['alpha'][frame] / snap_alpha:.0f} %      "
                              f"snapped: {np.sum(~whole)} of {len(bonds)} springs")

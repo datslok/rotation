@@ -155,6 +155,7 @@ Growing over 0, 0.3, 1 and 3 crossings it is 1.251, 1.230, 1.150 and 1.057 with 
 
 - **`spin_up`** has its own loop, as the breaking rule stays out of the shared package. `whole`, true or false per bond, says which springs are left; their dashpots go with them.
 - **The push** grows steadily (`strength`), reaching bending's limit after 3 crossings, and is held from the first snap on. α is read at that snap.
+- **`turned_further`** draws the whole body's best-fit turn 20 times larger, rigidly, so cracks and gaps stay true.
 - **`predicted_snap`** adds the stretch from spinning, which grows as ω², to the bending's.
 
 | α at the first snap | Bending alone, solved exactly | Smooth disc, 8 v_T² / R² × 0.1 % | Simulated |
