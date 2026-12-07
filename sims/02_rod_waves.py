@@ -1,7 +1,7 @@
-"""Simulation 2's wave, split in two: its small push again, without dashpots, drawn once by how much each slice of the
-rod is stretched and once by how much it is bent (docs/SHOWING.md, "stretching and bending").
+"""Simulation 2's wave, split in two: its small push again, its dashpots switching on, drawn once by how much
+each slice of the rod is stretched and once by how much it is bent (docs/SHOWING.md, "stretching and bending").
 
-What it shows: the push sends two waves. A fainter stretching wave runs ahead, at the bar speed 1 (docs/research/
+What it shows: the push sends two waves. A faint stretching wave runs ahead, at the bar speed 1 (docs/research/
 LATTICE.md); the big bending wave, the one that turns the rod, comes behind it.
 
 Run from the repo root: python -I tools/visible_run.py --timeout 200 sims/02_rod_waves.py
@@ -27,11 +27,13 @@ UNTIL = 120.0
 FRAME_EVERY = 0.5
 FPS = 30
 STILLS = (5.0, 20.0, 30.0, 45.0, 100.0)
-# Drawn without dashpots, which smear the sound front (docs/SHOWING.md). The wave's speed is measured with the usual
-# ones: they calm the short ripples, which would otherwise be mistaken for its peak.
-C_DRAWN = 0.0
+# Drawn with dashpots that switch on, the user's idea (docs/SHOWING.md): each stays off until its spring has been
+# stretched or squeezed this much, so it smears the sound front less, and then calms the ripples behind it. Picked by
+# eye, and set by the push, so a small push twice as hard gives the same picture twice as large. The wave's speed is
+# measured with the usual ones, always on.
+SWITCH_ON_STRAIN = 0.005 * rod.J_SMALL
 # The stretching is fainter, so its colours are this many times more sensitive.
-STRETCH_SENSITIVITY = 5.0
+STRETCH_SENSITIVITY = 25.0
 # The colours are read in millionths of a bond's length: 100 is a metre stretched by a tenth of a millimetre.
 MILLIONTHS = 1e6
 SCALE_LABEL = "squeezed − / stretched +\n(millionths of its length)"
@@ -44,8 +46,8 @@ FIT_FROM, FIT_TO = 10.0, 30.0
 PLACES = (10.0, 20.0, 30.0)
 
 
-def run(c):
-    wave = rod.run_wave(rod.J_SMALL, c, UNTIL, FRAME_EVERY, f"c = {c}")
+def run(label, switch_on_strain=None):
+    wave = rod.run_wave(rod.J_SMALL, rod.C_WAVE, UNTIL, FRAME_EVERY, label, switch_on_strain)
     split = [measure.stretch_and_bend(wave["rest"], wave["bonds"], strains) for strains in wave["strains"]]
     y = wave["rest"][:, 1] - np.mean(wave["rest"][:, 1])
     return wave | {"x": split[0][0], "stretch": np.array([stretch for _, stretch, _ in split]),
@@ -84,16 +86,17 @@ def animate(wave):
     front = np.where(front <= wave["rest"][:, 0].max(), front, np.nan)
     shared = {"frames": drawn, "readouts": [""] * len(drawn), "front": (front, "sound front")}
     both = [
-        (f"Stretching: what top and bottom do alike. Fainter and fast (colours {STRETCH_SENSITIVITY:.0f}× more "
+        (f"Stretching: what top and bottom do alike. Faint and fast (colours {STRETCH_SENSITIVITY:.0f}× more "
          f"sensitive).", shared | {"strains": MILLIONTHS * stretch,
                                  "scale": (MILLIONTHS * limit / STRETCH_SENSITIVITY, SCALE_LABEL)}),
         ("Bending: what top and bottom do oppositely. Big and slow: this is what turns the rod.",
          shared | {"strains": MILLIONTHS * bend, "scale": (MILLIONTHS * limit, SCALE_LABEL)}),
     ]
-    note = (f"One run, drawn twice: J = {rod.J_SMALL} straight up on the lower left corner, no dashpots. Motion "
+    note = (f"One run, drawn twice: J = {rod.J_SMALL} straight up on the lower left corner, c = {rod.C_WAVE}. Motion "
             f"drawn {rod.MAGNIFY:.0f}× larger. Red stretched, blue squeezed.\nThe strain along the rod, fitted slice "
-            f"by slice as stretch + bend × height; shear is not shown.\nThe rod is "
-            f"made of particles, so the front is a few spacings wide. {rod.CROSSING_NOTE}")
+            f"by slice as stretch + bend × height; shear is not shown.\nEach dashpot "
+            f"switches on once its spring has changed by {MILLIONTHS * SWITCH_ON_STRAIN:.0f} millionths, a value we "
+            f"picked: they calm the ripples and smear the front less.\n{rod.CROSSING_NOTE}")
     return panels.animate_panels(both, wave["bonds"], wave["times"], None, SIMULATION, NAME,
                                  "One push, two waves.", note, STILLS, FPS, height=7.0, clock=rod.crossings_clock)
 
@@ -103,7 +106,7 @@ def report(wave):
     stretch_peaks = peak_times(wave["times"], wave["stretch"])
     bend_peaks = peak_times(wave["times"], wave["curvature"])
     speed = fitted_speed(wave["x"], stretch_peaks)
-    print(f"with dashpots, c = {rod.C_WAVE}:")
+    print(f"with the dashpots always on, c = {rod.C_WAVE}:")
     print(f"stretching wave's speed: predicted {V_BAR:.3f} (bar speed), measured {speed:.3f}")
     middle = int(np.argmin(np.abs(wave["x"] - 20.0)))
     stretch = np.max(np.abs(wave["stretch"][:, middle]))
@@ -113,10 +116,10 @@ def report(wave):
 
 
 def main():
-    measured = run(rod.C_WAVE)
-    write_numbers(measured, f"{NAME}_dashpots")
+    measured = run("dashpots always on")
+    write_numbers(measured, f"{NAME}_always_on")
     report(measured)
-    drawn = run(C_DRAWN)
+    drawn = run("dashpots switching on", SWITCH_ON_STRAIN)
     write_numbers(drawn, NAME)
     print(f"wrote {animate(drawn)}")
 

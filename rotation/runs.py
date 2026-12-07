@@ -22,13 +22,30 @@ def load_simulation(file_name):
     return module
 
 
+# Where each group's bonds sit in the body's list of bonds, so a mark per bond can be read group by group.
+def group_indices(bonds, groups):
+    number = {tuple(bond): index for index, bond in enumerate(bonds.tolist())}
+    return [np.array([number[tuple(bond)] for bond in group.tolist()]) for group in groups]
+
+
+# The groups with only the bonds marked on. A bond's dashpot acts in full or not at all, along the bond, so L is kept.
+def groups_on(groups, indices, on):
+    kept = [group[on[index]] for group, index in zip(groups, indices)]
+    return [group for group in kept if len(group)]
+
+
 # Steps the body from its start until `until`, keeping the positions, the velocities and every bond's strain each
 # `every` time units.
 # The rest lengths come from the starting positions, so the body must start unstressed. No outside force acts: a push
 # goes into the starting velocities.
-def run_frames(positions, velocities, masses, bonds, k, c, dt, until, every, progress_label):
+# With switch_on_strain, each dashpot starts off, and stays on from when its spring is first stretched or squeezed that
+# much (docs/SHOWING.md, "dashpots that switch on"); "dashpots_on" says which are, frame by frame.
+def run_frames(positions, velocities, masses, bonds, k, c, dt, until, every, progress_label,
+               switch_on_strain=None):
     rest = forces.rest_lengths(positions, bonds)
     groups = integrator.dashpot_groups(bonds)
+    indices = group_indices(bonds, groups)
+    on = np.full(len(bonds), switch_on_strain is None)
     spring = forces.spring_forces(positions, bonds, rest, k)
     no_force = np.zeros_like(positions)
     steps_per_frame = round(every / dt)
@@ -36,18 +53,26 @@ def run_frames(positions, velocities, masses, bonds, k, c, dt, until, every, pro
     frames = np.zeros((n_frames, len(positions), 2))
     frame_velocities = np.zeros_like(frames)
     strains = np.zeros((n_frames, len(bonds)))
+    dashpots_on = np.zeros((n_frames, len(bonds)), dtype=bool)
     L = np.zeros(n_frames)
     progress = start_progress(n_frames - 1)
+    if switch_on_strain is not None:
+        on = np.abs(forces.bond_strain(positions, bonds, rest)) >= switch_on_strain
+    active = groups_on(groups, indices, on)
     for frame in range(n_frames):
         frames[frame] = positions
         frame_velocities[frame] = velocities
         strains[frame] = forces.bond_strain(positions, bonds, rest)
         L[frame] = measure.angular_momentum(positions, velocities, masses)
+        dashpots_on[frame] = on
         report_progress(progress, frame, progress_label)
         if frame == n_frames - 1:
             break
         for _ in range(steps_per_frame):
             positions, velocities, spring = integrator.step(
-                positions, velocities, spring, masses, bonds, rest, k, c, dt, groups, no_force, no_force)
+                positions, velocities, spring, masses, bonds, rest, k, c, dt, active, no_force, no_force)
+            if switch_on_strain is not None:
+                on = on | (np.abs(forces.bond_strain(positions, bonds, rest)) >= switch_on_strain)
+                active = groups_on(groups, indices, on)
     return {"times": np.arange(n_frames) * every, "frames": frames, "velocities": frame_velocities,
-            "strains": strains, "L": L}
+            "strains": strains, "dashpots_on": dashpots_on, "L": L}
