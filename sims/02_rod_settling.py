@@ -6,7 +6,7 @@ once the wobble has died, at the spin J·d / I. Almost all the push's energy goe
 the rigid motion keeps a small, fixed share. The modes predict the whole settling, with no time step.
 
 Run from the repo root: python -I tools/visible_run.py --timeout 120 sims/02_rod_settling.py
-Writes out/02_rod_settling/: three figures and their CSV.
+Writes out/02_rod_settling/: three figures and their CSV; the far end's spin also goes to docs/figures/ for the README.
 """
 
 import sys
@@ -119,7 +119,7 @@ def draw_omega(result):
                                      f"dashpots take longer to calm it.\n"
                                      f"It stirs before 1 crossing because dashpots this strong pass the push on ahead "
                                      f"of the sound wave.")
-    return output.save_figure(figure, SIMULATION, "far_end_spin")
+    return output.save_figure(figure, SIMULATION, "far_end_spin", for_readme=True)
 
 
 def draw_energy(result):

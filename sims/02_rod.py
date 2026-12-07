@@ -7,7 +7,8 @@ drawn magnified; the other is a push 100 times harder at true scale, which a lin
 first, so where they differ is the nonlinearity (docs/SHOWING.md, "Simulation 2 is animated twice").
 
 Run from the repo root: python -I tools/visible_run.py --timeout 300 sims/02_rod.py
-Writes out/02_rod/: the two animations, and a few of their frames as PNGs to look at.
+Writes out/02_rod/: the two animations, and a few of their frames as PNGs to look at. The small
+push also goes to docs/figures/ as a .gif, for the README.
 """
 
 import sys
@@ -71,7 +72,7 @@ def crossings_clock(t):
     return f"Time: {t / CROSSING:.2f} sound crossings"
 
 
-def animate(wave, factor, name, caption, progress_label):
+def animate(wave, factor, name, caption, progress_label, for_readme=False):
     drawn = np.array([output.magnified_positions(wave["rest"], positions, wave["masses"], factor)
                       for positions in wave["frames"]])
     limit = np.quantile(np.abs(wave["strains"]), STRAIN_QUANTILE)
@@ -111,7 +112,7 @@ def animate(wave, factor, name, caption, progress_label):
         figure.savefig(output.run_folder(SIMULATION) / f"{name}_t{t:03.0f}.png")
     movie = output.animation.FuncAnimation(figure, draw, frames=len(drawn), blit=False)
     progress = start_progress(len(drawn))
-    return output.save_animation(movie, figure, SIMULATION, name, FPS,
+    return output.save_animation(movie, figure, SIMULATION, name, FPS, for_readme,
                                  progress_callback=lambda i, n: report_progress(progress, i + 1, progress_label))
 
 
@@ -120,7 +121,7 @@ def main():
     path = animate(small, MAGNIFY, "rod_wave_magnified",
                    f"J = {J_SMALL} on the lower left corner, c = {C_WAVE}: the run the figures measure. Colour: the "
                    f"true strain.\nMotion drawn {MAGNIFY:.0f}× larger: slide and turn as a slide and turn, "
-                   f"deformation in the rod's frame.", "drawing the small push")
+                   f"deformation in the rod's frame.", "drawing the small push", for_readme=True)
     print(f"wrote {path}")
     hard = run_wave(J_HARD, C_WAVE, ANIMATE_UNTIL, FRAME_EVERY, "hard push")
     path = animate(hard, 1.0, "rod_wave_true_scale",

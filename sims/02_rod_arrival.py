@@ -6,7 +6,7 @@ first whisper comes at about the speed of sound; the far half's share of the tur
 the bending wave.
 
 Run from the repo root: python -I tools/visible_run.py --timeout 120 sims/02_rod_arrival.py
-Writes out/02_rod_arrival/: two figures and their CSVs.
+Writes out/02_rod_arrival/: two figures and their CSVs; the far half's share also goes to docs/figures/ for the README.
 """
 
 import sys
@@ -113,7 +113,7 @@ def draw_share(share):
     output.add_settings_note(figure, f"J = {rod.J_SMALL} on the lower left corner, c = {rod.C_WAVE}. Angular momentum "
                                      f"about the point where the centre rested.\nIt overshoots and swings as the rod "
                                      f"keeps bending back and forth.\n{rod.CROSSING_NOTE}")
-    return output.save_figure(figure, SIMULATION, "far_half_share")
+    return output.save_figure(figure, SIMULATION, "far_half_share", for_readme=True)
 
 
 # Plain ASCII: the Windows console can't print Greek letters.
