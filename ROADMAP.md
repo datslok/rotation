@@ -79,7 +79,7 @@ Milestone: the deformation wave seen crossing the rod, and ω settling at J·d /
 - [ ] Simulation 2, the rod: strain animation, L, ω, energy split; arrival vs v_L, spin-up vs bending (derived first)
   - [x] Two strain animations, c = 0.5: J = 0.01 magnified, J = 1 at true scale: `rod-animation`
   - [x] The wave split into stretching and bending, two panels: `stretch-and-bend`, `two-panels-only` ([SHOWING](docs/SHOWING.md))
-  - [ ] The arrival time against L / v_L, at c = 0.5
+  - [x] The arrival time against L / v_L, and L crossing the middle: `late-turning` ([SHOWING](docs/SHOWING.md))
   - [ ] The spin-up time against the damped modes, the energy split, L and ω, at c ≈ 50 (one run timed first)
   - [ ] README section and the table's rows
 

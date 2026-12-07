@@ -184,6 +184,14 @@ class TheDeformation(unittest.TestCase):
         self.assertLess(np.max(np.abs(found - 0.01 * self.offsets)), ROUNDING_TOLERANCE)
 
 
+class AngularMomentumAboutAPoint(unittest.TestCase):
+    # A mass of 2 at (3, 1) moving up at 5, about (1, 1): lever arm 2, so L = 2 · 2 · 5 = 20.
+    def test_by_hand(self):
+        L = measure.angular_momentum_about(np.array([1.0, 1.0]), np.array([[3.0, 1.0]]), np.array([[0.0, 5.0]]),
+                                           np.array([2.0]))
+        self.assertEqual(L, 20.0)
+
+
 class TheStretchAndBend(unittest.TestCase):
     def setUp(self):
         self.rest, _, self.bonds = lattice.triangular_rod(12, 6)

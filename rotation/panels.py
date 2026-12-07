@@ -48,10 +48,16 @@ def move_front(front, x):
         label.set_x(x)
 
 
+def plain_clock(t):
+    return f"t = {t:.0f}"
+
+
 # One panel per body, stacked, on the same clock, axes and colour scale. Each panel is (title, dict): its frames and
 # strains, a readout text per frame, and, if it has them, the push's arrows, a front (its x in each frame, NaN once it
-# has left, and its label), or a colour scale of its own (limit, label). Returns the animation's path.
-def animate_panels(panels, bonds, times, limit, simulation, name, heading, note, stills, fps, height):
+# has left, and its label), or a colour scale of its own (limit, label). `clock` turns a time into the text after the
+# heading. Returns the animation's path.
+def animate_panels(panels, bonds, times, limit, simulation, name, heading, note, stills, fps, height,
+                   clock=plain_clock):
     every_frame = np.concatenate([panel["frames"] for _, panel in panels])
     low, high = axes_limits(every_frame)
 
@@ -80,7 +86,7 @@ def animate_panels(panels, bonds, times, limit, simulation, name, heading, note,
     if limit is not None:
         bar = figure.colorbar(drawn[0][1], ax=all_axes, shrink=0.5, pad=0.01)
         bar.set_label("bond strain: squeezed − / stretched +", color=output.TEXT)
-    clock = figure.suptitle("", color=output.TEXT, x=0.01, ha="left")
+    clock_text = figure.suptitle("", color=output.TEXT, x=0.01, ha="left")
     output.add_settings_note(figure, note)
 
     def draw(frame):
@@ -92,7 +98,7 @@ def animate_panels(panels, bonds, times, limit, simulation, name, heading, note,
                 artist.set_visible(times[frame] <= PUSH_SHOWN_UNTIL)
             if front:
                 move_front(front, panel["front"][0][frame])
-        clock.set_text(f"{heading}   t = {times[frame]:.0f}")
+        clock_text.set_text(f"{heading}   {clock(times[frame])}")
 
     for t in stills:
         draw(int(np.argmin(np.abs(times - t))))

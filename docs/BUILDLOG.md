@@ -47,6 +47,14 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 3: The dumbbell and the rod
 
+### `late-turning` (Dec 7 2026)
+
+- The user asked whether angular momentum travels slower than sound. Measured on angular momentum itself: the far half has its rigid share at 2.02 sound crossings, four times later than sound passes the middle (`docs/architecture/simulations.md`).
+- The arrival, predicted at 1 crossing: 0.804 to 1.265 without dashpots, by threshold; 0.592 to 1.501 with them.
+- Simulation 2's labels named for the reader, at the user's request: sound front, sound crossings, millionths.
+- `runs.run_frames` keeps velocities too; new `measure.angular_momentum_about`, `predict.rigid_velocities_after_impulse`.
+- Tests: 3 new. Plants caught, 3 of 3: the velocities a frame's positions, the point ignored, the turn's sign.
+
 ### `two-panels-only` (Dec 7 2026)
 
 - The one-rod animation, blue and orange, removed with its code and 2 tests: the user found it hard to see and prefers stretching and bending apart.

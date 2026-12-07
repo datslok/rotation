@@ -29,6 +29,9 @@ FPS = 30
 STILLS = (5.0, 20.0, 30.0, 45.0, 100.0)
 # The stretching is so much fainter that its colours are this many times more sensitive.
 STRETCH_SENSITIVITY = 50.0
+# The colours are read in millionths of a bond's length: 100 is a metre stretched by a tenth of a millimetre.
+MILLIONTHS = 1e6
+SCALE_LABEL = "squeezed − / stretched +\n(millionths of its length)"
 # The bar speed, √(E/ρ) = a√(k/m): how fast a long stretching wave runs along a thin strip.
 V_BAR = 1.0
 # The stretching wave's speed is fitted to when its peak passes these places: past the push's own mess, and before the
@@ -76,19 +79,20 @@ def animate(wave):
                       for positions in wave["frames"]])
     front = rod.V_L * wave["times"]
     front = np.where(front <= wave["rest"][:, 0].max(), front, np.nan)
-    shared = {"frames": drawn, "readouts": [""] * len(drawn), "front": (front, "v_L·t")}
+    shared = {"frames": drawn, "readouts": [""] * len(drawn), "front": (front, "sound front")}
     both = [
         (f"Stretching: what top and bottom do alike. Faint and fast (colours {STRETCH_SENSITIVITY:.0f}× more "
-         f"sensitive).", shared | {"strains": stretch, "scale": (limit / STRETCH_SENSITIVITY, "strain: stretching")}),
+         f"sensitive).", shared | {"strains": MILLIONTHS * stretch,
+                                 "scale": (MILLIONTHS * limit / STRETCH_SENSITIVITY, SCALE_LABEL)}),
         ("Bending: what top and bottom do oppositely. Big and slow: this is what turns the rod.",
-         shared | {"strains": bend, "scale": (limit, "strain: bending")}),
+         shared | {"strains": MILLIONTHS * bend, "scale": (MILLIONTHS * limit, SCALE_LABEL)}),
     ]
     note = (f"One run, drawn twice: J = {rod.J_SMALL} straight up on the lower left corner, c = {rod.C_WAVE}. Motion "
             f"drawn {rod.MAGNIFY:.0f}× larger. Red stretched, blue squeezed.\nThe strain along the rod, fitted slice "
-            f"by slice as stretch + bend × height; shear is not shown.\nv_L: the fastest wave the springs carry. The "
-            f"dashpots smear the front, so a faint squeeze shows ahead of it.")
+            f"by slice as stretch + bend × height; shear is not shown.\nThe dashpots "
+            f"smear the sound front, so a faint squeeze shows ahead of it. {rod.CROSSING_NOTE}")
     return panels.animate_panels(both, wave["bonds"], wave["times"], None, SIMULATION, NAME,
-                                 "One push, two waves.", note, STILLS, FPS, height=7.0)
+                                 "One push, two waves.", note, STILLS, FPS, height=7.0, clock=rod.crossings_clock)
 
 
 # Plain ASCII: the Windows console can't print Greek letters.

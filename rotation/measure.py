@@ -24,9 +24,12 @@ def momentum(velocities, masses):
     return np.sum(masses[:, None] * velocities, axis=0)
 
 
+def angular_momentum_about(point, positions, velocities, masses):
+    return np.sum(masses * cross(positions - point, velocities))
+
+
 def angular_momentum(positions, velocities, masses):
-    offsets = positions - centre_of_mass(positions, masses)
-    return np.sum(masses * cross(offsets, velocities))
+    return angular_momentum_about(centre_of_mass(positions, masses), positions, velocities, masses)
 
 
 def moment_of_inertia(positions, masses):

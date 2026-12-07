@@ -24,7 +24,7 @@ Each simulation is a short script in `sims/`, numbered as in the brief, built on
 `sims/02_rod.py`, so far its two animations ([SHOWING.md](../SHOWING.md), "Simulation 2 is animated twice"): the 40 × 6 rod pushed straight up on particle 0, the lower left corner, at c = 0.5, dt = 0.05, to t = 330, about one slowest bending period.
 
 - **`run_wave(J, c, until, every, label)`** pushes the corner and hands the stepping to `runs.run_frames`.
-- **`animate`** draws the bonds coloured by their true strain on a fixed blue–grey–red scale, ending at the 99.5 % quantile of the strain over the whole run, so the corner's first jolt doesn't wash out the wave. A dotted line marks the first signal, v_L·t from the pushed end. Six frames are saved as PNGs to check by eye.
+- **`animate`** draws the bonds coloured by their true strain on a fixed blue–grey–red scale, ending at the 99.5 % quantile of the strain over the whole run, so the corner's first jolt doesn't wash out the wave. A dotted line marks the sound front, v_L·t from the pushed end; the clock counts sound crossings (`CROSSING`, 37.2). Six frames are saved as PNGs to check by eye.
 - **Two runs:** J = 0.01 drawn 100× larger, and J = 1 at true scale. The factor is their ratio, so a linear body would look the same in both: what differs is the nonlinearity.
 - **About 1.5 minutes** in the visible window (`python -I tools/visible_run.py --timeout 300 sims/02_rod.py`), most of it drawing the 662 frames. The animations stay in `out/02_rod/` until the README's way of showing them is chosen.
 
@@ -33,8 +33,23 @@ Each simulation is a short script in `sims/`, numbered as in the brief, built on
 `sims/02_rod_waves.py` ([SHOWING.md](../SHOWING.md), "stretching and bending"): the small push again, to t = 120, a frame every 0.5, split slice by slice by `measure.stretch_and_bend` and drawn in two panels.
 
 - **Measured:** the stretching wave's peak passes x = 10 to 30 at speed 1.002 (a least-squares fit), the bar speed 1 predicted. At x = 20 it peaks at t = 22.5 with a strain of 1.05e-5; bending at t = 44.5 with 2.96e-4, 28 times larger.
-- **The first tremor is a faint squeeze ahead of the v_L mark:** the dashpots smear the front ([THEORY.md](../THEORY.md), "Still open").
+- **The first tremor is a faint squeeze ahead of the v_L mark:** the dashpots smear the front ("The turning comes late", below).
 - **The CSV** holds the stretch and the top row's bend at x = 10, 20 and 30. The run takes under a minute (`python -I tools/visible_run.py --timeout 200 sims/02_rod_waves.py`).
+
+### The turning comes late
+
+`sims/02_rod_arrival.py` ([SHOWING.md](../SHOWING.md)), about 10 seconds: two figures, `far_end_arrival` and `far_half_share`, each with its CSV. Times in sound crossings.
+
+| The far corner has moved, of Newton's at 1 crossing | No dashpots | c = 0.5 | Predicted |
+|---|---|---|---|
+| 0.0001 % | 0.804 | 0.592 | 1 |
+| 0.01 % | 0.881 | 0.708 | 1 |
+| 1 % | 0.992 | 0.980 | 1 |
+| 10 % | 1.265 | 1.501 | 1 |
+
+- **The front isn't sharp:** a lattice lets a faint tail run ahead of v_L, and the dashpots smear it further.
+- **The far half's angular momentum** (c = 0.5): the sound front passes the middle at 0.5. The share first dips to −2.3 % at 0.88, the wrong way, as the bulge lifts the far half before it turns it. It reaches half its rigid share (24.7 % of the push's) at 1.46 and all of it at 2.02, four times later than sound. Then it overshoots to 53.7 % at 4.06 and swings, as the rod is still bending; it hasn't settled in this run.
+- **The whole rod's** stays at 100 % to 1.3e-13 %.
 
 ## Simulation 6, the wrong force law: three universes
 

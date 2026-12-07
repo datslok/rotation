@@ -41,6 +41,11 @@ class TheRunAfterAPush(unittest.TestCase):
         J_d = cross(self.positions[0] - centre, J)
         self.assertLess(np.max(np.abs(self.run["L"] - J_d)) / abs(J_d), 1e-10)
 
+    def test_each_frames_velocities_give_its_L(self):
+        self.assertTrue(np.array_equal(self.run["velocities"][0], self.velocities))
+        for positions, velocities, L in zip(self.run["frames"], self.run["velocities"], self.run["L"]):
+            self.assertEqual(measure.angular_momentum(positions, velocities, self.masses), L)
+
     def test_it_matches_stepping_by_hand_exactly(self):
         positions, velocities = self.positions, self.velocities
         rest = forces.rest_lengths(positions, self.bonds)

@@ -40,6 +40,11 @@ J_HARD = 1.0
 MAGNIFY = J_HARD / J_SMALL
 # The first signal's speed, √(9/8) a√(k/m) (docs/research/LATTICE.md), drawn as a moving mark along the rod.
 V_L = np.sqrt(9.0 / 8.0)
+# Time is shown in sound crossings: 1 is the time the fastest sound needs from end to end (docs/SHOWING.md, "named
+# for the reader"). Odd rows sit half a spacing along, so the rod is N − ½ spacings long.
+ROD_LENGTH = N_ALONG - 0.5
+CROSSING = ROD_LENGTH / V_L
+CROSSING_NOTE = f"1 sound crossing = {CROSSING:.1f} √(m/k): the time the fastest sound, v_L, needs from end to end."
 
 # About one period of the slowest bending wobble (321): the wave's crossings, the whip, the start of the turn.
 ANIMATE_UNTIL = 330.0
@@ -61,6 +66,10 @@ def run_wave(J, c, until, every, progress_label):
     return wave | {"rest": positions, "masses": masses, "bonds": bonds}
 
 
+def crossings_clock(t):
+    return f"Time: {t / CROSSING:.2f} sound crossings"
+
+
 def animate(wave, factor, name, caption, progress_label):
     drawn = np.array([output.magnified_positions(wave["rest"], positions, wave["masses"], factor)
                       for positions in wave["frames"]])
@@ -79,10 +88,10 @@ def animate(wave, factor, name, caption, progress_label):
     bar = figure.colorbar(lines, ax=axes, shrink=0.8, pad=0.01)
     bar.set_label("bond strain: squeezed − / stretched +", color=output.TEXT)
     front = axes.axvline(0.0, color=output.TEXT_SECONDARY, linestyle=":", linewidth=1.2)
-    front_label = axes.text(0.0, high[1] - 0.5, "first signal, v_L·t", color=output.TEXT_SECONDARY, fontsize=8,
+    front_label = axes.text(0.0, high[1] - 0.5, " sound front", color=output.TEXT_SECONDARY, fontsize=8,
                             ha="left", va="top")
     clock = axes.set_title("", color=output.TEXT, loc="left")
-    output.add_settings_note(figure, caption)
+    output.add_settings_note(figure, f"{caption}\n{CROSSING_NOTE}")
     left = wave["rest"][:, 0].min()
 
     def draw(frame):
@@ -93,7 +102,7 @@ def animate(wave, factor, name, caption, progress_label):
         front.set_visible(x <= wave["rest"][:, 0].max())
         front_label.set_x(x)
         front_label.set_visible(front.get_visible())
-        clock.set_text(f"t = {wave['times'][frame]:.0f}  (one unit √(m/k); slowest bending period 321)")
+        clock.set_text(crossings_clock(wave["times"][frame]))
         return lines, front, front_label, clock
 
     for t in STILLS:
