@@ -22,6 +22,8 @@ The event is read as UTF-8 with an optional byte-order mark, which a PowerShell 
 
 **Low priority** (rule 11): a Python run of a script in `sims/` or `tests/`, or of `-m unittest`, is blocked unless `nice` runs it, so the user's calls and games keep the CPU. The suite's runner, `tools/run_tests.py`, lowers its own priority, so it passes bare. The script is read from the command's text past Python's own options, so a quoted path counts; code given with `-c` is heavy when it names a simulation or test folder.
 
+**Scratch runs** (the user's choice, Dec 7 2026): the project's Python (`.venv/`) running a script outside the repo's code folders, `-c` code or a script on stdin is blocked, unless `timeout` gives it at most 10 seconds. Anything longer goes through `tools/visible_run.py`, which the user can watch. Plain `python` passes, as it has no numpy to compute with, and so do modules (`-m pip`).
+
 **The branch flow** (rule 8): on `main`, every commit is blocked except the one finishing a merge (`MERGE_HEAD` exists), docs-only ones too. A merge into `main` needs `--no-ff`; `--abort`, `--continue` and `--quit` pass. The branch is read before the command runs, so a branch made in the same command (`git checkout -b`, `git switch -c`, their capital and long forms) counts for the commands after it only through a chain of `&&`: after `;`, a line break or `||`, the commit runs even when making the branch failed, so it counts as on `main`. The refusal says so.
 
 **The roadmap line** (rule 2, and Docs in `CLAUDE.md`): on a feature branch, a commit changing code (`rotation/`, `sims/`, `tests/`, `tools/`) must change `ROADMAP.md` too, ticking or rewriting its step's line. Docs-only commits and merge commits pass, and so does a commit after `sed -i … ROADMAP.md` joined to it by `&&`, as the hook runs before the line edits the file.
@@ -41,7 +43,7 @@ Two reminders, never blocks: a number retuned on purpose vanishes too, and most 
 
 ## Reading a command line
 
-A check sees each program a line runs, never text that only names one. Heredoc bodies are dropped. Quoted text is masked while the line is split at `;`, `|`, `&&`, `||` and line breaks, so a `;` in a commit message starts no command. Each command remembers whether `&&` joined it to the one before. Each command's program is its first word after PowerShell's `&`, bash's `VAR=value` and the wrappers `timeout 600` and `nice -n 10` (which mark it low priority), by bare name (`C:\x\Python.EXE` is `python`).
+A check sees each program a line runs, never text that only names one. Heredoc bodies are dropped. Quoted text is masked while the line is split at `;`, `|`, `&&`, `||` and line breaks, so a `;` in a commit message starts no command. Each command remembers whether `&&` joined it to the one before. Each command's program is its first word after PowerShell's `&`, bash's `VAR=value` and the wrappers `timeout 600` (its seconds are kept) and `nice -n 10` (which marks it low priority), by bare name (`C:\x\Python.EXE` is `python`).
 
 ## Cost
 

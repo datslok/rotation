@@ -152,6 +152,35 @@ class LowPriority(unittest.TestCase):
         self.assertIn("nice -n 10", claude_hooks.normal_priority_run("python sims/02_rod.py"))
 
 
+# A scratch script on the project's Python goes in the visible window, or proves it is short with a timeout.
+class ScratchRuns(unittest.TestCase):
+
+    def test_unbounded_or_long_scratch_runs_are_blocked(self):
+        for line in [".venv/Scripts/python -I C:/scratch/check.py", "nice -n 10 .venv/Scripts/python -I $S/check.py",
+                     "timeout 11 .venv/Scripts/python -I $S/check.py", "timeout 1m .venv/Scripts/python $S/check.py",
+                     '& "E:/Code/rotation/.venv/Scripts/python.exe" -I "C:/scratch/check.py"',
+                     ".venv\\Scripts\\python.exe C:\\scratch\\check.py", ".venv/Scripts/python -c 'import numpy'",
+                     "cd /x && .venv/Scripts/python - <<'EOF'\nprint(1)\nEOF\n",
+                     ".venv/Scripts/python C:/scratch/sims/check.py"]:
+            with self.subTest(line=line):
+                self.assertIsNotNone(claude_hooks.unseen_scratch_run(line))
+
+    def test_short_visible_and_repo_runs_pass(self):
+        for line in ["timeout 10 nice -n 10 .venv/Scripts/python -I $S/check.py",
+                     "nice -n 10 timeout 5s .venv/Scripts/python -I $S/check.py",
+                     "python -I tools/visible_run.py --timeout 60 C:/scratch/check.py",
+                     "nice -n 10 .venv/Scripts/python -I sims/01_dumbbell.py",
+                     ".venv/Scripts/python -I ./tools/run_tests.py", ".venv/Scripts/python -m pip list",
+                     f".venv/Scripts/python -I {claude_hooks.REPO_ROOT.as_posix()}/tools/run_tests.py",
+                     ".venv/Scripts/python --version", "python -I C:/scratch/edit.py", "ls .venv/Scripts",
+                     'git commit -m ".venv/Scripts/python x.py"']:
+            with self.subTest(line=line):
+                self.assertIsNone(claude_hooks.unseen_scratch_run(line))
+
+    def test_reason_says_how(self):
+        self.assertIn("tools/visible_run.py", claude_hooks.unseen_scratch_run(".venv/Scripts/python x.py"))
+
+
 class MainBranch(unittest.TestCase):
     # Every commit straight onto main skips the branch flow, docs-only ones too (CLAUDE.md rule 8).
     def test_commit_on_main_is_blocked(self):
@@ -341,6 +370,12 @@ class EndToEnd(unittest.TestCase):
         result = run_hook("commands", {"tool_name": "Bash",
                                        "tool_input": {"command": "nice -n 10 python -I sims/01_dumbbell.py"}})
         self.assertEqual((result.returncode, result.stdout, result.stderr), (0, "", ""))
+
+    def test_scratch_run_blocks(self):
+        result = run_hook("commands", {"tool_name": "Bash",
+                                       "tool_input": {"command": ".venv/Scripts/python -I C:/scratch/check.py"}})
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("tools/visible_run.py", result.stderr)
 
     # A simulation at normal priority is blocked: exit 2, the reason on stderr.
     def test_normal_priority_blocks(self):

@@ -38,6 +38,12 @@ HEAVY_FOLDERS = ("sims/", "tests/")
 HEAVY_MODULES = ("unittest",)
 SELF_LOWERING = ("tools/run_tests.py",)
 
+# A scratch script's timeout may be this long outside the visible window: the user wants to see anything longer than a
+# few seconds (.claude/rules/working.md).
+MOST_UNSEEN_SECONDS = 10.0
+# What timeout's units are worth in seconds; a bare number is seconds.
+TIMEOUT_UNITS = {"": 1.0, "s": 1.0, "m": 60.0, "h": 3600.0, "d": 86400.0}
+
 # Simulations that take long: run only when the user asks. None yet; each slow sweep is added when it arrives.
 SLOW_SCRIPTS = ()
 
@@ -71,6 +77,8 @@ class Command:
     after_success: bool = False
     # Run through nice, below normal priority.
     low_priority: bool = False
+    # The seconds timeout gives it, or None without one.
+    timeout_seconds: float | None = None
 
 
 # The programs a command line runs, heredoc bodies left out. Quoted text is masked while splitting, so a ; inside a
@@ -94,21 +102,23 @@ def commands_run(command_line):
         masked_words = part.split()
         while masked_words and BEFORE_PROGRAM.match(masked_words[0]):
             masked_words.pop(0)
-        low_priority = strip_wrappers(masked_words)
+        low_priority, timeout_seconds = strip_wrappers(masked_words)
         if not masked_words:
             continue
         # The program's name from its original word: a quoted path names a program, not a message.
         words = [re.sub(r"\x00\d+\x00", '""', word) for word in masked_words]
         after_success = index > 0 and pieces[index - 1] == "&&"
         commands.append(Command(program=program_name(unmask(masked_words[0])), words=words, text=unmask(part).strip(),
-                                after_success=after_success, low_priority=low_priority))
+                                after_success=after_success, low_priority=low_priority,
+                                timeout_seconds=timeout_seconds))
     return commands
 
 
 # Takes `timeout 600` and `nice -n 10` off the front of a command's words, so the program they run is its program;
-# whether a nice was among them.
+# whether a nice was among them, and the timeout's seconds (None without one).
 def strip_wrappers(words):
     low_priority = False
+    timeout_seconds = None
     while words:
         wrapper = program_name(words[0])
         if wrapper == "timeout":
@@ -116,7 +126,7 @@ def strip_wrappers(words):
             while words and words[0].startswith("-"):
                 words.pop(0)
             if words:
-                words.pop(0)
+                timeout_seconds = duration_seconds(words.pop(0))
         elif wrapper == "nice":
             low_priority = True
             words.pop(0)
@@ -125,8 +135,14 @@ def strip_wrappers(words):
             elif words and re.fullmatch(r"-\d+", words[0]):
                 words.pop(0)
         else:
-            return low_priority
-    return low_priority
+            break
+    return low_priority, timeout_seconds
+
+
+# A timeout's duration in seconds ("10", "5s", "2m"), or None when it isn't written out (a shell variable).
+def duration_seconds(word):
+    match = re.fullmatch(r"(\d+(?:\.\d+)?)([smhd]?)", word)
+    return float(match.group(1)) * TIMEOUT_UNITS[match.group(2)] if match else None
 
 
 # A program's bare name, lower case: "C:\x\Python.EXE" and /usr/bin/python3 become python and python3.
@@ -171,6 +187,33 @@ def normal_priority_run(command_line):
         if is_heavy(command) and not command.low_priority:
             return (f"Simulations and tests run at low priority (CLAUDE.md rule 11): in Bash, "
                     f"'nice -n 10 {command.text}'; the whole suite through tools/run_tests.py, which lowers its own.")
+    return None
+
+
+# Whether a command runs the project's own Python on something that isn't the repo's: a script elsewhere, code given
+# with -c, or a script on stdin. Modules (-m pip) are tools, not checks.
+def is_scratch_run(command):
+    words = command.text.replace("\\", "/").split()
+    if command.program not in PYTHONS or "--version" in words:
+        return False
+    if not any(".venv/" in word and program_name(word) == command.program for word in words):
+        return False
+    target = python_target(command)
+    if target is None or "-c" in words:
+        return True
+    in_repo = target.removeprefix(f"{REPO_ROOT.as_posix()}/").removeprefix("./")
+    return not target.startswith("-m ") and in_repo.split("/", 1)[0] not in docs_check.COVERED_FOLDERS
+
+
+# Why a command line must not run, or None: a scratch script that may run past a few seconds where the user can't see
+# it. A short timeout proves it won't.
+def unseen_scratch_run(command_line):
+    for command in commands_run(command_line):
+        short = command.timeout_seconds is not None and command.timeout_seconds <= MOST_UNSEEN_SECONDS
+        if is_scratch_run(command) and not short:
+            return (f"A scratch script on the project's Python runs where the user can see it: 'python -I "
+                    f"tools/visible_run.py --timeout SECONDS SCRIPT'. If it takes only a few seconds, put 'timeout "
+                    f"{MOST_UNSEEN_SECONDS:g} nice -n 10' in front instead.")
     return None
 
 
@@ -441,11 +484,13 @@ def commit_reminders():
     return " ".join(reminders) if reminders else None
 
 
-# The commands check (PreToolUse, Bash and PowerShell): blocks unsafe heredocs and backups, runs at normal priority
-# and breaks of the branch flow; asks before slow runs; reminds of the docs before a commit.
+# The commands check (PreToolUse, Bash and PowerShell): blocks unsafe heredocs and backups, runs at normal priority,
+# scratch runs the user can't see and breaks of the branch flow; asks before slow runs; reminds of the docs before a
+# commit.
 def check_commands(event):
     command_line = event.get("tool_input", {}).get("command", "")
-    problem = heredoc_backslash(command_line) or backup_outside(command_line) or normal_priority_run(command_line)
+    problem = (heredoc_backslash(command_line) or backup_outside(command_line) or normal_priority_run(command_line)
+               or unseen_scratch_run(command_line))
     subcommands = [name for name, _ in git_subcommands(command_line)]
     if problem is None and ("commit" in subcommands or "merge" in subcommands):
         branch = git("rev-parse", "--abbrev-ref", "HEAD")

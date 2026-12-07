@@ -87,6 +87,7 @@ Milestone: the key figure: spin-up time falls as 1 / v_s while the final ω stay
   - [x] `sims/03_stiffness.py`: both lines, the arrival, the final ω; tests of the run: `stiffness-sweep` ([simulations](docs/architecture/simulations.md))
   - [x] README section and the table's rows: `stiffness-sweep`
 - [x] Each simulation's full story on a page of its own, a short version in the README: `readme-pages`
+- [x] A hook: scratch scripts run in the visible window, or within 10 seconds: `scratch-run-hook`
 - [ ] Simulation 4, where you push: ω zero through the centre, linear in the lever arm
   - [x] How precise "settled" is near the centre: `readme-pages` ([DAMPING](docs/research/DAMPING.md))
 
