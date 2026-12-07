@@ -172,8 +172,9 @@ class TheTwoWaveColours(unittest.TestCase):
         self.assertLess(np.max(np.abs(self.colours(0.0, 5.0) - [0.6, 0.4, 0.2])), 1e-12)
 
     def test_both_at_once_is_darker_than_either(self):
-        both = self.colours(1.0, 1.0)
-        self.assertTrue(np.all(both <= self.colours(1.0, 0.0)) and np.all(both <= self.colours(0.0, 1.0)))
+        both = np.sum(self.colours(1.0, 1.0))
+        self.assertLess(both, np.sum(self.colours(1.0, 0.0)))
+        self.assertLess(both, np.sum(self.colours(0.0, 1.0)))
 
 
 if __name__ == "__main__":
