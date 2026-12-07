@@ -77,6 +77,16 @@ Each simulation is a short script in `sims/`, numbered as in the brief, built on
 - **`arrivals`** reads all four of simulation 2's thresholds, without dashpots; the figure draws the 1 % one.
 - **The final ω** is 0.999877 of J·d / I for every growing-c rod, and 1.000458 and 0.999452 at fixed c: less damped per swing, they are caught at another point of their wobble (a reading, not checked).
 
+## Simulation 4, where you push
+
+`sims/04_where_you_push.py` ([SHOWING.md](../SHOWING.md), "Simulation 4"), just over a minute and a half (`python -I tools/visible_run.py --timeout 300 sims/04_where_you_push.py`): a figure, its CSV and an animation.
+
+- **A push is (particle, share of J) pairs,** so a shared one needs no case of its own. `centre_push` finds the bottom row's two particles either side of the centre and weighs them so their lever arms cancel.
+- **`settle(body, push, J, ends, c, until)`** gives each end's own spin once settled, the slide, and L's drift as an absolute number, as through the centre L is 0.
+- **`arms_from_spins`** turns a spin into the lever arm it stands for, ω I / J, so an error means the same for every push.
+- **The ends are fitted separately:** what is left of the bend turns them opposite ways, and their mean would hide it.
+- **The animation** is `panels.animate_panels` with simulation 2's weak dashpots; the arrows' lengths are the push's shares.
+
 ## Simulation 6, the wrong force law: three universes
 
 `sims/06_wrong_force.py`, so far its animation ([SHOWING.md](../SHOWING.md), "three universes"): simulation 2's rod, hard push (J = 1, true scale), damping and clock, under three sets of laws stacked in one animation, each panel titled with its laws and reading out its angular momentum against the push's J·d.
@@ -96,6 +106,8 @@ Each simulation is a short script in `sims/`, numbered as in the brief, built on
 - **About 1.5 minutes** in the visible window (`python -I tools/visible_run.py --timeout 300 sims/06_stiffer_to_newton.py`); a frame every 2 time units, five saved as PNGs, t = 150 also for the README.
 
 ## Tests
+
+`tests/test_where_you_push.py`, on an 8 × 4 rod: the centre push's shares, with all of J and no L; lever arms; which columns the ends are; both ends at J·d / I once settled; the same slide for every push; L kept.
 
 `tests/test_stiffness.py`, on an 8 × 4 rod 25 times stiffer: five times sooner with growing dashpots, hardly sooner with fixed ones, the same final spin, L kept, the modes' times matched; the arrival five times sooner; the patch's spin from the modes equal to the fit.
 

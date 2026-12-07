@@ -47,6 +47,12 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 4: The limit
 
+### `where-you-push` (Dec 7 2026)
+
+- Simulation 4, as planned: both ends on J·d / I for six pushes, at most 0.0056 spacings of lever arm off, and every rod sliding at J / M.
+- The first report fitted the mean of the two ends and got a slope of 1.000000: their errors are opposite, so the mean hid them. Each end now has its own, 1.00011 and 0.99989.
+- Tests: 7 new. Plants caught, 6 of 6: the shares swapped, the whole push given twice, the spin read early, the push 1 % too hard, a global drag, and the wrong columns as the ends, missed until a test named them.
+
 ### `scratch-run-hook` (Dec 7 2026)
 
 - A scratch check had run out of the user's sight for the third time; the user chose a hook against it (`docs/architecture/hooks.md`, "Scratch runs").
