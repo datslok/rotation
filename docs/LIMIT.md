@@ -51,6 +51,39 @@ To get from the first row to the second, take J / 2 from the left mass and hand 
 
 Newton's third law, in its strong form, has two halves. "Equal and opposite" protects momentum. "Along the line between them" protects angular momentum. The even split keeps the first half and drops the second.
 
+## Is angular momentum assumed, or explained?
+
+> Newton's rigid body doesn't create angular momentum, it *assumes* it is kept. The springs show how it gets around the body, and the symmetry of space says why it can't get lost.
+
+**Nothing is created.** Whoever pushes the rod gets the opposite angular momentum, −J·d about the same point, so the total stays the same. Under the even split the pusher still gets −J·d, and the rod gets nothing: that is where the books don't balance.
+
+**The rigid body can't say how.** The model has no parts pushing on each other, so it can't show how the far end gets its share. The rule τ = dL/dt is put in.
+
+> Angular momentum isn't in Newton's three laws. It's in the *forces* nature happens to use, and the symmetry of space is why nature uses those.
+
+**The three laws, as usually stated, don't give it.** Let two masses push each other sideways, equally and oppositely:
+
+```
+   ↑
+   ●─────────●
+             ↓
+```
+
+F = ma holds and momentum is kept, yet the pair spins itself up, faster and faster, with nobody touching it. One more fact rules it out: forces act along the line between the two masses. With it, conservation of L is a theorem, proved above.
+
+**Why forces are like that takes two things together.**
+
+- **Space has no preferred direction,** so turning a whole body changes nothing about its energy.
+- **The force comes from an energy,** as a spring's comes from its length. Turning the body changes no lengths, so it costs no energy, so the springs have no torque to give.
+
+The symmetry isn't enough alone: the sideways pair looks the same from every direction too. What it lacks is an energy. Each turn would hand out more work for free, so it would be a free energy machine, which is usually a sign that the universe is about to say no. That symmetries give conservation laws, for any system whose motion comes from such an energy function (a Lagrangian), is Emmy Noether's theorem of 1918. She is the Noether of Herglotz–Noether, too.
+
+The chain ends there, as far as we know today: why space has no preferred direction, nobody can say.
+
+**Who put it in.** Newton proved the case of one body pulled towards a fixed point: it sweeps out equal areas in equal times (*Principia*, Book I, Proposition 1). Euler used the general principle in 1744, and in 1775 made it a law of its own, beside Newton's.
+
+*(Sources, read Dec 7 2026 as search summaries, not in full: [Balance of angular momentum](https://en.wikipedia.org/wiki/Balance_of_angular_momentum), which cites Truesdell for Euler; [a commentary quoting Truesdell](https://sites.uwm.edu/nosonovs/?p=371); Nauenberg on Proposition 1, [arXiv:math/0112048](https://arxiv.org/abs/math/0112048); [The Noether theorems in context](https://arxiv.org/abs/2004.09254).)*
+
 ## A limit, and exactly instant
 
 It is tempting to say that Newton's body turns *because* it is only a limit, and that a truly instant one wouldn't. That isn't so:

@@ -14,6 +14,11 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 5: When τ = Iα holds, and the wrong force law (simulation 6 started early)
 
+### `why-L-is-kept` (Dec 7 2026)
+
+- The user asked whether Newton adds angular momentum out of nothing, and chose two wordings of the answer, quoted in `docs/LIMIT.md`: the rigid body assumes L is kept; the three laws don't hold it, the forces do.
+- Corrected while writing: Claude had said the symmetry of space alone forces forces along the line. A pair pushing sideways has that symmetry too; it also takes a force that comes from an energy.
+
 ### `stiffer-to-newton` (Dec 7 2026)
 
 - The user asked why Newton's limit keeps L when a push shared at once doesn't, and wanted the difference made very clear: `docs/LIMIT.md`, a README section, and a second animation for simulation 6.
