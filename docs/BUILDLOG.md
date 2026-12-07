@@ -14,6 +14,11 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 6: The least a body must bend to start turning
 
+### `breaking-turn` (Dec 7 2026)
+
+- The user, on the true-scale animation: "they dont seem to be rotating much". They turn 7° in all, under 1° by the first snap. They chose to have the turn drawn 20 times larger, with spokes (`docs/SHOWING.md`); no number changed.
+- One new test: a turn drawn 20 times larger, every gap its true size.
+
 ### `breaking-wheel` (Dec 7 2026)
 
 - A scratch run first, to find where bending snaps a spring before spinning does: a push reaching the limit after 1 to 5 crossings snaps it within 1.3 % of bending alone. So 3 crossings.

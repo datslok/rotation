@@ -12,7 +12,8 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from rotation import lattice, measure, runs  # noqa: E402
+from rotation import forces, lattice, measure, runs  # noqa: E402
+from rotation.vectors import rotate  # noqa: E402
 
 breaking = runs.load_simulation("07_breaking.py")
 
@@ -85,6 +86,15 @@ class TheWheel(unittest.TestCase):
         body = (np.array([[0.0, 0.0], [1.0, 0.0], [2.0, 0.0]]), np.ones(3), np.array([[0, 1], [1, 2]]))
         strains, whole = np.array([0.0005, 0.0020]), np.array([True, False])
         self.assertEqual(breaking.how_close_to_snapping(body, strains, whole).tolist(), [0.5, 0.5, 0.0])
+
+    # Drawn, a turn of 0.01 is one of 0.01 × the factor, and every gap between particles keeps its true size.
+    def test_only_the_turn_is_drawn_larger(self):
+        positions, masses, bonds = self.body
+        drawn = breaking.turned_further(self.body, rotate(positions, 0.01))
+        self.assertLess(np.max(np.abs(drawn - rotate(positions, 0.01 * breaking.TURN_DRAWN))), ROUNDING_TOLERANCE)
+        torn = self.torn["frames"][-1]
+        gaps, drawn_gaps = (forces.bond_lengths(p, bonds) for p in (torn, breaking.turned_further(self.body, torn)))
+        self.assertLess(np.max(np.abs(drawn_gaps - gaps)), ROUNDING_TOLERANCE)
 
     def test_a_weaker_push_leaves_it_whole(self):
         hold_from = 0.8 * self.torn["snap_alpha"] / self.rate
