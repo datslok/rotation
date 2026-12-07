@@ -14,6 +14,13 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 5: When τ = Iα holds, and the wrong force law (simulation 6 started early)
 
+### `slow-fast-plan` (Dec 7 2026)
+
+- The user chose what simulation 5 calls the error: the far end's ω against Newton's (`docs/METHOD.md`).
+- The push's shape, from the modes (a scratch check, no time step), the largest error for a corner push lasting 1, 10 and 100 slowest bending periods (321.4). Smooth (sin²): 138 %, 0.41 %, 0.0037 % at c = 0.5; 40 %, 0.37 %, 0.0037 % at c = 50. Switched on and off: 89 %, 8.9 %, 0.89 %; 22 %, 2.2 %, 0.22 %. So the slope of 2 needs a force that changes slowly, not just one that lasts long; a switched one gives 1.
+- The user chose both shapes, each with its own line (`docs/SHOWING.md`).
+- Half a sine wave gives the smooth push's slope too: 91 %, 0.64 %, 0.0065 % at c = 0.5; 30 %, 0.35 %, 0.0035 % at c = 50.
+
 ### `why-L-is-kept` (Dec 7 2026)
 
 - The user asked whether Newton adds angular momentum out of nothing, and chose two wordings of the answer, quoted in `docs/LIMIT.md`: the rigid body assumes L is kept; the three laws don't hold it, the forces do.

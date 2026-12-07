@@ -72,7 +72,7 @@ Each is derived here, then measured; the README reports both, even when they dis
 | The far end turns with the body once the wobble dies | the last time its ω is more than 10 % from J·d / I, from the modes, each decaying as ẍ + (c/k) ω² ẋ + ω² x = 0 | 2 |
 | Both times against stiffness | each ∝ 1 / v_s, slope −1 on log-log axes, the shape fixed, c ∝ √k; with c fixed, the spin-up time hardly changes | 3 |
 | The same small push on springs k times stiffer, c ∝ √k | the same bending, √k times smaller and √k times sooner ([LIMIT.md](LIMIT.md)) | 6 |
-| The error of τ = Iα against how fast the force changes | ∝ (T / t_force)², slope about 2, T the bending time | 5 |
+| The error of τ = Iα against how fast the force changes | ∝ (T / t_force)², slope about 2, T the bending time, for a force that changes smoothly; ∝ T / t_force, slope 1, for one switched on and off ([SHOWING.md](SHOWING.md)) | 5 |
 | A non-central "copy the force" rule breaks L | L not conserved | 6 |
 | The least a body must bend to start turning: a lower bound, not an equality; α = τ / I, the push through the surface | peak strain ≥ K·αR² / v², K and v set by the route ([research/MINIMUM_STRAIN.md](research/MINIMUM_STRAIN.md)): ½ with the fastest wave (causal), ⅛ with shear (a disc pushed evenly round its rim); which one to test is still open | 7 |
 | The fastest spin-up before bonds break | α_max ≈ ε_break v² / (K·R²), with the same K and v | 7 |
