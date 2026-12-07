@@ -104,8 +104,9 @@ Milestone ✔: the error of τ = Iα against T / t_force, its slope measured and
 Milestone: the peak strain against αR² / v_s², every run above the predicted line, its prefactor fitted.
 
 - [x] A hook: slow simulations ask the user first, in the visible window too: `slow-run-hook`
-- [ ] The plan: which bound, how it pushes, breaking bonds; the user's choices ([THEORY](docs/THEORY.md), "Still open")
-- [ ] Breaking bonds, as the user chooses them (removed past ε_break)
+- [x] The plan: a wheel, a train, bonds that break; the user's choices: `minimum-strain-plan` ([SHOWING](docs/SHOWING.md))
+- [ ] The wheel, cut from the triangular lattice, and its rim's even push
+- [ ] Breaking bonds, in simulation 7's script: gone past 0.1 % stretch ([THEORY](docs/THEORY.md))
 - [ ] Simulation 7: peak strain over many smooth spin-ups; the prefactor fitted, not forced to ½
 - [ ] Simulation 7, the train: a row pushed lengthwise, its strain against the causal bound aℓ / 2v²
 - [ ] The α at which the body starts to break, against α_max
