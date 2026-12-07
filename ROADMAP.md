@@ -19,7 +19,7 @@ Each step is one short line: what it builds, its branch names (for `git log`) an
 
 ## Through every phase
 
-- **Each simulation:** a short script in `sims/`, a README section (what it shows and why first, then how), its figures and CSVs in `out/`.
+- **Each simulation:** a short script in `sims/`, a page in `docs/simulations/` (what it shows and why first, then how), a short README section, its figures and CSVs in `out/`.
 - **Derived and measured, side by side:** a table in the README grows with each simulation: the prediction, its formula, what came out.
 - **Tests first:** each check in `project.md` ("Checks") becomes a test before the code it guards.
 - Each phase gets its detailed steps when it starts.
@@ -86,7 +86,9 @@ Milestone: the key figure: spin-up time falls as 1 / v_s while the final ω stay
   - [x] The plan: the spin-up drawn twice, c = 50√k and c = 50: `sweep-plan` ([SHOWING](docs/SHOWING.md))
   - [x] `sims/03_stiffness.py`: both lines, the arrival, the final ω; tests of the run: `stiffness-sweep` ([simulations](docs/architecture/simulations.md))
   - [x] README section and the table's rows: `stiffness-sweep`
+- [x] Each simulation's full story on a page of its own, a short version in the README: `readme-pages`
 - [ ] Simulation 4, where you push: ω zero through the centre, linear in the lever arm
+  - [x] How precise "settled" is near the centre: `readme-pages` ([DAMPING](docs/research/DAMPING.md))
 
 ## Phase 5: When τ = Iα holds, and the wrong force law
 

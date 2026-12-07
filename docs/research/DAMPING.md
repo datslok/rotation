@@ -76,6 +76,23 @@ A one-number pulse width (the spread of strain²) was tried and dropped: the rin
 - **The threshold sets the precision.** A wobble holding a fraction f of the energy moves ω by roughly √f of itself *(an estimate, not derived)*: f = 1e-6 puts ω within about 0.1 % of L / I.
 - **It is measurable in every simulation,** for any c and any body.
 
+## Near the centre
+
+Simulation 4 pushes the 40 × 6 rod at points along its length, and near the centre the final spin is tiny while the wobble isn't. So is the 1e-9 line fine enough there? Checked Dec 7 2026 from the modes (J = 0.01 upwards, c = 50), for each of the bottom row's 40 particles. The error is in lever arm: the spin of the last 5 columns at the moment that counts as settled, times I / J, minus the true d. The first 5 columns are off by as much the other way, as what is left is the slowest bend.
+
+| Pushed, d from the centre | Settled at | Error in d | Of the final spin |
+|---|---|---|---|
+| −19.75, the end | 1032.5 | 0.0024 | 0.012 % |
+| −9.75 | 745.5 | 0.0049 | 0.05 % |
+| −1.75 | 925.5 | 0.0046 | 0.26 % |
+| −0.75 | 926.5 | 0.0046 | 0.62 % |
+| 0.25 | 926.5 | 0.0047 | 1.9 % |
+| 0, shared (below) | 932.5 | 0.0041 | no spin to compare with |
+
+- **The line holds.** The error is at most 0.006 spacings for every push, 0.03 % of the largest lever arm. Only as a share of the spin itself does it grow near the centre, because that spin goes to 0.
+- **No particle sits at the centre.** Odd rows are shifted half a spacing, so the centre of mass is at x = 19.75: the nearest particles of the bottom row are 0.75 to its left and 0.25 to its right. A push through the centre can be shared, ¼ on the first and ¾ on the second.
+- **Simulated too,** 8 s a run: 0.25465 for the push at 0.25, and 0.00406 for the shared one, as the modes say. L stayed at 0 to 1e-14 of J.
+
 ## The choice for the user
 
 - **A: one weak c everywhere** (about 0.5). The wave is seen in every run and nothing changes between figures. Settling the rod to 1e-3 takes about 14 000 time units, 280 000 steps at dt = 0.05; whether that fits in seconds is unknown until the core is built and timed.

@@ -18,4 +18,4 @@ The physics rules: `.claude/rules/physics.md`. CLAUDE.md rules 5 (honest results
    - **Predicted against measured:** each pair with its difference; a disagreement is reported as found, never tuned away;
    - **For the user to look at:** the figure or animation that shows it best, and the command that remakes it;
    - anything surprising, which goes in `docs/BUILDLOG.md` under the branch.
-7. **The README section** (once the simulation's figures are final): what it shows and why first, then how it was made, what one unit of time is (√(m/k)), and its row in the derived-and-measured table.
+7. **The simulation's page** in `docs/simulations/` (once its figures are final): what it shows and why first, then how it was made, and what one unit of time is (√(m/k)). In the README: a short version with the main figure, and its rows in the derived-and-measured table.

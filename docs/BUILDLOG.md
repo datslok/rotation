@@ -47,6 +47,13 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 4: The limit
 
+### `readme-pages` (Dec 7 2026)
+
+- The README was at 18.5 KB of 20: simulations 1 to 3 moved word for word to `docs/simulations/`, a short version with the main figures left behind. The docs check treats the new pages as it does the README.
+- Before simulation 4: the settled line measured for pushes near the centre, at most 0.006 spacings of lever arm off (`docs/research/DAMPING.md`, "Near the centre"), so it stays.
+- Found: no particle sits at the rod's centre of mass, so a push through it has to be shared between two.
+- Tests: the budget table got the new folder, and 1 new; both seen to fail before the check knew the folder.
+
 ### `stiffness-sweep` (Dec 7 2026)
 
 - Simulation 3, as planned: slopes −1.000, the fixed-c times on the modes' (318.0, 328.6), every final ω within 0.055 % of J·d / I.
