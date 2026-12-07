@@ -47,6 +47,12 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 4: The limit
 
+### `scratch-run-hook` (Dec 7 2026)
+
+- A scratch check had run out of the user's sight for the third time; the user chose a hook against it (`docs/architecture/hooks.md`, "Scratch runs").
+- A `timeout` of 10 seconds stands for "short", as the hook can't know how long a script takes.
+- Tests: 4 new, seen to fail before the check existed. Plants caught, 3 of 3: the limit ignored, minutes read as seconds, every script taken for the repo's.
+
 ### `readme-pages` (Dec 7 2026)
 
 - The README was at 18.5 KB of 20: simulations 1 to 3 moved word for word to `docs/simulations/`, a short version with the main figures left behind. The docs check treats the new pages as it does the README.
