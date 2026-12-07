@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from rotation import forces, integrator, lattice, measure, output, panels, runs  # noqa: E402
 from rotation.progress import report_progress, start_progress  # noqa: E402
+from rotation.vectors import sideways  # noqa: E402
 
 SIMULATION = "06_sideways"
 
@@ -41,7 +42,7 @@ ARROW_LENGTH = 4.0
 # The invented law: a dashpot's kick, but across each bond. Seen from particles turned a quarter turn about the origin,
 # "across" is "along", so the real dashpot's own function does it, handed the turned positions.
 def sideways_kick(positions, velocities, masses, groups, strength, tau):
-    turned = np.stack([-positions[:, 1], positions[:, 0]], axis=1)
+    turned = sideways(positions)
     for group in groups:
         velocities = forces.dashpot_kick(turned, velocities, masses, group, strength, tau)
     return velocities

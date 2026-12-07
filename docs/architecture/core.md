@@ -11,12 +11,15 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 
 ## The lattices
 
-`rotation/lattice.py` builds the two bodies of the brief.
+`rotation/lattice.py` builds the brief's two bodies, and simulation 7's wheel.
 
 - **`dumbbell(length)`:** two unit masses on the x axis, `length` apart, joined by one bond.
 - **`triangular_rod(n_along, n_across)`:** `n_across` rows of `n_along` unit masses. Particle p sits at row p // n_along and column p % n_along; a row is √3/2 above the one below, and odd rows are shifted half a spacing right, so every neighbour is one spacing away. Particle 0 is at the origin; the measurements find the centre of mass, so nothing is centred here.
 - **Bonds by construction, in a fixed order** (rule 10): for each particle in turn, its right-hand neighbour, then its upper-left and upper-right ones. From an even row these are columns c − 1 and c of the row above; from an odd row, c and c + 1. A distance search would find the same bonds, but its order would depend on how the search runs.
 - **The 40 × 6 rod** of simulation 2 has 240 particles and 629 bonds: 39 per row and 79 between each pair of rows.
+
+- **`triangular_wheel(radius)`:** every lattice point within `radius` of one particle at the origin, listed row by row, its bonds in the rod's order. Squared distances on this lattice are whole numbers, so rounding never decides which points are in. It looks the same after a sixth of a turn. Radius 16 has 931 particles.
+- **`edge_particles(n_particles, bonds)`:** those with fewer than 6 neighbours, the wheel's rim.
 
 ## The forces
 
@@ -27,7 +30,7 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 - **`dashpot_kick(positions, velocities, masses, group, c, tau)`:** the dashpots are not a force but the splitting step chosen in [research/INTEGRATOR.md](../research/INTEGRATOR.md). With positions held fixed, each bond's stretching speed is multiplied by exactly exp(−c (1/mᵢ + 1/mⱼ) τ), through an equal and opposite impulse along the bond. It returns new velocities and changes nothing it is given.
 - **A group shares no particle,** or a bond's kick would see velocities another bond had already changed, and the result would depend on the order. Such a group goes at once, vectorised; a group that breaks the rule is refused with a `ValueError`. Splitting the bonds into groups, and their order, belongs to the integrator.
 
-`rotation/vectors.py` has the one 2D cross product, `cross(a, b)` = a_x b_y − a_y b_x, on single vectors or row by row; every torque and angular momentum uses it. `rotate(v, angle)` turns vectors anticlockwise, single or row by row.
+`rotation/vectors.py` has the one 2D cross product, `cross(a, b)` = a_x b_y − a_y b_x, on single vectors or row by row; every torque and angular momentum uses it. `rotate(v, angle)` turns vectors anticlockwise, single or row by row; `sideways(v)` turns them a quarter turn, exactly.
 
 ## The integrator
 
@@ -38,6 +41,7 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 - **`joint_step`:** the same step with all the dashpots solved together, for strong ones and small strains (scheme D there). `forces.joint_dashpot_matrix` is made once per run, `forces.joint_dashpot_kick` applies it; `run_frames(…, joint_dashpots=True)` uses it. Both steps share `spring_step`.
 - **`dashpot_groups(bonds)`:** each bond goes into the first group holding neither of its particles, in the bonds' listed order. Fixed by the bonds alone, and works for any body, one with broken bonds too. The 40 × 6 rod gets 6 groups, the fewest possible, as each particle inside has 6 bonds.
 - **`impulse(velocities, masses, particle, J)`:** Δv = J / m on one particle, between two steps, as the physics rules ask.
+- **`rim_push(positions, masses, rim, torque)`:** the same force on every rim particle, along the rim. On a wheel the forces cancel, so it turns without sliding. A run turns the push with the wheel by `vectors.rotate`, as a function of time, so `run_frames` takes it as an `outside_force`.
 - **Second order only once c·dt is small** (below about 0.1; measured in [research/INTEGRATOR.md](../research/INTEGRATOR.md)). L stays exact at any c and dt.
 
 ## The measurements
@@ -72,7 +76,10 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 - **`dumbbell_settled_omega`:** L / (μ ℓ²) of that length, below the rest shape's J·d / I.
 - **`dumbbell_far_force_early(J, m_pushed, k, length, t)`:** the far mass's force just after the push, along the rod k v²t² / (2ℓ) and sideways k v³t³ / (2ℓ²), v = J / m; valid for t well below √(m/k).
 - **`rigid_body_after_impulse(rest, masses, pushed, J, t)`:** Newton's ideal rigid body, sliding at J / M and turning at J·d / I from the instant of the push. An idealisation drawn beside the simulations for comparison, never a result.
-- **`steady_spin_forces(positions, masses, bonds, omega, k)`:** each bond's pull in a body spinning steadily, in the limit of ever-stiffer springs, from K u = m ω² a by least squares, which leaves out the 3 rigid motions. The stretch falls as 1 / k, so the forces don't depend on k and are the rigid body's too; rigidity alone wouldn't settle them, as the lattice has more bonds than it needs.
+- **`steady_spin_forces(positions, masses, bonds, omega, k)`:** each bond's pull in a body spinning steadily, in the limit of ever-stiffer springs, from K u = m ω² a (`balancing_pulls`). The stretch falls as 1 / k, so the forces don't depend on k and are the rigid body's too; rigidity alone wouldn't settle them, as the lattice has more bonds than it needs.
+
+- **`balancing_pulls(positions, bonds, load, k)`:** each bond's pull when the springs balance a load, from K u = load. The 3 rigid motions, which springs can't resist, are made stiff so the matrix can be solved; a balanced load doesn't move them.
+- **`slow_spin_up_strains(positions, masses, bonds, push, k)`:** each bond's strain while a push spins a body up too slowly for it to wobble: the springs give each particle what it needs to turn with α = τ / I, less what the push gives it. **`smooth_disc_strain`** is the smooth disc's αR² / 8v_T².
 
 ## The runs
 

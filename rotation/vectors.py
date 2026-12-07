@@ -13,3 +13,8 @@ def cross(a, b):
 def rotate(v, angle):
     c, s = np.cos(angle), np.sin(angle)
     return np.stack([c * v[..., 0] - s * v[..., 1], s * v[..., 0] + c * v[..., 1]], axis=-1)
+
+
+# Vectors turned a quarter turn anticlockwise, exactly: the way a point at offset v moves when its body turns.
+def sideways(v):
+    return np.stack([-v[..., 1], v[..., 0]], axis=-1)

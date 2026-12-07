@@ -1,4 +1,4 @@
-"""The bodies every simulation starts from: the dumbbell and the triangular rod.
+"""The bodies every simulation starts from: the dumbbell, the triangular rod and the wheel.
 
 Each builder returns positions (N, 2), masses (N,) and bonds (B, 2), the bonds as index pairs, lower index first.
 Units are the dimensionless ones of docs/THEORY.md: mass 1, spacing 1.
@@ -8,6 +8,9 @@ import numpy as np
 
 # Rows of the triangular lattice sit √3/2 apart, so every neighbour, beside or above, is one spacing away.
 ROW_HEIGHT = np.sqrt(3.0) / 2.0
+
+# A particle inside a triangular lattice has this many neighbours; one on its edge has fewer.
+NEIGHBOURS_INSIDE = 6
 
 
 def dumbbell(length):
@@ -58,3 +61,24 @@ def neighbours_above(row, column, n_along):
     first_column = column - 1 + row % 2
     above_row_start = (row + 1) * n_along
     return [above_row_start + c for c in (first_column, first_column + 1) if 0 <= c < n_along]
+
+
+# Every lattice point within `radius` of one particle, which sits at the origin. The point (column, row) is at
+# x = column + row / 2, so its squared distance is column² + column·row + row², a whole number: rounding never decides
+# which points are in. Particles are listed row by row from the bottom, left to right, and the bonds as the rod's are.
+def triangular_wheel(radius):
+    reach = int(np.ceil(radius / ROW_HEIGHT))
+    points = [(column, row) for row in range(-reach, reach + 1) for column in range(-2 * reach, 2 * reach + 1)
+              if column ** 2 + column * row + row ** 2 <= radius ** 2]
+    particle_at = {point: particle for particle, point in enumerate(points)}
+    positions = np.array([[column + 0.5 * row, row * ROW_HEIGHT] for column, row in points], dtype=np.float64)
+    bonds = []
+    for particle, (column, row) in enumerate(points):
+        neighbours = [(column + 1, row), (column - 1, row + 1), (column, row + 1)]
+        bonds.extend((particle, particle_at[point]) for point in neighbours if point in particle_at)
+    return positions, np.ones(len(points), dtype=np.float64), np.array(bonds, dtype=np.int64)
+
+
+# The particles on a lattice body's edge, in index order: those missing a neighbour.
+def edge_particles(n_particles, bonds):
+    return np.flatnonzero(np.bincount(bonds.ravel(), minlength=n_particles) < NEIGHBOURS_INSIDE)

@@ -14,6 +14,13 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 6: The least a body must bend to start turning
 
+### `wheel` (Dec 7 2026)
+
+- The wheel, its rim's even push and the strain a slow spin-up needs, solved without time steps. A simulated slow push on a wheel of radius 5 gives every bond's strain to within 1e-4 of the largest.
+- The push turns with the wheel as a function of time, so `run_frames` didn't change; taking it from the particles' own positions at each step was left out, as L gives the real torque anyway.
+- `predict.steady_spin_forces` now shares the new solver, in place of least squares, which would be slow at 931 particles.
+- Tests: 13 new. Plants caught, 9 of 9: points on the radius left out, a family of diagonals missing, part of the rim missed, the push backwards, growing with distance or about the origin, the turning's own force left out, the wrong sound speed, pulls with the wrong sign. The turning's force was missed until the test got unequal masses, and the rim's own test was blind until it got a second radius.
+
 ### `minimum-strain-plan` (Dec 7 2026)
 
 - The user chose a wheel pushed evenly round its rim (`docs/SHOWING.md`).

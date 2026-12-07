@@ -7,7 +7,8 @@ step keeps momentum and angular momentum to rounding.
 
 import numpy as np
 
-from rotation import forces
+from rotation import forces, measure
+from rotation.vectors import sideways
 
 
 # Splits the bonds into groups that share no particle, so the dashpot kick can do each group at once. Each bond goes
@@ -33,6 +34,17 @@ def impulse(velocities, masses, particle, J):
     pushed = velocities.copy()
     pushed[particle] += J / masses[particle]
     return pushed
+
+
+# A push shared evenly round a wheel: the same force on every rim particle, across the line to the centre, so
+# anticlockwise for a positive torque (docs/SHOWING.md, "Simulation 7"). On a wheel that looks the same after a
+# sixth of a turn the forces cancel, so it turns without sliding.
+def rim_push(positions, masses, rim, torque):
+    offsets = positions[rim] - measure.centre_of_mass(positions, masses)
+    distances = np.linalg.norm(offsets, axis=1)
+    push = np.zeros_like(positions)
+    push[rim] = torque / np.sum(distances) * sideways(offsets) / distances[:, None]
+    return push
 
 
 def dashpot_half_step(positions, velocities, masses, groups, c, tau):
