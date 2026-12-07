@@ -47,6 +47,14 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 3: The dumbbell and the rod
 
+### `rod-settling` (Dec 7 2026)
+
+- One run timed first, as planned, and checked against the modes: at c = 50 the splitting spun the rod up at t = 668.5, not 356.5. Halving dt gave 377.5, so the step was wrong, not the physics. The research had said the path was less accurate there, not by how much.
+- The user chose solving the dashpots together over a ten times smaller step (`docs/research/INTEGRATOR.md`, scheme D). Changing c doesn't help: weaker dashpots allow a larger step but settle later by the same factor.
+- Simulation 2's settling, three figures: predicted and simulated agree (`docs/architecture/simulations.md`).
+- The 8 × 4 rod's settling times in THEORY were the splitting's; remeasured, noted there. Its settled ω stands.
+- Tests: 13 new. Plants caught, 13 of 13, among them a kick off the bond's line, a global drag, the half step's matrix made for a whole one, and the old splitting at c = 50.
+
 ### `switching-dashpots` (Dec 7 2026)
 
 - The user didn't like the split animation without dashpots, and had it drawn with their own idea: dashpots that stay off until their spring has strained enough (`docs/SHOWING.md`). Claude had advised against it; it looks best of the three.

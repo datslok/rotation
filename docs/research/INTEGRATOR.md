@@ -138,9 +138,33 @@ B is about 10 to 17 times more accurate per step. C closes the gap by halving dt
 
 **Cost** (this machine, 20 × 4 strip, 200 to 400 steps): A and C a fraction of a second; B 2 to 7 s, from its dense solve (one case took 41 s, perhaps the first solve's setup; not checked). On the 40 × 6 strip, B took 19 to 89 s a case.
 
+## Scheme D: the dashpots solved together
+
+Added Dec 7 2026 (branch `rod-settling`), when C turned out to get the settling wrong at strong damping.
+
+**What went wrong.** The 40 × 6 rod, J = 0.01 on a corner, c = 50. "Spun up" is the last time the far end's ω is more than 10 % from J·d / I, read every 0.5; "furthest off" is from the modes' ω, in units of J·d / I:
+
+| | Spun up | Furthest off | Time to run |
+|---|---|---|---|
+| The modes (no time step) | 356.5 | | |
+| C, dt = 0.05 | 668.5 | 1.01 | 14.5 s to t = 1000 |
+| C, dt = 0.025 | 377.5 | 0.42 | 14.7 s to t = 500 |
+| D, dt = 0.05 | 356.5 | 1.4e-6 | 6.4 s to t = 900 |
+
+Each bond's dashpot is exact alone, but taken in turn each undoes part of what the last did, and the slow bending is damped too little. At c = 5 and dt = 0.05, C is at most 0.06 off, on a whip of about 5.
+
+**The scheme.** C's step, with every dashpot solved at once. With s the bonds' stretching speeds, positions fixed, ds/dt = −c G s, where G = D M⁻¹ Dᵀ and D turns velocities into stretching speeds. So over a time τ the bonds' impulses are S s, with S = (1 − exp(−c G τ)) / G *(derived here)*.
+
+- **S is made once,** from the rest shape. G holds only masses and the angles between bonds, so it doesn't change as the body turns, and changes by about the strain as it deforms.
+- **L and P are exact whatever S is:** the impulses go along the bonds where they are now. Measured drift of L: 4e-15 over 22,000 steps.
+- **Its limits:** small strains; a broken or switched dashpot needs a new S; S is dense, 629 × 629 for the rod, and needs an eigenvalue solver, so Caracal's numbers would match closely, not digit for digit.
+- **Its own error at large c·dt** is in the fast modes, which creep back slightly too quickly. On the 8 × 4 rod the wobble passes 1e-9 at t = 211, against the modes' 213. The bending, slow and smooth, doesn't notice.
+
+**A check against C:** on the 8 × 4 rod at J = 0.1, "settled" comes at 164.5 with C, 225 with D, and 225.5 with C at dt = 0.005. At c = 5 the two schemes' gap quarters as dt halves, as two second-order schemes' must.
+
 ## What this means
 
-Claude's reading, which the user's choice of C followed.
+Claude's reading, which the user's choice of C followed; D joined it later, for strong damping.
 
 - **L is safe in every scheme,** so the choice is about accuracy, stability and cost, not about honesty.
 - **A is ruled out if the damping is strong,** and the mode estimate says it will be. At c ≈ 50 it needs dt < 0.0066, eight times smaller than the brief's 0.05. It is also only first order.

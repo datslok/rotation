@@ -29,7 +29,8 @@ K = 1.0
 C = 50.0  # strong, where only the settled state counts (docs/THEORY.md)
 DT = 0.05
 
-# The rod settles at t ≈ 165 (measured, Dec 6 2026); a run still wobbling at 400 has lost its damping.
+# The rod settles at t ≈ 165 with this step, 225 with the dashpots solved together (docs/research/INTEGRATOR.md);
+# where it settles is the same. A run still wobbling at 400 has lost its damping.
 LONGEST_SETTLE = 400.0
 # For the halved step, a fixed time past settling, so both runs are compared at the same moment.
 COMPARE_AT = 200.0

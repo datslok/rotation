@@ -26,8 +26,20 @@ def stiffness_matrix(positions, bonds, k):
     return stiffness
 
 
-# The squared frequencies are the eigenvalues of M^(−1/2) K M^(−1/2); the 3 smallest are the rigid motions at 0.
-def slowest_wobble_period(positions, masses, bonds, k):
+# M^(−1/2) K M^(−1/2), whose eigenvalues are the squared frequencies; the 3 smallest are the rigid motions at 0.
+def frequency_matrix(positions, masses, bonds, k):
     scale = 1.0 / np.sqrt(np.repeat(masses, 2))
-    squared_frequencies = np.linalg.eigvalsh(scale[:, None] * stiffness_matrix(positions, bonds, k) * scale[None, :])
+    return scale[:, None] * stiffness_matrix(positions, bonds, k) * scale[None, :]
+
+
+# Every mode: its squared frequency, and its shape as a column in velocities times √m. The rigid motions' frequencies
+# are set to exactly 0, as rounding leaves them near it.
+def all_modes(positions, masses, bonds, k):
+    squared_frequencies, shapes = np.linalg.eigh(frequency_matrix(positions, masses, bonds, k))
+    squared_frequencies[:RIGID_MOTIONS] = 0.0
+    return squared_frequencies, shapes
+
+
+def slowest_wobble_period(positions, masses, bonds, k):
+    squared_frequencies = np.linalg.eigvalsh(frequency_matrix(positions, masses, bonds, k))
     return 2.0 * np.pi / np.sqrt(squared_frequencies[RIGID_MOTIONS])

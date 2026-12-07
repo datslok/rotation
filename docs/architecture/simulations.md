@@ -51,6 +51,22 @@ Each simulation is a short script in `sims/`, numbered as in the brief, built on
 - **The far half's angular momentum** (c = 0.5): the sound front passes the middle at 0.5. The share first dips to −2.3 % at 0.88, the wrong way, as the bulge lifts the far half before it turns it. It reaches half its rigid share (24.7 % of the push's) at 1.46 and all of it at 2.02, four times later than sound. Then it overshoots to 53.7 % at 4.06 and swings, as the rod is still bending; it hasn't settled in this run.
 - **The whole rod's** stays at 100 % to 1.3e-13 %.
 
+### The settling
+
+`sims/02_rod_settling.py`, about 10 seconds: the small push at c = 50, the dashpots solved together, to t = 1100. Three figures (`far_end_spin`, `energy_split`, `angular_momentum`) and one CSV.
+
+| | Predicted | Simulated |
+|---|---|---|
+| Spun up, the far end within 10 % of J·d / I for good | 356.5 (9.57 crossings), from the modes | 356.5 |
+| The far end's ω once settled, at t = 1032.5 | J·d / I | 0.012 % below |
+| The push's energy left as rigid motion | 1.6161 % | 1.6161 % |
+| L | J·d | J·d, to 4e-15 |
+
+- **The far end's ω** swings from −0.67 to 1.80 times J·d / I first, and stays within 1.4e-6 of the modes throughout.
+- **The energy:** 96.6 % is heat by t = 5, as the push's jolt is nearly all fast wobble; 98.4 % at the end.
+- **The spin-up time is c's as much as the rod's** (from the modes): 3396 at c = 5, 836 at 20, 357 at 50, 227 at 100.
+- **Not for arrival times:** at this c the far end stirs at about 0.2 crossings, as the dashpots pass the push on at once between neighbours. The figure says so.
+
 ## Simulation 6, the wrong force law: three universes
 
 `sims/06_wrong_force.py`, so far its animation ([SHOWING.md](../SHOWING.md), "three universes"): simulation 2's rod, hard push (J = 1, true scale), damping and clock, under three sets of laws stacked in one animation, each panel titled with its laws and reading out its angular momentum against the push's J·d.
