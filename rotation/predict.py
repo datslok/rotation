@@ -79,6 +79,12 @@ def smooth_disc_strain(alpha, radius, k):
     return alpha * radius ** 2 / (8.0 * (3.0 * k / 8.0))
 
 
+# The brief's line, αR² / 2v² with the fastest sound, v_L² = 9k / 8m at m = 1: the far side can't know yet. On a wheel
+# it is no floor for slow pushes (docs/research/MINIMUM_STRAIN.md, "The wheel").
+def briefs_strain(alpha, radius, k):
+    return alpha * radius ** 2 / (2.0 * (9.0 * k / 8.0))
+
+
 # How a mode's speed goes after a kick of 1, for each time (rows) and mode (columns): ẍ + (c/k) ω² ẋ + ω² x = 0 with
 # x = 0 and ẋ = 1 at the start (docs/METHOD.md, "Two times"). A slow mode swings as it dies, a fast one creeps back,
 # and a rigid motion, ω = 0, keeps its speed for good.

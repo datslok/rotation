@@ -14,6 +14,13 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 6: The least a body must bend to start turning
 
+### `wheel-strain` (Dec 7 2026)
+
+- Claude recommended measuring with no dashpots; the user doubted it, as none had looked bad in simulation 2. Drawn side by side, a sudden push without them was all spikes, so they chose weak ones (`docs/SHOWING.md`).
+- Measured: inside the wheel the bend is 0.1257 αr² / v_T², ⅛ predicted; a gentle push's largest stretch within 0.12 % of the exact solution at four sizes (`docs/architecture/simulations.md`).
+- The brief's line lies between: a sudden push without dashpots passes it, a gentle one stays below. The roadmap's "every run above the predicted line" became "measured against both lines", as small wheels fall below the smooth one.
+- Tests: 10 new. Plants caught, 8 of 8: the push growing too fast, not turning along, the turn's speed forgotten, the wrong sound speed twice, a ring's I, the bend without its √2, a global drag.
+
 ### `wheel` (Dec 7 2026)
 
 - The wheel, its rim's even push and the strain a slow spin-up needs, solved without time steps. A simulated slow push on a wheel of radius 5 gives every bond's strain to within 1e-4 of the largest.

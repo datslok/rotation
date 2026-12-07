@@ -60,6 +60,14 @@ def best_fit_turn(rest, positions, masses):
     return centre - rest_centre, angle
 
 
+# How bent a triangular lattice is at each particle: √2 times the root mean square strain of its own bonds. An even
+# shear e strains a bond at angle φ by e sin 2φ, and over the lattice's three directions the squares average e² / 2, so
+# this gives e back however the shear is turned. On the edge some directions are missing, and it is only rough.
+def local_bend(n_particles, bonds, strains):
+    squares = np.bincount(bonds.ravel(), weights=np.repeat(strains ** 2, 2), minlength=n_particles)
+    return np.sqrt(2.0 * squares / np.bincount(bonds.ravel(), minlength=n_particles))
+
+
 # How far each particle is from where the best-fit slide and turn alone would put it, seen in the body's own frame:
 # what is left of the motion once the rigid part is taken out.
 def deformation(rest, positions, masses):
