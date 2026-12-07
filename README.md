@@ -26,7 +26,7 @@ A 2D body made of particles joined by springs that push or pull only along the l
 | 6 | The wrong force law | Share the push evenly, or let forces point across the bonds, and the turning disappears: its angular momentum is gone |
 | 7 | The least a body must bend | Spinning up faster needs more strain, with a floor set by the sound speed, and a limit where bonds break |
 
-Simulations 1 to 6 are built; 7 is planned. The work order is in [ROADMAP.md](ROADMAP.md), the physics in [docs/THEORY.md](docs/THEORY.md). Every figure draws what the derivation predicts (dashed or dotted) beside what the simulation gave (solid), both labelled, even where they disagree.
+Simulations 1 to 6 are built. Of 7, the wheel is measured; the breaking bonds and a test of the sound-speed argument are still to come. The work order is in [ROADMAP.md](ROADMAP.md), the physics in [docs/THEORY.md](docs/THEORY.md). Every figure draws what the derivation predicts (dashed or dotted) beside what the simulation gave (solid), both labelled, even where they disagree.
 
 Units throughout: each mass is 1, the springs are 1 long at rest with stiffness k = 1 (where stiffer ones join in, k = 1 is the softest), so one unit of time is √(m/k), the time a mass on a spring takes to swing through one radian of its oscillation.
 
@@ -104,6 +104,20 @@ So what lets a body turn is the direction of the forces inside it, not their spe
 
 **The full story:** [docs/simulations/WRONG_FORCE.md](docs/simulations/WRONG_FORCE.md), with the first invented law, how fast the turning dies, and what real friction does instead.
 
+## Simulation 7: the least a body must bend
+
+You spin up a merry-go-round by its edge, and its middle comes along. The material in between has to drag it along, and it can only do that by bending. How little bending can you get away with?
+
+![A suddenly pushed wheel beside a gently pushed one](docs/figures/two_wheels_t0.5.png)
+
+The left wheel was pushed suddenly. Its rim is turning already, and its spokes, straight a moment ago, show that the middle still knows nothing of it.
+
+![The bend inside the wheel, growing as r²](docs/figures/bend_inside.png)
+
+Each ring of the wheel drags along everything inside it, so the rim bends most: by αr² / 8v² at distance r, where α is how quickly the spin grows and v the speed of the sideways wave. A gentle push needs just that much. A sudden one bends the wheel more.
+
+**The full story:** [docs/simulations/WHEEL.md](docs/simulations/WHEEL.md), with gentle and sudden pushes, small wheels that cheat, and how to turn a wheel without bending it.
+
 ## Stiffer and stiffer, towards Newton
 
 Newton's rigid body turns the instant it is pushed. Is that because the push reaches every part at once? No: a push can reach every part at once and turn nothing. What matters is how it is shared.
@@ -150,6 +164,11 @@ Each prediction, its formula from [docs/THEORY.md](docs/THEORY.md), and what the
 | 6 | The push shared evenly leaves no L | 0, against J·d = −0.1975 | 0 | at most 1.9e-15 |
 | 6 | Sideways dampers keep momentum | J | J | largest drift 2.7e-15 |
 | 6 | Sideways dampers lose L: what is left at t = 200, 500, 1100 | a rod turning as one (an estimate), 46.13 %, 14.45 %, 1.42 % | 46.65 %, 14.46 %, 1.39 % | at most 5.4 points, at t = 12 |
+| 7 | Inside a wheel spun up gently, the bend is K αr² / v² | K = ⅛ for a smooth disc; 0.1258 for this wheel, solved exactly | 0.1257 | +0.6 %, −0.1 % |
+| 7 | It grows as r² | power 2; 1.988 solved exactly | 1.991 | −0.5 %, +0.2 % |
+| 7 | The most any spring stretches, gentle push, radius 16 | ⅓ αR² for a smooth disc; 1.0519 of it solved exactly | 1.0526 of it | +5.3 %, +0.07 % |
+| 7 | The same at radius 5 | ⅓ αR²; 0.6649 of it solved exactly | 0.6657 of it | −33 %, +0.12 % |
+| 7 | It grows as R², radius 5 to 16 | power 2; 2.379 solved exactly | 2.378 | +19 %, −0.04 % |
 
 ## Running it
 

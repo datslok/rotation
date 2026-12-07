@@ -106,7 +106,7 @@ Milestone: the peak strain against αR² / v_s², measured against both predicte
 - [x] A hook: slow simulations ask the user first, in the visible window too: `slow-run-hook`
 - [x] The plan: a wheel, a train, bonds that break; the user's choices: `minimum-strain-plan` ([SHOWING](docs/SHOWING.md))
 - [x] The wheel, cut from the triangular lattice, and its rim's even push: `wheel` ([core](docs/architecture/core.md))
-- [ ] Simulation 7, the wheel's bend: inside it, gentle and sudden, by size; animation, page still to do: `wheel-strain`
+- [x] Simulation 7, the wheel's bend: inside it, gentle and sudden, by size: `wheel-strain` ([simulations](docs/architecture/simulations.md))
 - [ ] Breaking bonds, in simulation 7's script: gone past 0.1 % stretch ([THEORY](docs/THEORY.md))
 - [ ] Simulation 7, the train: a row pushed lengthwise, its strain against the causal bound aℓ / 2v²
 - [ ] The α at which the body starts to break, against α_max

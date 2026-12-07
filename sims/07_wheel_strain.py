@@ -6,6 +6,7 @@ dashpots.
 
 Run from the repo root: python -I tools/visible_run.py --timeout 300 sims/07_wheel_strain.py
 Writes out/07_wheel_strain/: three figures and their CSVs, the animation and a few of its frames as PNGs.
+The figures and one frame also go to docs/figures/ for the README and the simulation's page.
 """
 
 import sys
@@ -58,6 +59,8 @@ MAGNIFY = DRAWN_ALPHA / ALPHA
 # The user's switching dashpots (docs/SHOWING.md): each comes on once its spring is strained by this share of αR² / 3.
 SWITCH_ON_SHARE = 0.05
 STILLS = (0.5, 1.0, 2.0, 4.0)
+# The rim is turning and the middle still at rest.
+README_STILL = 0.5
 # Pale is unbent, dark is bent: one colour, as twisting stretches one diagonal and squeezes the other.
 BEND_COLOURS = ["#efefef", "#257de0", "#0b2545"]
 
@@ -181,7 +184,7 @@ def draw_inside(result):
                                      f"{GENTLE:g} crossings (a crossing: rim to centre at the shear speed v).\nThe bend: "
                                      f"the shear strain its springs give each particle. The rim's particles lack "
                                      f"neighbours, so theirs scatters. Weak dashpots, c = {C_WEAK}.")
-    return output.save_figure(figure, SIMULATION, "bend_inside")
+    return output.save_figure(figure, SIMULATION, "bend_inside", for_readme=True)
 
 
 def draw_rises(result):
@@ -207,7 +210,7 @@ def draw_rises(result):
     output.add_settings_note(figure, f"A wheel of radius {radius_by_mass(result['body']):.0f}, pushed evenly round its "
                                      f"rim. A crossing: the time a shear wave takes from the rim to the centre, "
                                      f"{crossing_time(result['body']):.1f} √(m/k).")
-    return output.save_figure(figure, SIMULATION, "gentle_and_sudden")
+    return output.save_figure(figure, SIMULATION, "gentle_and_sudden", for_readme=True)
 
 
 def draw_sizes(result):
@@ -232,7 +235,7 @@ def draw_sizes(result):
     output.add_settings_note(figure, f"Pushed evenly round the rim, the push growing over {GENTLE:g} crossings; weak "
                                      f"dashpots, c = {C_WEAK}.\nR is the smooth disc's with the same mass and moment "
                                      f"of inertia.")
-    return output.save_figure(figure, SIMULATION, "wheel_sizes")
+    return output.save_figure(figure, SIMULATION, "wheel_sizes", for_readme=True)
 
 
 def write_csvs(result):
@@ -354,6 +357,8 @@ def main():
     print(f"wrote {draw_rises(result)}")
     print(f"wrote {draw_sizes(result)}")
     print(f"wrote {animate(result['body'])}")
+    output.copy_to_readme(output.run_folder(SIMULATION) / f"two_wheels_t{README_STILL:.1f}.png",
+                          output.README_FIGURES)
 
 
 if __name__ == "__main__":
