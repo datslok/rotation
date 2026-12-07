@@ -77,6 +77,13 @@ def run():
     # Nothing else takes energy out, so what is missing is what the dashpots have turned into heat.
     result["heat"] = 1.0 - result["rigid"] - result["wobble"] - result["springs"]
     rigid = predict.rigid_velocities_after_impulse(rest, masses, rod.PUSHED, J)
+    # The far half's share of L, about the point where the centre rested, as in 02_rod_arrival.py but settled.
+    centre = measure.centre_of_mass(rest, masses)
+    half = rest[:, 0] > centre[0]
+    for name, positions, velocities in (("far_half", wave["frames"][-1], wave["velocities"][-1]),
+                                        ("far_half_predicted", rest, rigid)):
+        L_half = measure.angular_momentum_about(centre, positions[half], velocities[half], masses[half])
+        result[name] = L_half / predict.omega_from_impulse(lever, J, 1.0)
     wait = modes.slowest_wobble_period(rest, masses, bonds, rod.K) / 2.0
     result["rigid_predicted"] = measure.kinetic_energy(rigid, masses) / pushed_energy
     result["spun_up"] = measure.last_time_outside(times, result["omega_far"], 1.0, SPUN_UP_BAND)
@@ -180,6 +187,8 @@ def report(result):
     print(f"energy as rigid motion: {100 * result['rigid'][-1]:.4f} %, predicted {100 * result['rigid_predicted']:.4f} %")
     print(f"at the end: wobble {result['wobble'][-1]:.1e}, springs {result['springs'][-1]:.1e}, "
           f"heat {100 * result['heat'][-1]:.4f} %")
+    print(f"the far half's share of L at the end: {100 * result['far_half']:.4f} %, "
+          f"predicted {100 * result['far_half_predicted']:.4f} %")
     for t in (5.0, 20.0, rod.CROSSING, 100.0):
         n = int(np.argmin(np.abs(result["t"] - t)))
         print(f"  heat by t = {result['t'][n]}: {100 * result['heat'][n]:.1f} %")

@@ -13,7 +13,7 @@ Each step is one short line: what it builds, its branch names (for `git log`) an
 - Caracal-ready: plain functions on arrays, every number also written to CSV.
 - Measure before optimising.
 
-**Status:** phases 0 to 2 done; **phase 3, the dumbbell and the rod, is current.**
+**Status:** phases 0 to 3 done; **phase 4, the limit, is current.**
 
 ---
 
@@ -66,26 +66,19 @@ Milestone ✔: in tests, L is kept to 1e-10 through a push, and a rigid rotation
 - [x] The brief's checks as tests: P and L kept, L = J·d, rigid stays rigid, the time step halved: `brief-checks`
 - [x] Docs review closes the phase (`docs-review` skill): `docs-review-phase2`
 
-## Phase 3: The dumbbell and the rod ← current
+## Phase 3: The dumbbell and the rod (done, Dec 6–7 2026)
 
-Milestone: the deformation wave seen crossing the rod, and ω settling at J·d / I.
+Milestone ✔: the deformation wave seen crossing the rod, and ω settling at J·d / I.
 
-- [x] Simulation 1, the dumbbell: L steps, ω wobbles and settles, no sideways force at first
-  - [x] The plan: J = 0.1, two ω lines (rest and settled shape), c = 0.1, in THEORY: `dumbbell-plan`
-  - [x] Predictions in `rotation/predict.py`, tested first: settled shape, the far force's t³ and t²: `dumbbell-predict`
-  - [x] `sims/01_dumbbell.py`: L, ω and the far force figures, its CSV, tests of the run: `dumbbell-sim` ([simulations](docs/architecture/simulations.md))
-  - [x] README section and the derived-and-measured table's first rows: `dumbbell-readme`
-- [x] The far end's spin-up derived from the modes: a whip, not a ramp: `spin-up-research` ([SPIN_UP](docs/research/SPIN_UP.md))
-- [x] Simulation 2, the rod: strain animation, L, ω, energy split; arrival vs v_L, spin-up vs bending (derived first)
-  - [x] Two strain animations, c = 0.5: J = 0.01 magnified, J = 1 at true scale: `rod-animation`
-  - [x] The wave split into stretching and bending, two panels: `stretch-and-bend`, `two-panels-only`, `sharp-front`, `switching-dashpots` ([SHOWING](docs/SHOWING.md))
-  - [x] The arrival time against L / v_L, and L crossing the middle: `late-turning` ([SHOWING](docs/SHOWING.md))
-  - [x] Strong dashpots solved together, tested first: `rod-settling` ([INTEGRATOR](docs/research/INTEGRATOR.md))
-  - [x] The spin-up time against the damped modes, the energy split, L and ω, at c = 50: `rod-settling` ([simulations](docs/architecture/simulations.md))
-  - [x] README section, its animation as a small `.gif`, and the table's rows: `rod-readme` ([SHOWING](docs/SHOWING.md))
-- [ ] Docs review closes the phase (`docs-review` skill)
+- [x] Simulation 1, the dumbbell: `dumbbell-plan`, `dumbbell-predict`, `dumbbell-sim`, `dumbbell-readme` ([simulations](docs/architecture/simulations.md))
+- [x] The far end's spin-up derived from the modes: a whip, not a ramp: `spin-up-research`, `spin-up-decision` ([SPIN_UP](docs/research/SPIN_UP.md))
+- [x] Simulation 2, the rod, its animations: `rod-animation`, `stretch-and-bend`, `two-panels-only`, `sharp-front`, `switching-dashpots` ([SHOWING](docs/SHOWING.md))
+- [x] Simulation 2, measured: the arrival, the late turning, the settling, the energy split: `late-turning`, `rod-settling` ([simulations](docs/architecture/simulations.md))
+- [x] Strong dashpots solved together: `rod-settling` ([INTEGRATOR](docs/research/INTEGRATOR.md))
+- [x] Simulation 2 in the README, its wave as a `.gif`: `rod-readme`
+- [x] Docs review closes the phase (`docs-review` skill): `docs-review-phase3`
 
-## Phase 4: The limit
+## Phase 4: The limit ← current
 
 Milestone: the key figure: spin-up time falls as 1 / v_s while the final ω stays at J·d / I.
 
