@@ -13,7 +13,7 @@ Each step is one short line: what it builds, its branch names (for `git log`) an
 - Caracal-ready: plain functions on arrays, every number also written to CSV.
 - Measure before optimising.
 
-**Status:** phases 0 to 4 done; **phase 5, when τ = Iα holds, is current.**
+**Status:** phases 0 to 5 done; **phase 6, the least a body must bend to start turning, is current.**
 
 ---
 
@@ -89,28 +89,22 @@ Milestone ✔: the key figure: spin-up time falls as 1 / v_s while the final ω 
 - [x] Simulation 4, where you push: `where-you-push` ([simulations](docs/architecture/simulations.md))
 - [x] Docs review closes the phase (`docs-review` skill): `docs-review-phase4`
 
-## Phase 5: When τ = Iα holds, and the wrong force law ← current
+## Phase 5: When τ = Iα holds, and the wrong force law (done, Dec 6–7 2026)
 
-Milestone: the error of τ = Iα against T / t_force, its slope measured and reported.
+Milestone ✔: the error of τ = Iα against T / t_force, its slope measured and reported.
 
-- [x] Simulation 5, slow and fast forces: the error against T / t_force, its slope against the predicted 2
-  - [x] The plan: the far end's spin against Newton's, a smooth push and a switched one: `slow-fast-plan` ([SHOWING](docs/SHOWING.md))
-  - [x] `sims/05_slow_and_fast.py`: the error's two lines, the spin curves, two rods animated; tests: `slow-and-fast` ([simulations](docs/architecture/simulations.md))
-  - [x] Its page, README section and the table's rows: `slow-and-fast`
-- [x] Simulation 6, the wrong force law: "copy the force" breaks L; its test asserts it does
-  - [x] Three universes, one animation (brought forward): the lattice, Newton's rigid body, the shared push: `three-universes`
-  - [x] Push arrows and spring forces on each panel; the invented law no longer called causal: `universe-forces`
-  - [x] The invented law named "fully rigid relativity": `fully-rigid-name`
-  - [x] Stiffer and stiffer, towards Newton: animation and explanation: `stiffer-to-newton` ([LIMIT](docs/LIMIT.md))
-  - [x] Whether angular momentum is assumed or explained, in the user's chosen words: `why-L-is-kept` ([LIMIT](docs/LIMIT.md))
-  - [x] Sideways dampers, an extra experiment: only the direction changed; its page: `sideways-law` ([SHOWING](docs/SHOWING.md))
-- [ ] Docs review closes the phase (`docs-review` skill)
+- [x] Simulation 5, slow and fast forces: `slow-fast-plan`, `slow-and-fast` ([simulations](docs/architecture/simulations.md))
+- [x] Simulation 6, three universes: `three-universes`, `universe-forces`, `fully-rigid-name` ([SHOWING](docs/SHOWING.md))
+- [x] Simulation 6, stiffer and stiffer, towards Newton: `stiffer-to-newton`, `why-L-is-kept` ([LIMIT](docs/LIMIT.md))
+- [x] Simulation 6, the sideways dampers: `sideways-law` ([SHOWING](docs/SHOWING.md))
+- [x] Docs review closes the phase (`docs-review` skill): `docs-review-phase5`
 
-## Phase 6: The least a body must bend to start turning
+## Phase 6: The least a body must bend to start turning ← current
 
 Milestone: the peak strain against αR² / v_s², every run above the predicted line, its prefactor fitted.
 
-- [ ] Breaking bonds, as the user chooses them in phase 1 (removed past ε_break)
+- [ ] The plan: which bound, how it pushes, breaking bonds; the user's choices ([THEORY](docs/THEORY.md), "Still open")
+- [ ] Breaking bonds, as the user chooses them (removed past ε_break)
 - [ ] Simulation 7: peak strain over many smooth spin-ups; the prefactor fitted, not forced to ½
 - [ ] The α at which the body starts to break, against α_max
 

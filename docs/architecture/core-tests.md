@@ -10,6 +10,8 @@ What each test of the package `rotation/` checks; the code itself is in [core.md
 
 `tests/test_joint_dashpots.py`: the joint kick keeping P and L on a misshapen body, equal to the one-bond kick on one bond, two halves making a whole, turning with the body; the joint step meeting the other as dt², and following the modes at c = 50; the modes' formula against a matrix exponential.
 
+`tests/test_runs.py`: a frame at the start and one each interval; each frame's strain its bonds' strain; L the push's in every frame, to 1e-10; the last frame equal, bit for bit, to stepping by hand.
+
 `tests/test_modes.py`: a dumbbell's one wobble at √(k (1/m₁ + 1/m₂)), exact; the 40 × 6 rod's slowest at the research's 0.01955; four times stiffer, half the period.
 
 `tests/test_output.py`, the magnified picture: a factor of 1 drawing the body where it is; a slide and turn magnified as a slide and turn; an even stretch, turned, magnified as a larger stretch turned further. Then, in a temporary folder: awkward numbers (0.1 + 0.2, 1/3, 1e-300) reading back exactly; the header with units; the same numbers giving the same bytes, no carriage returns; unequal columns refused; a figure a real PNG (its first 8 bytes), in `out/` only or also in the README's folder, and closed; ffmpeg or Pillow chosen; an animation an `.mp4` with ffmpeg (skipped where it is missing) and a `.gif` without.

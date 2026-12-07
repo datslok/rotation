@@ -50,7 +50,7 @@ From the brief (the user's, Dec 6 2026), open to change, since the brief is a st
 - **Velocity Verlet,** time step at most about 0.05·√(m/k) for the stiffest spring, checked by halving it.
 - **How the model is stepped, damped and measured** (the dashpots' two schemes, the strength c, "settled", the arrival and spin-up times, the far end's ω, the brief's checks): the user's choices are in [METHOD.md](METHOD.md).
 - **Each spring is linear in its length, with one k for the whole body** (the user's choice, Dec 6 2026). A bond of rest length ℓ₀ stretched to ℓ pulls its two ends together with k(ℓ − ℓ₀), along the line between them. Why: it is the simplest force that stays central at any stretch, and simulation 3 varies k for the whole body; a k per bond is needed by no planned simulation.
-- **How each simulation shows its physics** (its pushes, figures, animations, and simulation 6's invented law): the user's choices are in [SHOWING.md](SHOWING.md).
+- **How each simulation shows its physics** (its pushes, figures, animations, and simulation 6's two invented laws): the user's choices are in [SHOWING.md](SHOWING.md).
 - **Dimensionless units:** m = 1, spacing a = 1, k = 1 as the base case; one unit of time is √(m/k).
 - **The stretch goal** (the relativistic limit) starts only with the user's go, and never as a clamp on the wave speed.
 - **Simulation 7 tests the causality argument** with the sound speed v_s in the role of c: the Newtonian twin of a possibly new relativistic bound.
@@ -73,7 +73,7 @@ Each is derived here, then measured; the README reports both, even when they dis
 | Both times against stiffness | each ∝ 1 / v_s, slope −1 on log-log axes, the shape fixed, c ∝ √k; with c fixed, the spin-up time hardly changes | 3 |
 | The same small push on springs k times stiffer, c ∝ √k | the same bending, √k times smaller and √k times sooner ([LIMIT.md](LIMIT.md)) | 6 |
 | The error of τ = Iα against how fast the force changes | ∝ (T / t_force)², slope about 2, T the bending time, for a force that changes smoothly; ∝ T / t_force, slope 1, for one switched on and off ([SHOWING.md](SHOWING.md)) | 5 |
-| A non-central "copy the force" rule breaks L | L not conserved | 6 |
+| A push shared evenly by decree (the brief's "copy the force", made to keep momentum) loses the push's L | L = 0, not J·d ([LIMIT.md](LIMIT.md)) | 6 |
 | Dampers across the bonds kill the turning, and momentum is kept | once the body turns as one, L dies at the rate c Σ ℓ² / I *(derived here)*, ℓ the bonds' lengths | 6 |
 | The least a body must bend to start turning: a lower bound, not an equality; α = τ / I, the push through the surface | peak strain ≥ K·αR² / v², K and v set by the route ([research/MINIMUM_STRAIN.md](research/MINIMUM_STRAIN.md)): ½ with the fastest wave (causal), ⅛ with shear (a disc pushed evenly round its rim); which one to test is still open | 7 |
 | The fastest spin-up before bonds break | α_max ≈ ε_break v² / (K·R²), with the same K and v | 7 |

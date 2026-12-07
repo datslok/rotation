@@ -147,6 +147,7 @@ Each prediction, its formula from [docs/THEORY.md](docs/THEORY.md), and what the
 | 5 | The error itself at 10 bends, smooth and switched | from the modes, 0.3698 % and 2.1814 % | 0.3700 %, 2.1861 % | +0.05 %, +0.2 % |
 | 6 | 100 times stiffer bends a tenth as much, ten times sooner | soft bend at 10t / stiff bend at t = 10 | 9.996 to 10.010 | at most 0.1 % |
 | 6 | L is the same at both stiffnesses | J·d = −0.1975 | −0.1975, both | same to every digit printed |
+| 6 | The push shared evenly leaves no L | 0, against J·d = −0.1975 | 0 | at most 1.9e-15 |
 | 6 | Sideways dampers keep momentum | J | J | largest drift 2.7e-15 |
 | 6 | Sideways dampers lose L: what is left at t = 200, 500, 1100 | a rod turning as one (an estimate), 46.13 %, 14.45 %, 1.42 % | 46.65 %, 14.46 %, 1.39 % | at most 5.4 points, at t = 12 |
 
