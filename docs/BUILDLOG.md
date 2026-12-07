@@ -14,6 +14,12 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 6: The least a body must bend to start turning
 
+### `train-research` (Dec 7 2026)
+
+- The tail ahead of a lattice's front falls faster than exponentially, checked against DLMF: a row without dashpots is close to causal.
+- Found on the way: the causal bound's ½ was a loose step in the argument; done properly it is aℓ / v², reached exactly by a sudden steady push.
+- Strong dashpots carry the news ahead of sound, and the strain then falls below the bound, to 16 % of it for 10 particles at c = 50.
+
 ### `breaking-turn` (Dec 7 2026)
 
 - The user, on the true-scale animation: "they dont seem to be rotating much". They turn 7° in all, under 1° by the first snap. They chose to have the turn drawn 20 times larger, with spokes (`docs/SHOWING.md`); no number changed.
