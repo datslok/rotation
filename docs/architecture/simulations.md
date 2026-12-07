@@ -28,11 +28,19 @@ Each simulation is a short script in `sims/`, numbered as in the brief, built on
 - **Two runs:** J = 0.01 drawn 100× larger, and J = 1 at true scale. The factor is their ratio, so a linear body would look the same in both: what differs is the nonlinearity.
 - **About 1.5 minutes** in the visible window (`python -I tools/visible_run.py --timeout 300 sims/02_rod.py`), most of it drawing the 662 frames. The animations stay in `out/02_rod/` until the README's way of showing them is chosen.
 
+### Stretching and bending
+
+`sims/02_rod_waves.py` ([SHOWING.md](../SHOWING.md), "stretching and bending"): the small push again, to t = 120, a frame every 0.5, split slice by slice by `measure.stretch_and_bend`, drawn twice: both waves in one rod, a colour each (`two_waves_one_rod`), and in two panels (`stretching_and_bending`).
+
+- **Measured:** the stretching wave's peak passes x = 10 to 30 at speed 1.002 (a least-squares fit), the bar speed 1 predicted. At x = 20 it peaks at t = 22.5 with a strain of 1.05e-5; bending at t = 44.5 with 2.96e-4, 28 times larger.
+- **The first tremor is a faint squeeze ahead of the v_L mark:** the dashpots smear the front ([THEORY.md](../THEORY.md), "Still open").
+- **The CSV** holds the stretch and the top row's bend at x = 10, 20 and 30. The run takes under a minute (`python -I tools/visible_run.py --timeout 200 sims/02_rod_waves.py`).
+
 ## Simulation 6, the wrong force law: three universes
 
 `sims/06_wrong_force.py`, so far its animation ([SHOWING.md](../SHOWING.md), "three universes"): simulation 2's rod, hard push (J = 1, true scale), damping and clock, under three sets of laws stacked in one animation, each panel titled with its laws and reading out its angular momentum against the push's J·d.
 
-- **It uses simulation 2's script** (`runs.load_simulation("02_rod.py")`) for the constants, the run and the drawing helpers, so the first panel is that run and nothing is copied.
+- **It uses simulation 2's script** (`runs.load_simulation("02_rod.py")`) for the constants and the run, so the first panel is that run and nothing is copied.
 - **Ours:** `rod.run_wave`. **Newton's ideal rigid body:** `predict.rigid_body_after_impulse` at each frame's time, an idealisation drawn for comparison. **"Fully rigid relativity", the invented law:** `share_the_push`, Δv = J / M on every particle, then the same integrator, whose springs never stretch. The invented law lives in this script only.
 - **Forces as numbers and arrows** ([SHOWING.md](../SHOWING.md)): each panel reads out its largest spring force (Newton's from `predict.steady_spin_forces`), and arrows show where the push lands until t = 30, a second of video.
 - **About 1.3 minutes** in the visible window (`python -I tools/visible_run.py --timeout 300 sims/06_wrong_force.py`); four frames saved as PNGs.
@@ -42,7 +50,7 @@ Each simulation is a short script in `sims/`, numbered as in the brief, built on
 `sims/06_stiffer_to_newton.py` ([LIMIT.md](../LIMIT.md)): simulation 2's small push, drawn 100× larger, on four bodies stacked in one animation.
 
 - **`run_springs(body, J, k, until, every)`** scales c by √k and dt by 1 / √k, so a stiffer body is the same one on a faster clock. k = 100 takes 66,000 steps, about 40 s.
-- **The invented law and the drawing** come from simulation 6's first script: `share_the_push`, and `animate_panels`, which both animations use.
+- **The invented law and the drawing** are shared: `share_the_push` from simulation 6's first script, `panels.animate_panels` from the package.
 - **The CSV** holds each body's L, largest bend (`measure.deformation`) and whole-body angle. `bend_ratios` compares matching moments, the soft rod at 10t with the stiff one at t; the two largest bends in the frames gave 10.83, as the stiff rod's peak falls between frames.
 - **About 1.5 minutes** in the visible window (`python -I tools/visible_run.py --timeout 300 sims/06_stiffer_to_newton.py`); a frame every 2 time units, five saved as PNGs, t = 150 also for the README.
 

@@ -65,6 +65,25 @@ def deformation(rest, positions, masses):
     return rotate(offsets, -angle) - (rest - centre_of_mass(rest, masses))
 
 
+# A rod's strain along its length, split slice by slice into stretching and bending: across each slice the strain is
+# fitted by stretch + curvature · y, y the height above the middle. What top and bottom do alike is the stretch, what
+# they do oppositely the bend. Read from the bonds along the rows; odd rows sit half a spacing along, so each row is
+# read at the same places by interpolation. Returns the places x, the stretch and the curvature there.
+def stretch_and_bend(rest, bonds, strains):
+    ends = rest[bonds]
+    centres = ends.mean(axis=1)
+    along = np.abs(ends[:, 1, 1] - ends[:, 0, 1]) < 0.1
+    rows = np.unique(rest[:, 1])
+    row_bonds = [np.flatnonzero(along & (np.abs(centres[:, 1] - height) < 0.1)) for height in rows]
+    first = max(centres[row, 0].min() for row in row_bonds)
+    last = min(centres[row, 0].max() for row in row_bonds)
+    x = np.arange(first, last + 0.25, 0.5)
+    # A row's bonds are listed left to right (lattice.triangular_rod_bonds), as np.interp needs.
+    profile = np.array([np.interp(x, centres[row, 0], strains[row]) for row in row_bonds])
+    y = rows - np.mean(rows)
+    return x, np.mean(profile, axis=0), y @ profile / np.sum(y ** 2)
+
+
 def kinetic_energy(velocities, masses):
     return 0.5 * np.sum(masses * np.sum(velocities ** 2, axis=1))
 

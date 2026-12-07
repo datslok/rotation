@@ -8,6 +8,7 @@ blocks a run (CLAUDE.md rule 11). Simulations import pyplot from this module, so
 from pathlib import Path
 
 import matplotlib
+import numpy as np
 
 matplotlib.use("Agg")
 
@@ -48,6 +49,17 @@ STRAIN_STRETCHED = "#ec4647"
 def strain_colormap():
     return matplotlib.colors.LinearSegmentedColormap.from_list(
         "strain", [STRAIN_SQUEEZED, STRAIN_NONE, STRAIN_STRETCHED])
+
+
+# Two waves in one body: each has its own colour, tinting the unstrained grey by its strength, 0 to 1. The tints
+# multiply, as inks do, so a place with both turns dark instead of looking like a third wave.
+def two_wave_colours(first, second, first_colour, second_colour):
+    none = np.array(matplotlib.colors.to_rgb(STRAIN_NONE))
+    result = none
+    for strength, colour in ((first, first_colour), (second, second_colour)):
+        ink = np.array(matplotlib.colors.to_rgb(colour)) / none
+        result = result * (1.0 - np.clip(strength, 0.0, 1.0)[..., None] * (1.0 - ink))
+    return np.clip(result, 0.0, 1.0)
 
 
 # A figure with one plot, quiet axes: a light grid behind, no box on the top and right.

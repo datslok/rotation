@@ -18,7 +18,7 @@ from matplotlib.collections import LineCollection
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from rotation import integrator, lattice, output, runs  # noqa: E402
+from rotation import integrator, lattice, output, panels, runs  # noqa: E402
 from rotation.progress import report_progress, start_progress  # noqa: E402
 
 SIMULATION = "02_rod"
@@ -61,29 +61,18 @@ def run_wave(J, c, until, every, progress_label):
     return wave | {"rest": positions, "masses": masses, "bonds": bonds}
 
 
-def bond_segments(positions, bonds):
-    return np.stack([positions[bonds[:, 0]], positions[bonds[:, 1]]], axis=1)
-
-
-# Fixed axes that hold the rod in every frame, with room around it.
-def axes_limits(drawn_frames):
-    low = drawn_frames.reshape(-1, 2).min(axis=0) - 2.0
-    high = drawn_frames.reshape(-1, 2).max(axis=0) + 2.0
-    return low, high
-
-
 def animate(wave, factor, name, caption, progress_label):
     drawn = np.array([output.magnified_positions(wave["rest"], positions, wave["masses"], factor)
                       for positions in wave["frames"]])
     limit = np.quantile(np.abs(wave["strains"]), STRAIN_QUANTILE)
-    low, high = axes_limits(drawn)
+    low, high = panels.axes_limits(drawn)
 
     figure, axes = output.pyplot.subplots(figsize=(10.0, 4.2), dpi=output.FIGURE_DPI, layout="constrained")
     axes.set_aspect("equal")
     axes.set_xlim(low[0], high[0])
     axes.set_ylim(low[1], high[1])
     axes.set_axis_off()
-    lines = LineCollection(bond_segments(drawn[0], wave["bonds"]), cmap=output.strain_colormap(), linewidths=2.0)
+    lines = LineCollection(panels.bond_segments(drawn[0], wave["bonds"]), cmap=output.strain_colormap(), linewidths=2.0)
     lines.set_clim(-limit, limit)
     lines.set_array(wave["strains"][0])
     axes.add_collection(lines)
@@ -97,7 +86,7 @@ def animate(wave, factor, name, caption, progress_label):
     left = wave["rest"][:, 0].min()
 
     def draw(frame):
-        lines.set_segments(bond_segments(drawn[frame], wave["bonds"]))
+        lines.set_segments(panels.bond_segments(drawn[frame], wave["bonds"]))
         lines.set_array(wave["strains"][frame])
         x = left + V_L * wave["times"][frame]
         front.set_xdata([x, x])

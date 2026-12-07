@@ -81,7 +81,7 @@ Each is derived here, then measured; the README reports both, even when they dis
 
 ## Still open
 
-
+- **How simulation 2 measures its arrival time.** At c = 0.5 the dashpots smear the front, so the far end (x = 39, v_L's time 36.8) passes a displacement of 1e-8 at t = 23.0, 1e-6 at 27.8 and 1e-5 at 32.3. Without dashpots: 30.3, 33.5 and 35.5, the lattice's own faint tail. A "small threshold" alone doesn't settle the number (a scratch run, Dec 7 2026).
 - **Facts from memory not yet checked,** none of them behind a prediction yet: a lattice's response before the front arrives falling off faster than exponentially, which route A of the minimum strain needs ([research/MINIMUM_STRAIN.md](research/MINIMUM_STRAIN.md)), so it is checked before simulation 7; short bending waves levelling off near the shear speed (Timoshenko, [research/LATTICE.md](research/LATTICE.md)); bond dashpots as a "Kelvin–Voigt" solid, by that name, and any local damping that keeps L acting as a viscosity, as in DPD ([research/DAMPING.md](research/DAMPING.md)); "order reduction" as the name for a split step losing its order when one part is stiff, which the measured ratios at c = 50 show ([research/INTEGRATOR.md](research/INTEGRATOR.md)).
 
 The next two belong to simulation 7 and wait for phase 6, when the user chooses with the simulation in view:

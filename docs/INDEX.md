@@ -16,7 +16,7 @@
 | [BUILDLOG.md](BUILDLOG.md) | When each roadmap item was built, why, and what was measured |
 | [buildlog/PHASE_1.md](buildlog/PHASE_1.md) | The build log's phase 1, research and the derivation |
 | [MISTAKES.md](MISTAKES.md) | Mistakes in Claude's work, each counted; at 3, a rule, skill or hook against it |
-| [architecture/core.md](architecture/core.md) | The shared package `rotation/`: the arrays, lattices, forces, integrator, measurements, modes and output |
+| [architecture/core.md](architecture/core.md) | The shared package `rotation/`: the arrays, lattices, forces, integrator, measurements, modes, output and panels |
 | [architecture/simulations.md](architecture/simulations.md) | How a simulation script is laid out, and each one's run, figures and tests |
 | [architecture/testing.md](architecture/testing.md) | The suite's runner and how tests are written |
 | [architecture/visible-runs.md](architecture/visible-runs.md) | A run in a window of its own, with a progress bar, so the user can watch it |
