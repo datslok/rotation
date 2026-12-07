@@ -31,7 +31,7 @@ def triangular_rod(n_along, n_across):
 
 
 # The particles of a rod's last n_columns columns, in index order: the far end's patch, whose own slide and turn
-# sets the spin-up time (docs/THEORY.md).
+# sets the spin-up time (docs/METHOD.md).
 def last_columns(n_along, n_across, n_columns):
     return np.array([row * n_along + column for row in range(n_across)
                      for column in range(n_along - n_columns, n_along)], dtype=np.int64)

@@ -4,7 +4,7 @@ Simulations showing that rigid-body rotation is what's left once deformation has
 
 Same workflow as the user's Caracal and ClowderOS (local paths: `CLAUDE.local.md`). Read other projects freely, never modify them.
 
-**Status:** phases 0 (setup), 1 (research and the derivation), 2 (the shared core) and 3 (the dumbbell and the rod) done; phase 4, the limit, current. Work order: `ROADMAP.md`. The user's first brief: `project.md`, a starting point, not a contract (the user's words, Dec 6 2026). The physics as decided: `docs/THEORY.md`.
+**Status:** phases 0 (setup), 1 (research and the derivation), 2 (the shared core), 3 (the dumbbell and the rod) and 4 (the limit) done; phase 5, when τ = Iα holds, current. Work order: `ROADMAP.md`. The user's first brief: `project.md`, a starting point, not a contract (the user's words, Dec 6 2026). The physics as decided: `docs/THEORY.md`.
 
 ## Run and test
 
@@ -20,7 +20,7 @@ What imports numpy or matplotlib runs on the project's own Python, `.venv/Script
 ## Hard rules
 
 1. **IMPORTANT: physics and design decisions are the user's.** The model (bonds, damping, integrator, units), dependencies and anything that changes what a figure claims. Explain in plain words with examples, give each option's pros and cons and a recommendation, one decision at a time. Recommend the better design, never the easier one for ease.
-   - Record each decision in `docs/THEORY.md` with its date ("the user's choice") the same turn; a standing rule in bold.
+   - Record each decision in `docs/THEORY.md` (or its split-offs, `docs/METHOD.md` and `docs/SHOWING.md`) with its date ("the user's choice") the same turn; a standing rule in bold.
 2. **IMPORTANT: research before building anything new,** with sources, saved in `docs/research/` when substantial. Facts from memory are marked *(from memory)* until checked. Explain the plan; build after the user's go. New work goes on `ROADMAP.md` before any code.
 3. **Tests first, and each seen to fail:** plant a bug, watch the test catch it, undo it (`add-test` skill). Routine tests take seconds.
 4. **IMPORTANT: two failed tries, then stop and consult the user.** Never a third blind attempt.

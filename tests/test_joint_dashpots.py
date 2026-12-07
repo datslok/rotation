@@ -1,5 +1,5 @@
 """The dashpots solved together (docs/research/INTEGRATOR.md, scheme D), and the modes' prediction they are checked
-against: a small push's velocities, each mode decaying on its own (docs/THEORY.md, "Two times").
+against: a small push's velocities, each mode decaying on its own (docs/METHOD.md, "Two times").
 
 Run from the repo root: nice -n 10 .venv/Scripts/python -I -B tests/test_joint_dashpots.py
 """

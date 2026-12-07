@@ -1,6 +1,6 @@
 # The simulations
 
-Covers: `sims/`, `tests/test_dumbbell.py`, `tests/test_wrong_force.py`, `tests/test_stiffer.py`, `tests/test_stiffness.py`
+Covers: `sims/`, `tests/test_dumbbell.py`, `tests/test_wrong_force.py`, `tests/test_stiffer.py`, `tests/test_stiffness.py`, `tests/test_where_you_push.py`
 
 Each simulation is a short script in `sims/`, numbered as in the brief, built on the shared package ([core.md](core.md)). What each one shows is on its page in `docs/simulations/`, its results against the derivation in the README; the physics as decided is in [THEORY.md](../THEORY.md).
 
@@ -14,7 +14,7 @@ Each simulation is a short script in `sims/`, numbered as in the brief, built on
 
 ## Simulation 1, the dumbbell
 
-`sims/01_dumbbell.py`: unit masses 1 apart, k = 1, c = 0.1, dt = 0.01. The body rests until t = 2, so L's figure shows the step; then J = 0.1 goes straight up on the right mass, which turns it anticlockwise, ω > 0. It steps until settled ([THEORY.md](../THEORY.md), "Settled"), checking every step, at t ≈ 76; about 2 seconds.
+`sims/01_dumbbell.py`: unit masses 1 apart, k = 1, c = 0.1, dt = 0.01. The body rests until t = 2, so L's figure shows the step; then J = 0.1 goes straight up on the right mass, which turns it anticlockwise, ω > 0. It steps until settled ([METHOD.md](../METHOD.md), "Settled"), checking every step, at t ≈ 76; about 2 seconds.
 
 - **Every step kept:** t, L, ω (the whole-body fit, which for a dumbbell is also the bond's turning rate), the bond's length, the spring's force on the far mass along the rod's rest direction and across it, the wobble energy.
 - **Three figures:** `dumbbell_L` (L against J·d), `dumbbell_omega` (ω against the rest shape's J·d / I and the settled shape's L / I), `dumbbell_far_force` (log-log, the first unit of time after the push, against the t² and t³ laws).

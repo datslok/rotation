@@ -30,4 +30,4 @@ Spreading the push helps the energy split but hardly the whip: the far end's mot
 
 ## What it changes
 
-The spin-up time's definition (the user's choice in `THEORY.md`, "Two times") rests on "first reaches", which this shows to be a crossing inside the whip. The user chose B the same day: the last time the far end's ω is more than 10 % from J·d / I, predicted from the modes with the dashpots ([THEORY.md](../THEORY.md), "Two times").
+The spin-up time's definition (the user's choice in `METHOD.md`, "Two times") rests on "first reaches", which this shows to be a crossing inside the whip. The user chose B the same day: the last time the far end's ω is more than 10 % from J·d / I, predicted from the modes with the dashpots ([METHOD.md](../METHOD.md), "Two times").

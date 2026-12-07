@@ -109,7 +109,7 @@ class TheRigidFit(unittest.TestCase):
         self.assertLess(abs(omega - 0.07), ROUNDING_TOLERANCE)
         self.assertLess(abs(measure.wobble_energy(positions, velocities, masses)), ROUNDING_TOLERANCE)
 
-    # The case that misled the first definition of the spin-up time (docs/THEORY.md): the whole body's ω is
+    # The case that misled the first definition of the spin-up time (docs/METHOD.md): the whole body's ω is
     # J·d / I at once, while the far end has not moved.
     def test_right_after_a_push_the_whole_body_turns_but_the_far_end_does_not(self):
         positions, masses, _ = lattice.triangular_rod(40, 6)

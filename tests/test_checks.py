@@ -1,4 +1,4 @@
-"""The brief's checks on a settled body ("Checks" in project.md), as the user chose to read them (docs/THEORY.md):
+"""The brief's checks on a settled body ("Checks" in project.md), as the user chose to read them (docs/METHOD.md):
 the far end's ω within 0.1 % of J·d / I once settled, and the whole body's ω barely changed by halving dt.
 
 The other checks live with the code they test: P and L kept, L = J·d, and the rigid spin in tests/test_integrator.py.
@@ -26,7 +26,7 @@ N_ACROSS = 4
 FAR_COLUMNS = 2
 PUSH = np.array([0.0, 0.1])
 K = 1.0
-C = 50.0  # strong, where only the settled state counts (docs/THEORY.md)
+C = 50.0  # strong, where only the settled state counts (docs/METHOD.md)
 DT = 0.05
 
 # The rod settles at t ≈ 165 with this step, 225 with the dashpots solved together (docs/research/INTEGRATOR.md);

@@ -70,7 +70,7 @@ def add_settings_note(figure, text):
     figure.supxlabel(text, x=0.01, ha="left", color=TEXT_SECONDARY, fontsize=8)
 
 
-# Where to draw a body whose motion is too small to see, magnified by a factor (docs/THEORY.md, simulation 2's
+# Where to draw a body whose motion is too small to see, magnified by a factor (docs/SHOWING.md, simulation 2's
 # animations). The best-fit slide is magnified as a slide and the turn as a turn, so the rod doesn't look stretched
 # by its own rotation; what is left over, the deformation, is magnified in the body's own frame. A factor of 1
 # draws the body where it is.

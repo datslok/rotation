@@ -28,7 +28,7 @@ SIMULATION = "02_rod"
 N_ALONG = 40
 N_ACROSS = 6
 K = 1.0
-# Weak damping, so the front stays sharp, where the wave is the point (docs/THEORY.md, "The damping strength").
+# Weak damping, so the front stays sharp, where the wave is the point (docs/METHOD.md, "The damping strength").
 C_WAVE = 0.5
 DT = 0.05
 # The push: straight up on the first corner, particle 0, at t = 0.

@@ -28,7 +28,7 @@ A 2D body made of particles joined by springs that push or pull only along the l
 
 Simulations 1 to 4 are built, 6 partly; the rest are planned. The work order is in [ROADMAP.md](ROADMAP.md), the physics in [docs/THEORY.md](docs/THEORY.md). Every figure draws what the derivation predicts (dashed or dotted) beside what the simulation gave (solid), both labelled, even where they disagree.
 
-Units throughout: each mass is 1, the springs are 1 long at rest with stiffness k = 1, so one unit of time is √(m/k), the time a mass on a spring takes to swing through one radian of its oscillation.
+Units throughout: each mass is 1, the springs are 1 long at rest with stiffness k = 1 (where stiffer ones join in, k = 1 is the softest), so one unit of time is √(m/k), the time a mass on a spring takes to swing through one radian of its oscillation.
 
 ## Simulation 1: the dumbbell
 

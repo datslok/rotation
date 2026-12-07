@@ -13,7 +13,7 @@ Each step is one short line: what it builds, its branch names (for `git log`) an
 - Caracal-ready: plain functions on arrays, every number also written to CSV.
 - Measure before optimising.
 
-**Status:** phases 0 to 3 done; **phase 4, the limit, is current.**
+**Status:** phases 0 to 4 done; **phase 5, when τ = Iα holds, is current.**
 
 ---
 
@@ -78,22 +78,18 @@ Milestone ✔: the deformation wave seen crossing the rod, and ω settling at J�
 - [x] Simulation 2 in the README, its wave as a `.gif`: `rod-readme`
 - [x] Docs review closes the phase (`docs-review` skill): `docs-review-phase3`
 
-## Phase 4: The limit ← current
+## Phase 4: The limit (done, Dec 7 2026)
 
-Milestone: the key figure: spin-up time falls as 1 / v_s while the final ω stays at J·d / I.
+Milestone ✔: the key figure: spin-up time falls as 1 / v_s while the final ω stays at J·d / I.
 
-- [x] Simulation 3, the stiffness sweep: spin-up time and final ω against v_s, log-log
-  - [x] The plan: the spin-up drawn twice, c = 50√k and c = 50: `sweep-plan` ([SHOWING](docs/SHOWING.md))
-  - [x] `sims/03_stiffness.py`: both lines, the arrival, the final ω; tests of the run: `stiffness-sweep` ([simulations](docs/architecture/simulations.md))
-  - [x] README section and the table's rows: `stiffness-sweep`
+- [x] Simulation 3, the stiffness sweep: `sweep-plan`, `stiffness-sweep` ([simulations](docs/architecture/simulations.md))
 - [x] Each simulation's full story on a page of its own, a short version in the README: `readme-pages`
 - [x] A hook: scratch scripts run in the visible window, or within 10 seconds: `scratch-run-hook`
-- [x] Simulation 4, where you push: ω zero through the centre, linear in the lever arm
-  - [x] How precise "settled" is near the centre: `readme-pages` ([DAMPING](docs/research/DAMPING.md))
-  - [x] `sims/04_where_you_push.py`: six pushes, three places animated: `where-you-push` ([simulations](docs/architecture/simulations.md))
-- [ ] Docs review closes the phase (`docs-review` skill)
+- [x] How precise "settled" is near the centre, before simulation 4: `readme-pages` ([DAMPING](docs/research/DAMPING.md))
+- [x] Simulation 4, where you push: `where-you-push` ([simulations](docs/architecture/simulations.md))
+- [x] Docs review closes the phase (`docs-review` skill): `docs-review-phase4`
 
-## Phase 5: When τ = Iα holds, and the wrong force law
+## Phase 5: When τ = Iα holds, and the wrong force law ← current
 
 Milestone: the error of τ = Iα against T / t_force, its slope measured and reported.
 

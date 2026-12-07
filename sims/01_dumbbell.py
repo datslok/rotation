@@ -26,7 +26,7 @@ SIMULATION = "01_dumbbell"
 # The body, in the units of docs/THEORY.md: unit masses, spacing 1, k = 1, so one unit of time is √(m/k).
 LENGTH = 1.0
 K = 1.0
-# Weak damping, so about 5 breathing wobbles show before it settles (the user's choice, docs/THEORY.md).
+# Weak damping, so about 5 breathing wobbles show before it settles (the user's choice, docs/SHOWING.md).
 C = 0.1
 # The push: J = 0.1 straight up on the right mass, which turns the dumbbell anticlockwise, so ω > 0.
 J = 0.1
@@ -54,7 +54,7 @@ COLUMNS = [
 ]
 
 
-# Steps the dumbbell from rest, pushes it at PUSH_AT, and goes on until settled (docs/THEORY.md, "Settled"). Every
+# Steps the dumbbell from rest, pushes it at PUSH_AT, and goes on until settled (docs/METHOD.md, "Settled"). Every
 # step's numbers are kept. Returns them as arrays, with the predictions they are compared against.
 def run(dt=DT):
     positions, masses, bonds = lattice.dumbbell(LENGTH)
