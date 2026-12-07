@@ -94,6 +94,7 @@ Milestone ✔: the key figure: spin-up time falls as 1 / v_s while the final ω 
 Milestone: the error of τ = Iα against T / t_force, its slope measured and reported.
 
 - [ ] Simulation 5, slow and fast forces: the error against T / t_force, its slope against the predicted 2
+  - [ ] The plan: what the error is (decided), the push's shape: `slow-fast-plan` ([METHOD](docs/METHOD.md))
 - [ ] Simulation 6, the wrong force law: "copy the force" breaks L; its test asserts it does
   - [x] Three universes, one animation (brought forward): the lattice, Newton's rigid body, the shared push: `three-universes`
   - [x] Push arrows and spring forces on each panel; the invented law no longer called causal: `universe-forces`
