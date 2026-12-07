@@ -151,7 +151,7 @@ Added Dec 7 2026 (branch `rod-settling`), when C turned out to get the settling 
 | C, dt = 0.025 | 377.5 | 0.42 | 14.7 s to t = 500 |
 | D, dt = 0.05 | 356.5 | 1.4e-6 | 6.4 s to t = 900 |
 
-Each bond's dashpot is exact alone, but taken in turn each undoes part of what the last did, and the slow bending is damped too little. At c = 5 and dt = 0.05, C is at most 0.06 off, on a whip of about 5.
+Each bond's dashpot is exact alone, but taken in turn each undoes part of what the last did, and the slow bending is damped too little *(Claude's reading, not derived; the numbers are measured)*. At c = 5 and dt = 0.05, C is at most 0.06 off, on a whip of about 5.
 
 **The scheme.** C's step, with every dashpot solved at once. With s the bonds' stretching speeds, positions fixed, ds/dt = −c G s, where G = D M⁻¹ Dᵀ and D turns velocities into stretching speeds. So over a time τ the bonds' impulses are S s, with S = (1 − exp(−c G τ)) / G *(derived here)*.
 

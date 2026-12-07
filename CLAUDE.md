@@ -4,7 +4,7 @@ Simulations showing that rigid-body rotation is what's left once deformation has
 
 Same workflow as the user's Caracal and ClowderOS (local paths: `CLAUDE.local.md`). Read other projects freely, never modify them.
 
-**Status:** phases 0 (setup), 1 (research and the derivation) and 2 (the shared core) done; phase 3, the dumbbell and the rod, current. Work order: `ROADMAP.md`. The user's first brief: `project.md`, a starting point, not a contract (the user's words, Dec 6 2026). The physics as decided: `docs/THEORY.md`.
+**Status:** phases 0 (setup), 1 (research and the derivation), 2 (the shared core) and 3 (the dumbbell and the rod) done; phase 4, the limit, current. Work order: `ROADMAP.md`. The user's first brief: `project.md`, a starting point, not a contract (the user's words, Dec 6 2026). The physics as decided: `docs/THEORY.md`.
 
 ## Run and test
 

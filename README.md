@@ -145,6 +145,7 @@ Each prediction, its formula from [docs/THEORY.md](docs/THEORY.md), and what the
 | 2 | The same, for other thresholds: 0.0001 %, 0.01 %, 10 % | 1 crossing | 0.804, 0.881, 1.265 | −20 %, −12 %, +27 % |
 | 2 | The far end turns with the rod (within 10 % for good), c = 50 | from the modes, 9.57 crossings | 9.57 | none at the 0.013 between samples |
 | 2 | The far end's spin once settled | J·d / I = −6.073e-6 | −6.072e-6 | −0.012 % |
+| 2 | The far half's share of L once settled, c = 50 | the rigid rod's, 24.684 % | 24.682 % | −0.005 % of it |
 | 2 | The push's energy left as sliding and turning | the rigid rod's, 1.6161 % | 1.6161 % | same to every digit printed |
 | 2 | L stays through the settling | J·d | J·d | largest drift 4e-15 |
 | 6 | 100 times stiffer bends a tenth as much, ten times sooner | soft bend at 10t / stiff bend at t = 10 | 9.996 to 10.010 | at most 0.1 % |

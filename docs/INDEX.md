@@ -15,8 +15,10 @@
 | [research/SPIN_UP.md](research/SPIN_UP.md) | The far end after a push: a whip of bending waves, not a ramp; why a sharp push is mostly wobble (4m / M) |
 | [BUILDLOG.md](BUILDLOG.md) | When each roadmap item was built, why, and what was measured |
 | [buildlog/PHASE_1.md](buildlog/PHASE_1.md) | The build log's phase 1, research and the derivation |
+| [buildlog/PHASE_2.md](buildlog/PHASE_2.md) | The build log's phase 2, the shared core |
 | [MISTAKES.md](MISTAKES.md) | Mistakes in Claude's work, each counted; at 3, a rule, skill or hook against it |
 | [architecture/core.md](architecture/core.md) | The shared package `rotation/`: the arrays, lattices, forces, integrator, measurements, modes, output and panels |
+| [architecture/core-tests.md](architecture/core-tests.md) | What each test of the shared package checks |
 | [architecture/simulations.md](architecture/simulations.md) | How a simulation script is laid out, and each one's run, figures and tests |
 | [architecture/testing.md](architecture/testing.md) | The suite's runner and how tests are written |
 | [architecture/visible-runs.md](architecture/visible-runs.md) | A run in a window of its own, with a progress bar, so the user can watch it |

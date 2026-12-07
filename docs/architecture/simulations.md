@@ -21,7 +21,7 @@ Each simulation is a short script in `sims/`, numbered as in the brief, built on
 
 ## Simulation 2, the rod
 
-`sims/02_rod.py`, so far its two animations ([SHOWING.md](../SHOWING.md), "Simulation 2 is animated twice"): the 40 × 6 rod pushed straight up on particle 0, the lower left corner, at c = 0.5, dt = 0.05, to t = 330, about one slowest bending period.
+`sims/02_rod.py`, its two animations ([SHOWING.md](../SHOWING.md), "Simulation 2 is animated twice"): the 40 × 6 rod pushed straight up on particle 0, the lower left corner, at c = 0.5, dt = 0.05, to t = 330, about one slowest bending period.
 
 - **`run_wave(J, c, until, every, label)`** pushes the corner and hands the stepping to `runs.run_frames`.
 - **`animate`** draws the bonds coloured by their true strain on a fixed blue–grey–red scale, ending at the 99.5 % quantile of the strain over the whole run, so the corner's first jolt doesn't wash out the wave. A dotted line marks the sound front, v_L·t from the pushed end; the clock counts sound crossings (`CROSSING`, 37.2). Six frames are saved as PNGs to check by eye.
@@ -59,6 +59,7 @@ Each simulation is a short script in `sims/`, numbered as in the brief, built on
 |---|---|---|
 | Spun up, the far end within 10 % of J·d / I for good | 356.5 (9.57 crossings), from the modes | 356.5 |
 | The far end's ω once settled, at t = 1032.5 | J·d / I | 0.012 % below |
+| The far half's share of L, at the end | 24.684 %, the rigid rod's | 24.682 % |
 | The push's energy left as rigid motion | 1.6161 % | 1.6161 % |
 | L | J·d | J·d, to 4e-15 |
 
