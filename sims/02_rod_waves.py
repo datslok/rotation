@@ -5,8 +5,7 @@ What it shows: the push sends two waves. A faint stretching wave runs ahead, at 
 LATTICE.md); the big bending wave, the one that turns the rod, comes behind it.
 
 Run from the repo root: python -I tools/visible_run.py --timeout 200 sims/02_rod_waves.py
-Writes out/02_rod_waves/: two animations (both waves in one rod, and split in two panels), a few of their frames as
-PNGs, and the CSV.
+Writes out/02_rod_waves/: the animation, a few of its frames as PNGs, and the CSV.
 """
 
 import sys
@@ -30,9 +29,6 @@ FPS = 30
 STILLS = (5.0, 20.0, 30.0, 45.0, 100.0)
 # The stretching is so much fainter that its colours are this many times more sensitive.
 STRETCH_SENSITIVITY = 50.0
-# In the one-rod version the two share the rod, so the stretching is turned up less, or its ripples near the push would
-# cover the bending.
-ONE_ROD_SENSITIVITY = 25.0
 # The bar speed, √(E/ρ) = a√(k/m): how fast a long stretching wave runs along a thin strip.
 V_BAR = 1.0
 # The stretching wave's speed is fitted to when its peak passes these places: past the push's own mess, and before the
@@ -69,43 +65,18 @@ def write_numbers(wave):
     output.write_csv(output.run_folder(SIMULATION) / f"{NAME}.csv", columns)
 
 
-# What both animations share: the rod's magnified motion and the v_L mark.
-def moving_rod(wave):
-    drawn = np.array([output.magnified_positions(wave["rest"], positions, wave["masses"], rod.MAGNIFY)
-                      for positions in wave["frames"]])
-    front = rod.V_L * wave["times"]
-    front = np.where(front <= wave["rest"][:, 0].max(), front, np.nan)
-    return {"frames": drawn, "readouts": [""] * len(drawn), "front": (front, "v_L·t")}
-
-
-# Both waves in one rod, a colour each. A slice takes its colour by how strongly it is stretched or squeezed, and how
-# strongly it is bent, so signs are left to the split version.
-def animate_one_rod(wave):
-    x = wave["rest"][wave["bonds"]].mean(axis=1)[:, 0]
-    stretch = np.array([np.interp(x, wave["x"], np.abs(values)) for values in wave["stretch"]])
-    bend = np.array([np.interp(x, wave["x"], np.abs(values)) for values in wave["curvature"]]) * wave["half_height"]
-    limit = np.quantile(bend, rod.STRAIN_QUANTILE)
-    blue, orange = output.SERIES[:2]
-    colours = output.two_wave_colours(stretch * ONE_ROD_SENSITIVITY / limit, bend / limit, blue, orange)
-    legend = [(blue, f"stretched or squeezed (shown {ONE_ROD_SENSITIVITY:.0f}× stronger)"), (orange, "bent")]
-    note = (f"J = {rod.J_SMALL} straight up on the lower left corner, c = {rod.C_WAVE}. Motion drawn "
-            f"{rod.MAGNIFY:.0f}× larger. Full orange: a strain of {limit:.1e} at the edge; dark: both at once.\n"
-            f"v_L: the fastest wave the springs carry. The dashpots smear the front, so a faint squeeze shows ahead "
-            f"of it.")
-    panel = moving_rod(wave) | {"colours": colours, "legend": legend}
-    return panels.animate_panels([("The faint fast wave runs ahead; the big slow one turns the rod.", panel)],
-                                 wave["bonds"], wave["times"], None, SIMULATION, "two_waves_one_rod",
-                                 "One push, two waves.", note, STILLS, FPS, height=4.4)
-
-
 # Every bond takes the colour of its place in the rod: the slice's stretch, or its bend at that height.
-def animate_split(wave):
+def animate(wave):
     centres = wave["rest"][wave["bonds"]].mean(axis=1)
     height = centres[:, 1] - np.mean(wave["rest"][:, 1])
     stretch = np.array([np.interp(centres[:, 0], wave["x"], values) for values in wave["stretch"]])
     bend = np.array([np.interp(centres[:, 0], wave["x"], values) * height for values in wave["curvature"]])
     limit = np.quantile(np.abs(bend), rod.STRAIN_QUANTILE)
-    shared = moving_rod(wave)
+    drawn = np.array([output.magnified_positions(wave["rest"], positions, wave["masses"], rod.MAGNIFY)
+                      for positions in wave["frames"]])
+    front = rod.V_L * wave["times"]
+    front = np.where(front <= wave["rest"][:, 0].max(), front, np.nan)
+    shared = {"frames": drawn, "readouts": [""] * len(drawn), "front": (front, "v_L·t")}
     both = [
         (f"Stretching: what top and bottom do alike. Faint and fast (colours {STRETCH_SENSITIVITY:.0f}× more "
          f"sensitive).", shared | {"strains": stretch, "scale": (limit / STRETCH_SENSITIVITY, "strain: stretching")}),
@@ -137,8 +108,7 @@ def main():
     wave = run()
     write_numbers(wave)
     report(wave)
-    print(f"wrote {animate_one_rod(wave)}")
-    print(f"wrote {animate_split(wave)}")
+    print(f"wrote {animate(wave)}")
 
 
 if __name__ == "__main__":

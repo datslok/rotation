@@ -47,6 +47,10 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 3: The dumbbell and the rod
 
+### `two-panels-only` (Dec 7 2026)
+
+- The one-rod animation, blue and orange, removed with its code and 2 tests: the user found it hard to see and prefers stretching and bending apart.
+
 ### `stretch-and-bend` (Dec 7 2026)
 
 - The user's idea, from a chat with another agent: the early signal and the big wave in different colours. Split as stretching and bending instead of area and shear (`docs/SHOWING.md`).
