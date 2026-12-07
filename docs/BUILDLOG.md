@@ -47,6 +47,14 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 4: The limit
 
+### `docs-review-phase4` (Dec 7 2026)
+
+- The phase closed: marked done, phase 5 current in the roadmap and CLAUDE.md; the roadmap's substeps folded into their steps.
+- `docs/THEORY.md` was at 19.7 KB of 20: its eight decisions on stepping, damping and measuring moved word for word to `docs/METHOD.md`, and the references to them with it.
+- A gap found: three predictions the README reports weren't in THEORY's table (the slide J / M, the energy left as rigid motion, the stiffness scaling); added.
+- Fixed: `docs/research/DAMPING.md` still gave the settled line as 1e-6, and `docs/research/LATTICE.md` called the two times open and simulation 3's slope free of the dashpots; simulation 3's page said 0.05 % where the largest difference is 0.055 %.
+- Rerun: simulation 1 and simulation 2's settling and arrival, their README figures byte for byte the same; simulations 3 and 4 checked against their CSVs.
+
 ### `where-you-push` (Dec 7 2026)
 
 - Simulation 4, as planned: both ends on J·d / I for six pushes, at most 0.0056 spacings of lever arm off, and every rod sliding at J / M.

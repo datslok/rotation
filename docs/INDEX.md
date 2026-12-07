@@ -3,6 +3,7 @@
 | Doc | What it holds |
 |---|---|
 | [THEORY.md](THEORY.md) | The physics as decided: the claim, the model, each prediction with its formula, what's still open |
+| [METHOD.md](METHOD.md) | How the model is stepped, damped and measured, as the user chose: the dashpots' schemes and strength, "settled", the two times, the far end's ω |
 | [LIMIT.md](LIMIT.md) | Why Newton's rigid body turns and an evenly shared push doesn't: the limit against exactly instant, and what relativity changes |
 | [SHOWING.md](SHOWING.md) | How each simulation shows the physics, as the user chose: pushes, figures, animations, simulation 6's invented law |
 | [simulations/DUMBBELL.md](simulations/DUMBBELL.md) | Simulation 1's full story: L at once, the far mass's force, the breathing spring |
@@ -28,6 +29,6 @@
 | [architecture/visible-runs.md](architecture/visible-runs.md) | A run in a window of its own, with a progress bar, so the user can watch it |
 | [architecture/docs-check.md](architecture/docs-check.md) | The docs check: budgets, roadmap lines, paths, the index, coverage, repeats |
 | [architecture/personal-check.md](architecture/personal-check.md) | Git's hooks keeping personal details out of commits |
-| [architecture/hooks.md](architecture/hooks.md) | Claude Code's hooks: branch flow, the roadmap line, heredocs, backups, low priority, docs reminders |
+| [architecture/hooks.md](architecture/hooks.md) | Claude Code's hooks: branch flow, the roadmap line, heredocs, backups, low priority, scratch runs, docs reminders |
 
 The user's first brief is [project.md](../project.md), at the root.

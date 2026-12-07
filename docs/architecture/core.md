@@ -45,7 +45,7 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 `rotation/measure.py` holds each measured quantity in one function. Each takes whichever particles it is given, so the far end's own slide and turn is the same fit on its patch alone.
 
 - **`centre_of_mass`, `momentum`, `angular_momentum`, `moment_of_inertia`:** L and I about the centre of mass of the particles given.
-- **`rigid_fit(positions, velocities, masses)` returns V and ω:** the least-squares slide and turn, weighted by mass, which works out to V = P / M and ω = L / I exactly, so no solver is needed. That is why the whole body's ω is L / I at every instant, and why the spin-up time uses the far end's ω instead ([THEORY.md](../THEORY.md)).
+- **`rigid_fit(positions, velocities, masses)` returns V and ω:** the least-squares slide and turn, weighted by mass, which works out to V = P / M and ω = L / I exactly, so no solver is needed. That is why the whole body's ω is L / I at every instant, and why the spin-up time uses the far end's ω instead ([METHOD.md](../METHOD.md)).
 - **`best_fit_turn(rest, positions, masses)` returns the shift and the angle** a body has slid and turned from its rest shape, by least squares weighted by mass: tan θ = Σ m (a × b) / Σ m (a · b), with a and b the offsets from the centre of mass at rest and now. A deformation with no turn in it, such as an even stretch, leaves the angle alone.
 - **`deformation(rest, positions, masses)`** is what is left once that slide and turn are taken out: each particle's distance from the rigid shape, in the body's own frame.
 - **`angular_momentum_about(point, …)`** takes any fixed point, so a part of a body can be asked for its share; `angular_momentum` is the one about the centre of mass.
@@ -54,7 +54,7 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 - **`lattice.last_columns(n_along, n_across, n_columns)`:** the far end's patch, the particles of a rod's last columns in index order; 5 columns for the spin-up time.
 - **`omegas`:** the chosen particles' own spin in every frame. **`last_time_outside`:** the spin-up time, None if the run ends outside the band.
 - **The energies:** `kinetic_energy`; `spring_energy`, ½k(ℓ − ℓ₀)² over the bonds; `rigid_energy`, ½MV² + ½Iω² from the fit; `wobble_energy`, the kinetic energy minus the rigid part. The springs' energy is left out of the wobble on purpose: a spinning body's steady stretch never decays.
-- **`time_below_line(below_since, t, wobble, line)`:** the clock for "settled" ([THEORY.md](../THEORY.md)): the time the wobble went below the line and stayed below, or None while above. A run carries it from check to check and has settled once it is half the slowest period old, so a single dip, as kinetic energy swaps with the springs', doesn't count. The line's fraction, 1e-9, is `SETTLED_FRACTION`, in one place for every run and test.
+- **`time_below_line(below_since, t, wobble, line)`:** the clock for "settled" ([METHOD.md](../METHOD.md)): the time the wobble went below the line and stayed below, or None while above. A run carries it from check to check and has settled once it is half the slowest period old, so a single dip, as kinetic energy swaps with the springs', doesn't count. The line's fraction, 1e-9, is `SETTLED_FRACTION`, in one place for every run and test.
 
 ## The modes
 
@@ -79,7 +79,7 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 
 `rotation/runs.py` holds what animating simulations share.
 
-- **`run_frames(positions, velocities, masses, bonds, k, c, dt, until, every, progress_label)`:** steps a body from its start, a push already in its velocities, and keeps its positions, every bond's strain and its L each `every` time units. The rest lengths come from the start, which must be unstressed.
+- **`run_frames(positions, velocities, masses, bonds, k, c, dt, until, every, progress_label)`:** steps a body from its start, a push already in its velocities, and keeps its positions, its velocities, every bond's strain and its L each `every` time units. The rest lengths come from the start, which must be unstressed.
 - **`load_simulation(file_name)`:** a script in `sims/` as a module, so tests and other scripts can use its constants and functions; its name starts with a digit, which an import can't name.
 - **Tests** (`tests/test_runs.py`): a frame at the start and one each interval; each frame's strain its bonds' strain; L the push's in every frame, to 1e-10; the last frame equal, bit for bit, to stepping by hand.
 

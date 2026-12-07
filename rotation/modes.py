@@ -1,6 +1,6 @@
 """A body's ways of wobbling: the small motions about its rest shape, each at its own frequency.
 
-The slowest one sets how long "settled" waits (docs/THEORY.md) and the bending time simulation 2 predicts
+The slowest one sets how long "settled" waits (docs/METHOD.md) and the bending time simulation 2 predicts
 (docs/research/LATTICE.md). Damping is left out: these are the undamped frequencies.
 """
 

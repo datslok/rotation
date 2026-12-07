@@ -15,7 +15,7 @@ Research for phase 1's fourth step (`ROADMAP.md`, branch `triangular-lattice`). 
   - Stretching travels along it at the bar speed, a√(k/m) = 1, the same as a 1D chain.
   - Bending has no single speed: long bending waves are slow.
   - A sideways push on the rod is mostly bending. In a 40 × 6 rod the slowest bending wobble takes about 320 time units, against 37 for a pressure wave to cross the rod.
-- **What this means for the simulations:** every speed and frequency scales with √(k/m). So simulation 3's slope of −1 holds whichever wave counts. Which wave sets the spin-up time, and what "arrival" means in simulation 2, is a choice for the user (in `THEORY.md`, "Still open").
+- **What this means for the simulations:** every speed and frequency scales with √(k/m). So simulation 3's slope of −1 holds whichever wave counts, as long as the dashpots grow as √k ([SHOWING.md](../SHOWING.md), "Simulation 3"). The user chose both times, arrival and spin-up ([METHOD.md](../METHOD.md), "Two times").
 
 ## Why central springs make it rigid
 
@@ -116,7 +116,7 @@ The rod is a strip about 40 particles long and 6 rows thick, with free edges.
 
 ## What this means for the simulations
 
-Claude's reading. The user chose both times, each against its own prediction (Dec 6 2026, recorded in `THEORY.md`): arrival at v_L, spin-up through bending.
+Claude's reading. The user chose both times, each against its own prediction (Dec 6 2026, recorded in `METHOD.md`): arrival at v_L, spin-up through bending.
 
 - **Simulation 3's slope survives either way.** With the shape fixed, every speed and frequency above is a pure number times a√(k/m). So the spin-up time scales as 1 / v_s with slope −1, whichever wave sets it; only the prefactor changes.
 - **"Arrival" in simulation 2 needs a definition.** The first motion at the far end comes at v_L but is tiny. Most of the sideways push arrives later and spread out, as bending. Choices: the first motion above a threshold (v_L), or the time the far end's turning peaks (bending).

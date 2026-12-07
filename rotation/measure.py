@@ -1,6 +1,6 @@
 """What the simulations measure: centre of mass, momentum P, angular momentum L and moment of inertia I (both about
 the centre of mass), the best-fit slide and turn, the kinetic energy split into rigid and wobble, and when the
-wobble has settled (docs/THEORY.md).
+wobble has settled (docs/METHOD.md).
 
 Every function takes whichever particles it is given, so the far end's own slide and turn is the same fit on its
 patch alone (lattice.last_columns).
@@ -12,7 +12,7 @@ from rotation import forces
 from rotation.vectors import cross, rotate
 
 # Settled: the wobble energy below this fraction of the energy the push put in, for half the slowest wobble's period
-# (docs/THEORY.md, "Settled").
+# (docs/METHOD.md, "Settled").
 SETTLED_FRACTION = 1e-9
 
 
@@ -40,7 +40,7 @@ def moment_of_inertia(positions, masses):
 # The slide V and turn ω that best match the velocities, by least squares weighted by mass: minimise
 # Σ m |v − V − ω ẑ × d|², d the offset from the centre of mass. Setting the derivatives to zero, and using Σ m d = 0,
 # gives V = P / M and ω = L / I exactly, so no solver is needed. That is also why the whole body's ω is L / I at
-# every instant, the push's L counted at once (docs/THEORY.md, the far end's ω).
+# every instant, the push's L counted at once (docs/METHOD.md, the far end's ω).
 def rigid_fit(positions, velocities, masses):
     V = momentum(velocities, masses) / np.sum(masses)
     omega = angular_momentum(positions, velocities, masses) / moment_of_inertia(positions, masses)
@@ -104,12 +104,12 @@ def rigid_energy(positions, velocities, masses):
 
 # The kinetic energy the rigid slide and turn don't account for: the brief's split of the kinetic energy. The springs'
 # energy is left out on purpose: a spinning body holds a steady stretch that never decays, so counting it would set a
-# floor the wobble never gets under (docs/THEORY.md, "Settled").
+# floor the wobble never gets under (docs/METHOD.md, "Settled").
 def wobble_energy(positions, velocities, masses):
     return kinetic_energy(velocities, masses) - rigid_energy(positions, velocities, masses)
 
 
-# "Settled" is the wobble energy below the line and staying there for a wait (docs/THEORY.md). Carried from check to
+# "Settled" is the wobble energy below the line and staying there for a wait (docs/METHOD.md). Carried from check to
 # check: the time the wobble went below and stayed below, or None while it is above. The kinetic wobble swaps with
 # the springs' energy and dips near zero twice a period, so a single dip must not count.
 def time_below_line(below_since, t, wobble, line):
@@ -126,7 +126,7 @@ def omegas(frames, velocities, masses, chosen):
                      for positions, speeds in zip(frames, velocities)])
 
 
-# The last time the values are more than `band` from the target, which is what "spun up" means (docs/THEORY.md, "Two
+# The last time the values are more than `band` from the target, which is what "spun up" means (docs/METHOD.md, "Two
 # times"). None if they end outside the band: not there yet.
 def last_time_outside(times, values, target, band):
     outside = np.flatnonzero(np.abs(values - target) > band)

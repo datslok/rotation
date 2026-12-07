@@ -8,8 +8,8 @@ Research for phase 1's sixth step (`ROADMAP.md`, branch `damping-strength`). The
   - the compression pulse stays a sharp travelling front only for c up to about 0.5 to 2;
   - the bending wobble settles to 1e-3 of the energy put in within a few crossings only for c near 50.
 - **It isn't the rod's thin shape.** Squatter bodies narrow the gap but never close it (table below). Each crossing damps the slowest wobble by about (the front's spread / the body's size)², so a sharp front means slow settling for any shape.
-- **"Settled" can be one number for every run:** the wobble energy as a fraction of the energy the push put in. As first proposed here, the total energy minus that of the best-fit rigid slide and turn; revised to the kinetic part alone, held below the line for half the slowest period, as a spinning body's steady stretch never decays ([THEORY.md](../THEORY.md)).
-- **The user chose B** (Dec 6 2026, recorded in `THEORY.md`), as Claude recommended: c set by each simulation's purpose, weak (about 0.5) to show the wave, strong (about 50) for the settled state, printed on each figure. The user also chose "settled" as wobble energy below 1e-6 of the energy put in.
+- **"Settled" can be one number for every run:** the wobble energy as a fraction of the energy the push put in. As first proposed here, the total energy minus that of the best-fit rigid slide and turn; revised to the kinetic part alone, held below the line for half the slowest period, as a spinning body's steady stretch never decays ([METHOD.md](../METHOD.md)).
+- **The user chose B** (Dec 6 2026, recorded in `METHOD.md`), as Claude recommended: c set by each simulation's purpose, weak (about 0.5) to show the wave, strong (about 50) for the settled state, printed on each figure. The user also chose "settled" as wobble energy below 1e-6 of the energy put in, then moved the line to 1e-9 the same day, as 1e-6 left the far end's ω 0.30 % off ([METHOD.md](../METHOD.md)).
 
 ## Why bond dashpots are a viscous solid
 
@@ -27,7 +27,7 @@ A dashpot along a bond pulls in proportion to how fast the bond stretches, just 
 
 - **Drag on each particle's velocity** (mass-proportional damping) damps slow modes as hard as fast ones. Engineering software pairs it with the stiffness term for that reason: the stiffness term "heavily damps" the higher modes, the mass term barely touches them (Autodesk's Rayleigh damping help page, read in a search snippet). It removes angular momentum, so the user's rule forbids it.
 - **Long dashpots, joining particles far apart,** damp evenly and keep L. But a dashpot passes force along its whole length at once. Joining the far end to the pushed end would let it feel the push before any wave arrives, which is exactly what the project shows can't happen. Left out for that reason.
-- **A squatter body** helps by a factor of three in ω₀L / v, but doesn't close the gap (table below). It also bears on "which wave sets the rod's times", still open in `THEORY.md`.
+- **A squatter body** helps by a factor of three in ω₀L / v, but doesn't close the gap (table below). Which wave sets the rod's times was settled later: both, each with its own time (`METHOD.md`, "Two times").
 
 ## Measured on the rod
 
@@ -72,8 +72,8 @@ A one-number pulse width (the spread of strain²) was tried and dropped: the rin
 
 ## What "settled" means
 
-- **The wobble energy,** as first proposed: the total energy minus the kinetic energy of the best-fit rigid slide and turn. In the linear picture each mode's energy can only fall once the push is over, since the dashpots only remove it, so the threshold is crossed once. What the linear picture misses: a spinning body holds a steady stretch, whose energy never falls, so the definition was revised ([THEORY.md](../THEORY.md)).
-- **The threshold sets the precision.** A wobble holding a fraction f of the energy moves ω by roughly √f of itself *(an estimate, not derived)*: f = 1e-6 puts ω within about 0.1 % of L / I.
+- **The wobble energy,** as first proposed: the total energy minus the kinetic energy of the best-fit rigid slide and turn. In the linear picture each mode's energy can only fall once the push is over, since the dashpots only remove it, so the threshold is crossed once. What the linear picture misses: a spinning body holds a steady stretch, whose energy never falls, so the definition was revised ([METHOD.md](../METHOD.md)).
+- **The threshold sets the precision.** A wobble holding a fraction f of the energy moves ω by roughly √f of itself *(an estimate, not derived)*: f = 1e-6 puts ω within about 0.1 % of L / I. Measured later, the far end's ω was 0.30 % off there, so the line became 1e-9 ([METHOD.md](../METHOD.md)).
 - **It is measurable in every simulation,** for any c and any body.
 
 ## Near the centre

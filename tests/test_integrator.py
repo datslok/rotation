@@ -25,7 +25,7 @@ ROUNDING_TOLERANCE = 1e-12
 ORDER_RATIO_LOW = 3.5
 ORDER_RATIO_HIGH = 4.5
 
-# A sudden start overshoots the steady stretch at most twice (docs/THEORY.md, "Rigid stays rigid").
+# A sudden start overshoots the steady stretch at most twice (docs/METHOD.md, "Rigid stays rigid").
 OVERSHOOT = 2.0
 
 # The strain at ω and at ω/2 should differ by exactly 4 in the linear limit; a few % allows for the next order.
@@ -176,7 +176,7 @@ class TheStep(unittest.TestCase):
             self.assertLess(ratio, ORDER_RATIO_HIGH, c)
 
 
-# "Rigid stays rigid," as the user chose to read it (docs/THEORY.md): a spinning rod must stretch to keep its
+# "Rigid stays rigid," as the user chose to read it (docs/METHOD.md): a spinning rod must stretch to keep its
 # particles on their circles, so its strain grows as ω² and stays under twice the steady stretch at the middle.
 # That stretch, for rows of N particles: the middle bonds pull in the far half, each particle ω² x from the centre
 # at x = ½, 3/2, … (N − 1)/2, which adds to ω² N²/8 per row. Each row carries mass 1 per unit length and stretches

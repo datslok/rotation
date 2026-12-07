@@ -10,7 +10,7 @@ Pick the narrowest home. One home per fact; elsewhere, link to it.
 
 | Kind | Home | Read by Claude |
 |---|---|---|
-| A physics decision or prediction: what, the formula, why, the date | `docs/THEORY.md`, with what's still open | When looked up |
+| A physics decision or prediction: what, the formula, why, the date | `docs/THEORY.md`, with what's still open; stepping, damping and measuring in `docs/METHOD.md`; pushes, figures and animations in `docs/SHOWING.md` | When looked up |
 | A step, planned or done: one short line, its branch, the doc with its plan | `ROADMAP.md` | When looked up |
 | Research and sources | `docs/research/<TOPIC>.md`, listed in `docs/INDEX.md` | When looked up |
 | How the code and its tools work now | `docs/architecture/<system>.md`, its `Covers:` line naming its files | When looked up |

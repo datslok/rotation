@@ -1,4 +1,4 @@
-"""Simulation 2's settling: the rod's far end whips, calms down, and ends up turning with the rest (docs/THEORY.md,
+"""Simulation 2's settling: the rod's far end whips, calms down, and ends up turning with the rest (docs/METHOD.md,
 "Two times").
 
 What it shows: the rod has all its angular momentum from the instant of the push, yet its far end turns with it only
@@ -22,14 +22,14 @@ SIMULATION = "02_rod_settling"
 
 rod = runs.load_simulation("02_rod.py")
 
-# Strong dashpots, where the settled state is the point (docs/THEORY.md, "The damping strength"). The spin-up time
+# Strong dashpots, where the settled state is the point (docs/METHOD.md, "The damping strength"). The spin-up time
 # depends on them, so every figure prints c.
 C_SETTLE = 50.0
 # Past settling: the modes put the wobble under the line at 871, and "settled" waits half a bending period, 161, more.
 UNTIL = 1100.0
 SAMPLE_EVERY = 0.5
 # The far end's own spin is a fit to its last 5 columns, and spun up means within 10 % of J·d / I for good (the user's
-# choices, docs/THEORY.md).
+# choices, docs/METHOD.md).
 FAR_COLUMNS = 5
 SPUN_UP_BAND = 0.1
 # The far end's figure stops here: later it stays within 1 % of the line.

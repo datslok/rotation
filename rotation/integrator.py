@@ -1,4 +1,4 @@
-"""Stepping a body in time: velocity Verlet for the springs, wrapped in two half dashpot steps (docs/THEORY.md,
+"""Stepping a body in time: velocity Verlet for the springs, wrapped in two half dashpot steps (docs/METHOD.md,
 scheme C of docs/research/INTEGRATOR.md), and the pushes from outside.
 
 Every part of a step is a kick along a bond, a kick from outside, or a straight drift, so with no outside force the

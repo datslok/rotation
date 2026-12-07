@@ -51,7 +51,7 @@ def steady_spin_forces(positions, masses, bonds, omega, k):
 
 
 # How a mode's speed goes after a kick of 1, for each time (rows) and mode (columns): ẍ + (c/k) ω² ẋ + ω² x = 0 with
-# x = 0 and ẋ = 1 at the start (docs/THEORY.md, "Two times"). A slow mode swings as it dies, a fast one creeps back,
+# x = 0 and ẋ = 1 at the start (docs/METHOD.md, "Two times"). A slow mode swings as it dies, a fast one creeps back,
 # and a rigid motion, ω = 0, keeps its speed for good.
 def damped_mode_speeds(squared_frequencies, c_over_k, times):
     t = times[:, None]
