@@ -30,11 +30,11 @@ Each simulation is a short script in `sims/`, numbered as in the brief, built on
 
 ### Stretching and bending
 
-`sims/02_rod_waves.py` ([SHOWING.md](../SHOWING.md), "stretching and bending"): the small push again, to t = 120, a frame every 0.5, split slice by slice by `measure.stretch_and_bend` and drawn in two panels.
+`sims/02_rod_waves.py` ([SHOWING.md](../SHOWING.md), "stretching and bending"): the small push again, without dashpots, to t = 120, a frame every 0.5, split slice by slice by `measure.stretch_and_bend` and drawn in two panels.
 
-- **Measured:** the stretching wave's peak passes x = 10 to 30 at speed 1.002 (a least-squares fit), the bar speed 1 predicted. At x = 20 it peaks at t = 22.5 with a strain of 1.05e-5; bending at t = 44.5 with 2.96e-4, 28 times larger.
-- **The first tremor is a faint squeeze ahead of the v_L mark:** the dashpots smear the front ("The turning comes late", below).
-- **The CSV** holds the stretch and the top row's bend at x = 10, 20 and 30. The run takes under a minute (`python -I tools/visible_run.py --timeout 200 sims/02_rod_waves.py`).
+- **Measured in a second run, at c = 0.5:** the stretching wave's peak passes x = 10 to 30 at speed 1.002 (a least-squares fit), the bar speed 1 predicted. At x = 20 it peaks at t = 22.5 with a strain of 1.05e-5; bending at t = 44.5 with 2.96e-4, 28 times larger. Without dashpots it isn't that faint, and the same fit gives 0.519, as it picks later ripples for the peak.
+- **The first tremor is a faint squeeze,** at the sound front without dashpots and smeared ahead of it with them ([SHOWING.md](../SHOWING.md), "not a wall").
+- **Each run's CSV** holds the stretch and the top row's bend at x = 10, 20 and 30. The run takes under a minute (`python -I tools/visible_run.py --timeout 200 sims/02_rod_waves.py`).
 
 ### The turning comes late
 
