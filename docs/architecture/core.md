@@ -90,8 +90,7 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 - **The figures' look, in one place:** `SERIES`, the first colours of a validated colour-blind-safe palette in its fixed order (a series keeps its slot in every figure), grey text and grid, and the styles for measured (solid) and predicted (dashed) lines. `new_figure()` gives one plot with quiet axes; `add_settings_note(figure, text)` puts the run's settings in grey under it, as the figure's own x label so the layout makes room.
 - **Strain colours:** `strain_colormap()`, squeezed blue, unstrained grey, stretched red, the palette's diverging pair.
 - **`magnified_positions(rest, positions, masses, factor)`:** where to draw a body whose motion is too small to see. The best-fit slide (`measure.best_fit_turn`) is magnified as a slide and the turn as a turn, so a rod doesn't look stretched by its own rotation; the deformation left over is magnified in the body's own frame. A factor of 1 draws the body where it is.
-- **`panels.animate_panels`** (`rotation/panels.py`) draws several bodies stacked in one animation, bonds coloured, on one clock, each with its readout and, if given, the push's arrows, a moving front, a colour scale of its own, or ready-made colours with a legend.
-- **`two_wave_colours`** gives two waves in one body a colour each, tinting the grey by strength; the tints multiply, so both at once is dark.
+- **`panels.animate_panels`** (`rotation/panels.py`) draws several bodies stacked in one animation, bonds coloured, on one clock, each with its readout and, if given, the push's arrows, a moving front or a colour scale of its own.
 - **`save_animation(..., progress_callback=None)`** passes matplotlib a callback per frame written, so a long animation shows its bar in the visible window.
 - **Every function takes the folders as arguments,** defaulting to the repo's own, so tests write to a temporary folder only.
 
