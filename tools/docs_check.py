@@ -264,11 +264,15 @@ def check_coverage(root):
 # ---- Repeated text ----
 
 
-# A doc's prose as lowercase words: letters and digits, everything else a separator.
+# A link's address, in [text](address). Two docs linking to the same place repeat no fact.
+LINK_ADDRESS = re.compile(r"\]\([^)\s]*\)")
+
+
+# A doc's prose as lowercase words: letters and digits, everything else a separator, links' addresses left out.
 def doc_words(text):
     words = []
     for _, line in prose_lines(text):
-        words.extend(re.findall(r"[a-z0-9]+", line.lower()))
+        words.extend(re.findall(r"[a-z0-9]+", LINK_ADDRESS.sub("] ", line).lower()))
     return words
 
 

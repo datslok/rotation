@@ -35,7 +35,7 @@ A code span is a path when it names a repo file or folder: it has a `/`, or it i
 
 ## Repeats
 
-Shingling (Broder 1997, how search engines spot copied pages): each run of twelve lowercase words, punctuation and line breaks ignored, is a dictionary key. A run already seen in another doc is a repeat. The cost grows with the words read, not with pairs of docs. A repeat within one doc passes; each pair of docs is named once.
+Shingling (Broder 1997, how search engines spot copied pages): each run of twelve lowercase words, punctuation, line breaks and the addresses of links ignored, is a dictionary key. A run already seen in another doc is a repeat. The cost grows with the words read, not with pairs of docs. A repeat within one doc passes; each pair of docs is named once.
 
 ## The report
 

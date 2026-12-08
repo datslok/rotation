@@ -10,7 +10,7 @@ Invent a law: push one corner of the rod, and every particle gets an equal share
 
 `sims/06_wrong_force.py` draws this beside the real rod and Newton's rigid body, as three universes given the same push.
 
-▶ [Watch the three universes](../videos/three_universes.mp4)
+▶ [Watch the three universes](https://datslok.github.io/rotation/videos/three_universes.mp4)
 
 But that law breaks two rules at once. It ignores the direction between particles, and it is instant. So which of the two stops the turning?
 
@@ -20,9 +20,9 @@ Think of two people holding the ends of a rope and circling each other. The rope
 
 That is the second invented law. Take the real rod, with all its springs and dashpots, and give every bond one more damper: one that brakes *sideways* motion between its two particles. Nothing is instant now. The dampers only act between neighbours, just as the dashpots do, and their two forces are still equal and opposite. They just point across the bond instead of along it.
 
-[![The real rod has turned a long way; the other one has stopped turning](../figures/giving_up_t1100.png)](../videos/giving_up.mp4)
+[![The real rod has turned a long way; the other one has stopped turning](../figures/giving_up_t1100.png)](https://datslok.github.io/rotation/videos/giving_up.mp4)
 
-▶ [Watch the video](../videos/giving_up.mp4)
+▶ [Watch the video](https://datslok.github.io/rotation/videos/giving_up.mp4)
 
 Both rods got the same push on the lower left corner. The real one bends, turns and keeps turning. The other one starts to turn, and then gives up. It still slides as fast as the first: its momentum is all there.
 

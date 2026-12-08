@@ -2,9 +2,9 @@
 
 Push one end of a stick and the whole stick turns. It looks as if the far end knows at once. It doesn't.
 
-[![The wave crossing the rod](docs/figures/rod_wave_magnified.gif)](docs/videos/rod_wave_magnified.mp4)
+[![The wave crossing the rod](docs/figures/rod_wave_magnified.gif)](https://datslok.github.io/rotation/videos/rod_wave_magnified.mp4)
 
-▶ [Watch it larger, as a video](docs/videos/rod_wave_magnified.mp4)
+▶ [Watch it larger, as a video](https://datslok.github.io/rotation/videos/rod_wave_magnified.mp4)
 
 The push goes in at the lower left corner. Each bit of the stick pushes and pulls on the bits beside it, and that is how the news travels: as a deformation, at about the speed of sound in the material. Until it arrives, the far end just lies there, because as far as it knows, nothing has happened.
 
@@ -70,9 +70,9 @@ As graphs go it isn't much to look at, and that is the point. Every rod ends at 
 
 Flick a pencil at its tip and it spins. Flick it in the middle and it only slides.
 
-[![The nearer the centre the push lands, the less the rod turns](docs/figures/three_places_t150.png)](docs/videos/three_places.mp4)
+[![The nearer the centre the push lands, the less the rod turns](docs/figures/three_places_t150.png)](https://datslok.github.io/rotation/videos/three_places.mp4)
 
-▶ [Watch the video](docs/videos/three_places.mp4)
+▶ [Watch the video](https://datslok.github.io/rotation/videos/three_places.mp4)
 
 The springs get this right without being told. Push twice as far from the centre, and the rod ends up turning twice as fast. Push through the centre, and it bends like a bow, its middle leaving before its ends have heard, and then slides off without turning at all.
 
@@ -84,9 +84,9 @@ Now for the strange part: all of them slide equally fast. You might expect a pus
 
 Textbooks have one rule for how a push sets a body turning, τ = Iα. It says that the turning effect of the push, τ, is the moment of inertia, I, times how quickly the spin grows, α. There is no bending in it anywhere. So when can you trust it?
 
-[![The same push all at once, and spread over 3 bends](docs/figures/two_pushes_t480.png)](docs/videos/two_pushes.mp4)
+[![A rod that was hit whips about; one pushed slowly stays straight](docs/figures/two_pushes_t480.png)](https://datslok.github.io/rotation/videos/two_pushes.mp4)
 
-▶ [Watch the video](docs/videos/two_pushes.mp4)
+▶ [Watch the video](https://datslok.github.io/rotation/videos/two_pushes.mp4)
 
 Both rods get the same push in total. The left one gets it all at once, like a blow from a hammer, and whips about: at this moment its far end turns more than five times as fast as the rule says. The right one is pushed slowly and smoothly, and follows the rule so closely that it could pass for a solid stick.
 
@@ -102,9 +102,9 @@ The springs do one thing that is easy to miss: they pull *along* the line betwee
 
 Both rods below are the same, with the same push. But the right one has an extra damper on every spring, an invented one, whose forces point sideways.
 
-[![Two rods after the same push: only the one with real forces is still turning](docs/figures/giving_up_t1100.png)](docs/videos/giving_up.mp4)
+[![Two rods after the same push: only the one with real forces is still turning](docs/figures/giving_up_t1100.png)](https://datslok.github.io/rotation/videos/giving_up.mp4)
 
-▶ [Watch the video](docs/videos/giving_up.mp4)
+▶ [Watch the video](https://datslok.github.io/rotation/videos/giving_up.mp4)
 
 The left rod turns and keeps turning. The right one starts to turn, and then gives up. Nobody touched it. It still slides as fast as the other one, but its angular momentum has vanished into nowhere, which angular momentum is not supposed to do.
 
@@ -116,9 +116,9 @@ So a thing can keep turning because the forces inside it point the right way.
 
 Spin up a merry-go-round by its edge, and its middle comes along. Something has to drag it along, and that something is the bending of everything in between.
 
-[![A suddenly pushed wheel beside a gently pushed one](docs/figures/two_wheels_t0.5.png)](docs/videos/two_wheels.mp4)
+[![A suddenly pushed wheel beside a gently pushed one](docs/figures/two_wheels_t0.5.png)](https://datslok.github.io/rotation/videos/two_wheels.mp4)
 
-▶ [Watch the video](docs/videos/two_wheels.mp4)
+▶ [Watch the video](https://datslok.github.io/rotation/videos/two_wheels.mp4)
 
 The left wheel has just been pushed suddenly, all around its rim. The orange spokes were straight a moment ago. Now their outer ends have moved, and the middle still knows nothing about it. The darker the blue, the more bent the wheel is there. (The motion is drawn 30 million times larger. It was a very polite push.)
 
@@ -126,9 +126,9 @@ A gentle push bends the wheel less, but never by nothing. Every ring has to drag
 
 And if it can only bear so much bending, there is a fastest way to spin it up:
 
-[![A whole wheel beside a cracked one](docs/figures/breaking_t4.0.png)](docs/videos/breaking.mp4)
+[![A whole wheel beside a cracked one](docs/figures/breaking_t4.0.png)](https://datslok.github.io/rotation/videos/breaking.mp4)
 
-▶ [Watch the video](docs/videos/breaking.mp4)
+▶ [Watch the video](https://datslok.github.io/rotation/videos/breaking.mp4)
 
 Here a spring snaps when it is stretched too far. The right wheel is pushed just hard enough to snap one. Its neighbours must then carry its load as well, so they snap too, and the wheel tears itself apart. The left wheel got 10 % less push, and it survives the bending. Make the wheel twice as big, and you have to be about four times as gentle.
 
@@ -140,9 +140,9 @@ Push a long train from behind. The wagon at the front can't move yet, because th
 
 The middle of the train has to move, and the front can't. So the train gets shorter:
 
-[![Newton's rigid train above a train of springs, squeezed, their centres level](docs/figures/train_t0.9.png)](docs/videos/train.mp4)
+[![Newton's rigid train above a train of springs, squeezed, their centres level](docs/figures/train_t0.9.png)](https://datslok.github.io/rotation/videos/train.mp4)
 
-▶ [Watch the video](docs/videos/train.mp4)
+▶ [Watch the video](https://datslok.github.io/rotation/videos/train.mp4)
 
 The orange lines are the two centres of mass, and they move together. In Newton's rigid train, above, every wagon knows at once. The train of springs has to bunch up to keep pace.
 
@@ -154,9 +154,9 @@ This argument never asks what the train is made of. All it needs is that news ta
 
 Newton's rigid body turns the instant it is pushed. Real things can't do that, but stiffer ones come closer. So keep going, and see where it leads.
 
-[![Springs, stiffer springs, Newton's rigid body and the even split, at t = 150](docs/figures/stiffer_to_newton_t150.png)](docs/videos/stiffer_to_newton.mp4)
+[![Springs, stiffer springs, Newton's rigid body and the even split, at t = 150](docs/figures/stiffer_to_newton_t150.png)](https://datslok.github.io/rotation/videos/stiffer_to_newton.mp4)
 
-▶ [Watch the video](docs/videos/stiffer_to_newton.mp4)
+▶ [Watch the video](https://datslok.github.io/rotation/videos/stiffer_to_newton.mp4)
 
 All four get the same push, up on the lower left corner. The first two are simulated. The second has springs 100 times stiffer, and does the same bending, ten times smaller and ten times sooner. Keep making it stiffer, and you get as close as you like to the third: Newton's rigid body, drawn here from its formula.
 

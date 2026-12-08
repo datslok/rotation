@@ -12,9 +12,9 @@ The orange line is the spin τ = Iα gives. The blue one is how fast the rod's f
 
 A quick push is over before the far end has joined in. It even turns the wrong way first, then overshoots. A push that takes 10 bends is another story: the far end is never more than 0.37 % away. The rod still bends while it is pushed, but by now the bend changes so slowly that it hardly adds to the turning.
 
-[![The same push all at once, and spread over 3 bends](../figures/two_pushes_t480.png)](../videos/two_pushes.mp4)
+[![The same push all at once, and spread over 3 bends](../figures/two_pushes_t480.png)](https://datslok.github.io/rotation/videos/two_pushes.mp4)
 
-▶ [Watch the video](../videos/two_pushes.mp4)
+▶ [Watch the video](https://datslok.github.io/rotation/videos/two_pushes.mp4)
 
 The same thing in pictures, with weak dashpots, so the bending shows. Both rods get the same total push. The left one is hit; the right one is pushed gently, and turns almost like a solid stick.
 

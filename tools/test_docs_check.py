@@ -247,6 +247,17 @@ class Repeats(RepoTest):
         root = self.repo({"README.md": f"{eleven} x\n", "docs/architecture/a.md": f"{eleven} y\n"})
         self.assertEqual(docs_check.check_repeats(root), [])
 
+    def test_a_link_both_docs_share_is_no_repeat(self):
+        link = f"[video](https://example.org/{TWELVE.replace(' ', '/')}.mp4)"
+        root = self.repo({"README.md": f"{link}\n", "docs/architecture/a.md": f"{link}\n"})
+        self.assertEqual(docs_check.check_repeats(root), [])
+
+    def test_a_link_in_the_middle_does_not_hide_a_repeat(self):
+        linked = TWELVE.replace("seven", "[seven](a/b.md)")
+        self.assertNotEqual(linked, TWELVE)
+        root = self.repo({"README.md": f"{TWELVE}\n", "docs/architecture/a.md": f"{linked}\n"})
+        self.assertEqual(len(docs_check.check_repeats(root)), 1)
+
     def test_case_punctuation_and_line_breaks_do_not_hide_a_repeat(self):
         shouted = TWELVE.upper().replace(" ", ", ", 3).replace("SEVEN ", "SEVEN\n")
         root = self.repo({"README.md": f"{TWELVE}\n", "docs/architecture/a.md": f"{shouted}\n"})
