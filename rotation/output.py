@@ -1,5 +1,5 @@
-"""What a run leaves behind: CSVs of its numbers, figures and animations, in out/<simulation>/, and the figures the
-README shows also in docs/figures/ (docs/SHOWING.md, "Figures").
+"""What a run leaves behind: CSVs of its numbers, figures and animations, in out/<simulation>/. The figures the README
+shows also go to docs/figures/, and every .mp4 to docs/videos/ (docs/SHOWING.md, "Figures" and "Videos").
 
 Matplotlib draws off screen: the Agg backend is set here, before pyplot is imported, so no window ever opens and
 blocks a run (CLAUDE.md rule 11). Simulations import pyplot from this module, so the order can't go wrong.
@@ -20,6 +20,7 @@ from rotation.vectors import rotate  # noqa: E402
 REPO_ROOT = Path(__file__).resolve().parents[1]
 OUT = REPO_ROOT / "out"
 README_FIGURES = REPO_ROOT / "docs" / "figures"
+VIDEOS = REPO_ROOT / "docs" / "videos"
 
 # 17 significant digits always read back as the same float, and C's printf writes the same with %.17g, so a Caracal
 # run can be compared with a Python one value by value (rule 10).
@@ -100,10 +101,10 @@ def write_csv(path, columns):
     Path(path).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
-def copy_to_readme(path, figures_root):
-    figures = Path(figures_root)
-    figures.mkdir(parents=True, exist_ok=True)
-    (figures / path.name).write_bytes(path.read_bytes())
+def copy_to_readme(path, folder):
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / path.name).write_bytes(path.read_bytes())
 
 
 # Saves a PNG to out/<simulation>/<name>.png, also to docs/figures/ if the README shows it, then closes the figure so
@@ -124,7 +125,7 @@ def animation_writer(ffmpeg_available):
     return "pillow", ".gif"
 
 
-# GitHub plays a .gif in a README, but not an .mp4 kept in the repo. Git keeps every version of it, so it is small:
+# A README on GitHub plays a .gif, but not an .mp4 kept in the repo. Git keeps every version of it, so it is small:
 # 800 pixels wide, 64 colours, and 12.5 frames a second, as a .gif counts its frames' times in hundredths of a second.
 # The last frame holds for a second before it loops. Without ffmpeg the animation is already a .gif, copied as it is.
 README_GIF_WIDTH = 800
@@ -144,17 +145,20 @@ def save_readme_gif(path, figures_root=README_FIGURES):
                    check=True, stdin=subprocess.DEVNULL, timeout=README_GIF_TIMEOUT)
 
 
-# for_readme also makes the README's .gif.
+# for_readme also makes the README's .gif. Every .mp4 is copied to docs/videos/, where the README and the simulations'
+# pages link to it; a .gif made without ffmpeg isn't, as no link names one.
 # progress_callback(frame, n_frames), if given, is called as each frame is written, so a long one can show its bar.
 def save_animation(movie, figure, simulation, name, fps, for_readme=False, progress_callback=None,
                    ffmpeg_available=None, out_root=OUT,
-                   figures_root=README_FIGURES):
+                   figures_root=README_FIGURES, videos_root=VIDEOS):
     if ffmpeg_available is None:
         ffmpeg_available = animation.writers.is_available("ffmpeg")
     writer, suffix = animation_writer(ffmpeg_available)
     path = run_folder(simulation, out_root) / f"{name}{suffix}"
     movie.save(path, writer=writer, fps=fps, progress_callback=progress_callback)
     pyplot.close(figure)
+    if suffix == ".mp4":
+        copy_to_readme(path, videos_root)
     if for_readme:
         save_readme_gif(path, figures_root)
     return path

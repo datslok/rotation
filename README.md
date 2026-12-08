@@ -26,7 +26,7 @@ A 2D body made of particles joined by springs that push or pull only along the l
 | 6 | The wrong force law | Share the push evenly, or let forces point across the bonds, and the turning disappears: its angular momentum is gone |
 | 7 | The least a body must bend | Spinning up faster needs more strain, with a floor set by the sound speed, and a limit where bonds break |
 
-All seven are built. The work order is in [ROADMAP.md](ROADMAP.md), the physics in [docs/THEORY.md](docs/THEORY.md). Every figure draws what the derivation predicts (dashed or dotted) beside what the simulation gave (solid), both labelled, even where they disagree.
+All seven are built. The work order is in [ROADMAP.md](ROADMAP.md), the physics in [docs/THEORY.md](docs/THEORY.md). Every figure draws what the derivation predicts (dashed or dotted) beside what the simulation gave (solid), both labelled, even where they disagree. The pictures with a ▶ under them are from videos: click to watch, pause and step through them. All of them are in [docs/videos/](docs/videos/).
 
 Units throughout: each mass is 1, the springs are 1 long at rest with stiffness k = 1 (where stiffer ones join in, k = 1 is the softest), so one unit of time is √(m/k), the time a mass on a spring takes to swing through one radian of its oscillation.
 
@@ -46,7 +46,9 @@ Then the spring stretches, because something has to hold the masses on their cir
 
 Now a body with something in the middle: 240 particles, 40 along and 6 across, pushed on one corner.
 
-![The wave crossing the rod](docs/figures/rod_wave_magnified.gif)
+[![The wave crossing the rod](docs/figures/rod_wave_magnified.gif)](docs/videos/rod_wave_magnified.mp4)
+
+▶ [Watch it larger, as a video](docs/videos/rod_wave_magnified.mp4)
 
 Red springs are stretched, blue ones squeezed, and the motion is drawn 100 times larger than it is. The far end lies still until the wave gets there. The first faint signal comes at the speed of sound; the turning comes with the slower bend, behind it.
 
@@ -78,7 +80,11 @@ The spin follows J·d / I at both ends of the rod, a straight line through zero:
 
 The slide is equally fast every time. A push at the end doesn't spend any of it on turning; it just leaves less for heat.
 
-**The full story:** [docs/simulations/WHERE_YOU_PUSH.md](docs/simulations/WHERE_YOU_PUSH.md), with the three rods side by side.
+[![The nearer the centre the push lands, the less the rod turns](docs/figures/three_places_t150.png)](docs/videos/three_places.mp4)
+
+▶ [Watch the video](docs/videos/three_places.mp4)
+
+**The full story:** [docs/simulations/WHERE_YOU_PUSH.md](docs/simulations/WHERE_YOU_PUSH.md), with where the energy for the turning comes from.
 
 ## Simulation 5: slow and fast forces
 
@@ -90,13 +96,19 @@ Push a door gently and it swings; hit it with a hammer and it shudders first. Th
 
 But lasting long isn't enough. A smooth push given 10 times more slowly is followed 100 times better; one switched on and off only 10 times better, because it still starts with a jolt. What the rule needs is a force that *changes* slowly.
 
+[![The same push all at once, and spread over 3 bends](docs/figures/two_pushes_t480.png)](docs/videos/two_pushes.mp4)
+
+▶ [Watch the video](docs/videos/two_pushes.mp4)
+
 **The full story:** [docs/simulations/SLOW_AND_FAST.md](docs/simulations/SLOW_AND_FAST.md), with both kinds of push, and why nobody notices.
 
 ## Simulation 6: the wrong force law
 
 What lets a thing turn? Here is the real rod beside one with a single thing changed: an invented damper on every bond, whose forces point sideways, across the bond.
 
-![Two rods after the same push: only the one with real forces is still turning](docs/figures/giving_up_t1100.png)
+[![Two rods after the same push: only the one with real forces is still turning](docs/figures/giving_up_t1100.png)](docs/videos/giving_up.mp4)
+
+▶ [Watch the video](docs/videos/giving_up.mp4)
 
 Same push, same springs, nothing instant. The real rod keeps turning. The other one starts to, and then gives up, with nobody touching it. It still slides just as fast, but its angular momentum has vanished.
 
@@ -108,7 +120,9 @@ So what lets a body turn is the direction of the forces inside it, not their spe
 
 You spin up a merry-go-round by its edge, and its middle comes along. The material in between has to drag it along, and it can only do that by bending. How little bending can you get away with?
 
-![A suddenly pushed wheel beside a gently pushed one](docs/figures/two_wheels_t0.5.png)
+[![A suddenly pushed wheel beside a gently pushed one](docs/figures/two_wheels_t0.5.png)](docs/videos/two_wheels.mp4)
+
+▶ [Watch the video](docs/videos/two_wheels.mp4)
 
 The left wheel was pushed suddenly. Its rim is turning already, and its spokes, straight a moment ago, show that the middle still knows nothing of it.
 
@@ -116,7 +130,9 @@ The left wheel was pushed suddenly. Its rim is turning already, and its spokes, 
 
 Each ring of the wheel drags along everything inside it, so the rim bends most: by αr² / 8v² at distance r, where α is how quickly the spin grows and v the speed of the sideways wave. A gentle push needs just that much. A sudden one bends the wheel more.
 
-![A whole wheel beside a cracked one](docs/figures/breaking_t4.0.png)
+[![A whole wheel beside a cracked one](docs/figures/breaking_t4.0.png)](docs/videos/breaking.mp4)
+
+▶ [Watch the video](docs/videos/breaking.mp4)
 
 And if springs snap when stretched too far, every wheel has a fastest spin-up. The right wheel is held at the push that snapped its first spring, and it tears itself apart. The left one gets 10 % less, and the bending doesn't break it.
 
@@ -126,7 +142,9 @@ And if springs snap when stretched too far, every wheel has a fastest spin-up. T
 
 Push the last wagon of a long train. The front wagon can't move before the news reaches it, at the speed of sound. But the train's centre of mass starts moving at once, as Newton's second law says it must. So the train has to get shorter.
 
-![Newton's rigid train above a train of springs, squeezed, their centres level](docs/figures/train_t0.9.png)
+[![Newton's rigid train above a train of springs, squeezed, their centres level](docs/figures/train_t0.9.png)](docs/videos/train.mp4)
+
+▶ [Watch the video](docs/videos/train.mp4)
 
 For a steady push, some spring must be squeezed by at least aℓ / v²: a is the train's acceleration, ℓ its length and v the speed of sound. The average spring lands on that line, to 0.3 % for trains of 40 particles or more.
 
@@ -138,7 +156,9 @@ Let the news outrun the sound, through strong dashpots, and the squeeze drops to
 
 Newton's rigid body turns the instant it is pushed. Is that because the push reaches every part at once? No: a push can reach every part at once and turn nothing. What matters is how it is shared.
 
-![Springs, stiffer springs, Newton's rigid body and the even split, at t = 150](docs/figures/stiffer_to_newton_t150.png)
+[![Springs, stiffer springs, Newton's rigid body and the even split, at t = 150](docs/figures/stiffer_to_newton_t150.png)](docs/videos/stiffer_to_newton.mp4)
+
+▶ [Watch the video](docs/videos/stiffer_to_newton.mp4)
 
 The same push, up on the lower left corner, on four bodies. The first two are simulated rods, the second with springs 100 times stiffer: it does the same bending, ten times smaller and ten times sooner. The third is where they are heading, Newton's rigid body, drawn from its formula. All three have the push's angular momentum, J·d, because springs pull only along the line between two particles, and that can't change it, however stiff they are.
 
@@ -146,7 +166,7 @@ The fourth follows an invented law: every particle gets an equal share of the pu
 
 Our universe adds a speed limit, so nothing in it is exactly rigid. Real things turn by deforming a little, and the rigid body is what that looks like when the deformation is too small and too quick to notice. The whole argument, step by step: [docs/LIMIT.md](docs/LIMIT.md).
 
-Made by `sims/06_stiffer_to_newton.py`, which also makes the animation, in about a minute and a half. The motion is drawn 100 times larger, and time is in units of √(m/k) of the softer rod.
+Made by `sims/06_stiffer_to_newton.py`, in about a minute and a half. The motion is drawn 100 times larger, and time is in units of √(m/k) of the softer rod.
 
 ## Derived and measured
 

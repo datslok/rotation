@@ -12,6 +12,14 @@ When each roadmap item was built, why, what was measured, and what was tried and
 - Found: relativity's rigid solid is elastic, its longitudinal sound at c (Natário 2019); linearised, relativistic elasticity is Navier–Cauchy (its Eq. 76), so our lattice with v_L = c is the most rigid body relativity allows, to first order. A rigid body refusing to turn can't be simulated: Herglotz–Noether says no such motion exists.
 - Dropped: particles with light-delayed springs, which lose energy without a field (Clark, Franklin & Mann 2012); a full nonlinear relativistic solver, a research code, not seconds-cheap.
 
+## Phase 7: The write-up
+
+### `videos` (Dec 8 2026)
+
+- All 11 animations, 20 MB, in `docs/videos/`, so they can be watched without running anything; the README's stills link to them. `save_animation` copies each `.mp4` there, so a rerun refreshes it.
+- Copied from `out/`, nothing rerun; a frame of each looked at first. Simulations 4 and 5 got their stills in the README, which had shown only their graphs.
+- Tests: two extended. Plants caught: the video never copied, the fallback `.gif` copied too.
+
 ## Phase 6: The least a body must bend to start turning
 
 ### `docs-review-phase6` (Dec 8 2026)

@@ -4,7 +4,9 @@ Push the last wagon of a long train. The wagon at the front can't move yet, as t
 
 The centre has moved and the front hasn't. There is only one way to do both: the train gets shorter. This simulation measures how much shorter it has to get, on a row of particles joined by springs. Time is in units of √(m/k), lengths in spacings between the particles.
 
-![Newton's rigid train above a train of springs, squeezed behind the point the sound has reached; their centres are level](../figures/train_t0.9.png)
+[![Newton's rigid train above a train of springs, squeezed behind the point the sound has reached; their centres are level](../figures/train_t0.9.png)](../videos/train.mp4)
+
+▶ [Watch the video](../videos/train.mp4)
 
 Both trains get the same steady push from behind. The upper one is Newton's rigid train, where every wagon knows at once. In the lower one the news travels at the speed of sound, and the dotted line shows how far it has got. The orange lines, the two centres of mass, stay level the whole way. One train glides there, the other bunches up to get there, and the centre doesn't care.
 
@@ -78,6 +80,6 @@ The train goes in a straight line because there the argument is strict. For a tu
 - **The first two figures** have no dashpots, so the news keeps to the speed of sound, all but a faint whisper: the far end has moved 1 to 5 % of X when the sound arrives. Rows of 10 to 160 particles, and 40 for the four pushes.
 - **The dashpot figure** uses 10 particles, so that strong dashpots reach the far end early, and time steps 25 times shorter, which strong dashpots need.
 - **The numbers** are in `out/07_train/`. In every measured run the centre moved as Newton says, to 2 parts in a million.
-- **The animation** is `out/07_train/train.mp4`, 30 wagons, the motion drawn 860 000 times larger. Each dashpot in it stays off until its spring is strained by half of aℓ / v². That threshold was picked by eye, so no number here comes from the animation.
+- **The [video](../videos/train.mp4)** has 30 wagons, the motion drawn 860 000 times larger. Each dashpot in it stays off until its spring is strained by half of aℓ / v². That threshold was picked by eye, so no number here comes from the animation.
 
 The derivation, and what runs ahead of the sound: [MINIMUM_STRAIN.md](../research/MINIMUM_STRAIN.md), "Route A made sharp".

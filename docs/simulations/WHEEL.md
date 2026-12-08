@@ -4,7 +4,9 @@ Put your hands on the edge of a merry-go-round and push. Your hands only touch t
 
 So how little bending can you get away with? This simulation measures it, on a wheel made of 931 particles, pushed evenly all round its rim. Time is in units of √(m/k), lengths in lattice spacings.
 
-![Two wheels half a crossing after the push began: one has a turning rim and a middle still at rest](../figures/two_wheels_t0.5.png)
+[![Two wheels half a crossing after the push began: one has a turning rim and a middle still at rest](../figures/two_wheels_t0.5.png)](../videos/two_wheels.mp4)
+
+▶ [Watch the video](../videos/two_wheels.mp4)
 
 The orange spokes start out straight. On the left, the push came suddenly: the rim is already turning, and the middle hasn't heard about it yet. The news travels inwards as a shear wave, the sideways kind, and needs 26 units of time to get from the rim to the centre. Call that one *crossing*.
 
@@ -42,7 +44,9 @@ The dotted line is each wheel's own exact solution, worked out without any time 
 
 Real materials only bear so much bending. So let a spring snap for good once it is stretched by more than 0.1 %, and push the rim harder and harder until one does.
 
-![Two wheels after 4 crossings: the one pushed 10 % less hard is whole, the other has cracks running inwards](../figures/breaking_t4.0.png)
+[![Two wheels after 4 crossings: the one pushed 10 % less hard is whole, the other has cracks running inwards](../figures/breaking_t4.0.png)](../videos/breaking.mp4)
+
+▶ [Watch the video](../videos/breaking.mp4)
 
 The right wheel is held at exactly the push that snapped its first spring. That one snap is enough to doom it. The neighbours have to carry what the lost spring carried, so they snap too, and cracks run inwards until the rim is in shreds around a mostly whole core. The left wheel gets 10 % less push, and the bending doesn't break it.
 
@@ -76,7 +80,7 @@ There is a loophole. Push every particle, not only the rim, each in proportion t
 - **The push** is the same force on every rim particle, always along the rim. It grows smoothly to full strength and then stays. It is tiny, α = 1e-10, so that the stretch a wheel gets from spinning stays out of the numbers.
 - **The figures:** weak dashpots, c = 0.5, and none for the orange line. Each run is followed for 3 crossings after the push has reached full strength. The numbers are in `out/07_wheel_strain/`.
 - **How bent** a particle's surroundings are is the shear strain its own springs give. The last two figures take the single most stretched spring.
-- **The animation** is `out/07_wheel_strain/two_wheels.mp4`, the motion drawn 30 million times larger. Its dashpots switch on once their spring is strained by 5 % of ⅓ αR², a threshold picked by eye, so nothing is measured from it.
-- **The breaking wheel** is `out/07_breaking/breaking.mp4`, with weak dashpots. The wheels really turn by only about 7 degrees, as 0.1 % is so little stretch, so the turn is drawn 20 times larger; cracks and gaps are true. Only the first snap is a measurement. The rest is for watching: the cracks follow the lattice's rows, their number changes by a few per cent with the time step, and loose pieces can drift through each other. Through all of it the wheel has exactly the angular momentum the push gave.
+- **The [first video](../videos/two_wheels.mp4):** the motion is drawn 30 million times larger. Its dashpots switch on once their spring is strained by 5 % of ⅓ αR², a threshold picked by eye, so nothing is measured from it.
+- **The [breaking wheel](../videos/breaking.mp4)** has weak dashpots. The wheels really turn by only about 7 degrees, as 0.1 % is so little stretch, so the turn is drawn 20 times larger; cracks and gaps are true. Only the first snap is a measurement. The rest is for watching: the cracks follow the lattice's rows, their number changes by a few per cent with the time step, and loose pieces can drift through each other. Through all of it the wheel has exactly the angular momentum the push gave.
 
 Why a push through the surface must bend a body, derived three ways: [MINIMUM_STRAIN.md](../research/MINIMUM_STRAIN.md).

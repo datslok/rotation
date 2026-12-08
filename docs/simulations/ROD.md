@@ -4,7 +4,9 @@ One unit of time is √(m/k) ([README](../../README.md)).
 
 A body with something in the middle: 240 particles in a long thin lattice, 40 along and 6 across, each joined to its neighbours by springs. Push one corner, and the far end can only find out through the springs in between.
 
-![A bending wave crosses the rod, the far end whips, and the rod starts to turn](../figures/rod_wave_magnified.gif)
+[![A bending wave crosses the rod, the far end whips, and the rod starts to turn](../figures/rod_wave_magnified.gif)](../videos/rod_wave_magnified.mp4)
+
+▶ [Watch it larger, as a video](../videos/rod_wave_magnified.mp4)
 
 The push goes up on the lower left corner. Red springs are stretched, blue ones squeezed. The near end bends first, while the far end lies still; then the bend arrives, the far end whips about, and the rod begins to turn. The motion is drawn 100 times larger than it is, because at its true size the rod hardly seems to move.
 
@@ -13,6 +15,8 @@ Time is counted in *sound crossings*: one is the time the fastest sound in the r
 ## The turning comes later than the sound
 
 The push sends out two waves. A faint one, stretching and squeezing, runs ahead at about the speed of sound. The big one is a bend, and it is slower.
+
+▶ [Watch the two waves, drawn apart](../videos/stretching_and_bending.mp4)
 
 The faint one gets to the far end on time. The far corner has moved 1 % as far as a rigid rod's would in one crossing after 0.99 crossings, where the speed of sound predicts 1. How sharp that moment is depends on how small a movement counts: a ten-thousandth of a percent is there at 0.80, and 10 % only at 1.27.
 
@@ -44,6 +48,6 @@ Only 1.6 % of the push's energy ends up as sliding and turning. The other 98.4 %
 
 All with J = 0.01 and k = 1, stepped every 0.05 units of time; one sound crossing is 37.2 of them.
 
-- **The animation:** `sims/02_rod.py`, dashpots c = 0.5, about a minute and a half. It also makes one of a push 100 times harder, at its true size.
+- **The animation:** `sims/02_rod.py`, dashpots c = 0.5, about a minute and a half. It also makes one of [a push 100 times harder, at its true size](../videos/rod_wave_true_scale.mp4).
 - **The two waves and the arrival:** `sims/02_rod_waves.py` draws stretching and bending apart; `sims/02_rod_arrival.py` times the far corner (no dashpots) and the far half's share (c = 0.5).
 - **The settling:** `sims/02_rod_settling.py`, c = 50, about 10 seconds. The far end is the last 5 columns, and its spin is the turn that fits their motion best.

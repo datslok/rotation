@@ -113,6 +113,7 @@ class TheFiguresAndAnimations(unittest.TestCase):
         self.folder = tempfile.TemporaryDirectory()
         self.out = Path(self.folder.name) / "out"
         self.figures = Path(self.folder.name) / "figures"
+        self.videos = Path(self.folder.name) / "videos"
 
     def tearDown(self):
         self.folder.cleanup()
@@ -148,23 +149,28 @@ class TheFiguresAndAnimations(unittest.TestCase):
             self.skipTest("ffmpeg is not installed here")
         movie, figure = tiny_animation()
         path = output.save_animation(movie, figure, "02_rod", "strain", fps=3, out_root=self.out,
-                                     figures_root=self.figures)
+                                     figures_root=self.figures, videos_root=self.videos)
         self.assertEqual(path, self.out / "02_rod" / "strain.mp4")
         self.assertEqual(path.read_bytes()[4:8], b"ftyp")
+        # The same video goes to docs/videos/, where the README's links point.
+        self.assertEqual((self.videos / "strain.mp4").read_bytes(), path.read_bytes())
 
     def test_an_animation_falls_back_to_a_gif_without_ffmpeg(self):
         movie, figure = tiny_animation()
         path = output.save_animation(movie, figure, "02_rod", "strain", fps=3, ffmpeg_available=False,
-                                     out_root=self.out, figures_root=self.figures)
+                                     out_root=self.out, figures_root=self.figures, videos_root=self.videos)
         self.assertEqual(path, self.out / "02_rod" / "strain.gif")
         self.assertEqual(path.read_bytes()[:6], b"GIF89a")
+        # The links name an .mp4, so a .gif there would only be a big file nobody opens.
+        self.assertFalse(self.videos.exists())
 
     # GitHub plays a .gif in a README but not an .mp4, so docs/figures/ gets one, small enough for git.
     def test_a_readme_animation_is_a_small_gif_that_loops(self):
         for ffmpeg_available in (output.animation.writers.is_available("ffmpeg"), False):
             movie, figure = tiny_animation()
             output.save_animation(movie, figure, "02_rod", "strain", fps=3, for_readme=True,
-                                  ffmpeg_available=ffmpeg_available, out_root=self.out, figures_root=self.figures)
+                                  ffmpeg_available=ffmpeg_available, out_root=self.out, figures_root=self.figures,
+                                  videos_root=self.videos)
             self.assertEqual([path.name for path in self.figures.iterdir()], ["strain.gif"])
             gif = (self.figures / "strain.gif").read_bytes()
             self.assertEqual(gif[:6], b"GIF89a")

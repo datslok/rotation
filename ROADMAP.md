@@ -117,6 +117,7 @@ Milestone ✔: the peak strain against αR² / v_s², measured against both pred
 
 Milestone: the README tells the whole story, figure by figure, in the user's voice.
 
+- [x] The videos in the repo, each linked from its still: `videos` ([SHOWING](docs/SHOWING.md))
 - [ ] README: the claim, the derivation in short, each figure, the derived-and-measured table
 - [ ] Docs review closes the project's Python part
 
