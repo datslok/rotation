@@ -10,6 +10,8 @@ Invent a law: push one corner of the rod, and every particle gets an equal share
 
 `sims/06_wrong_force.py` draws this beside the real rod and Newton's rigid body, as three universes given the same push.
 
+▶ [Watch the three universes](../videos/three_universes.mp4)
+
 But that law breaks two rules at once. It ignores the direction between particles, and it is instant. So which of the two stops the turning?
 
 ## Second try: change only the direction
@@ -18,7 +20,9 @@ Think of two people holding the ends of a rope and circling each other. The rope
 
 That is the second invented law. Take the real rod, with all its springs and dashpots, and give every bond one more damper: one that brakes *sideways* motion between its two particles. Nothing is instant now. The dampers only act between neighbours, just as the dashpots do, and their two forces are still equal and opposite. They just point across the bond instead of along it.
 
-![The real rod has turned a long way; the other one has stopped turning](../figures/giving_up_t1100.png)
+[![The real rod has turned a long way; the other one has stopped turning](../figures/giving_up_t1100.png)](../videos/giving_up.mp4)
+
+▶ [Watch the video](../videos/giving_up.mp4)
 
 Both rods got the same push on the lower left corner. The real one bends, turns and keeps turning. The other one starts to turn, and then gives up. It still slides as fast as the first: its momentum is all there.
 
@@ -38,6 +42,6 @@ It does. Rub two balls against each other and the friction points across the lin
 
 ## How it was made
 
-`sims/06_sideways.py`, just under two minutes: J = 0.01, ordinary dashpots c = 0.5, sideways dampers of strength 0.2, the motion drawn 100 times larger. The strength was picked so that the rod can be seen to start turning before it stops; a stronger one stops it sooner. The animation is `out/06_sideways/giving_up.mp4`, the numbers are in `sideways.csv` beside it.
+`sims/06_sideways.py`, just under two minutes: J = 0.01, ordinary dashpots c = 0.5, sideways dampers of strength 0.2, the motion drawn 100 times larger. The strength was picked so that the rod can be seen to start turning before it stops; a stronger one stops it sooner. The numbers are in `out/06_sideways/sideways.csv`.
 
 Why Newton's rigid body keeps its angular momentum, and whether that is assumed or explained: [LIMIT.md](../LIMIT.md).

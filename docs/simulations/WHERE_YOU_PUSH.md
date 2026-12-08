@@ -16,7 +16,9 @@ What is left is the last trace of the bending, which turns the two ends opposite
 
 ## Through the centre
 
-![Three rods, pushed at the end, halfway out and through the centre](../figures/three_places_t150.png)
+[![Three rods, pushed at the end, halfway out and through the centre](../figures/three_places_t150.png)](../videos/three_places.mp4)
+
+▶ [Watch the video](../videos/three_places.mp4)
 
 The rod pushed through its centre gets just as hard a push as the others. It bends like a bow, as its middle leaves before its ends have heard about it. But the bend is the same on both sides, the two ends' turning cancels, and the rod slides off without turning.
 
@@ -33,4 +35,4 @@ Then where does the energy for the turning come from? From what would have becom
 `sims/04_where_you_push.py`, about a minute and a half. J = 0.01 and k = 1 throughout, stepped every 0.05 units of time.
 
 - **The figure:** dashpots c = 50, each run until it has settled, at t = 864 to 1032. The numbers are in `out/04_where_you_push/where_you_push.csv`.
-- **The animation:** dashpots c = 0.5, so the bending shows, with the motion drawn 100 times larger. It is in `out/04_where_you_push/`.
+- **The animation:** dashpots c = 0.5, so the bending shows, with the motion drawn 100 times larger.

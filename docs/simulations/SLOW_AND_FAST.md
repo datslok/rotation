@@ -12,7 +12,9 @@ The orange line is the spin τ = Iα gives. The blue one is how fast the rod's f
 
 A quick push is over before the far end has joined in. It even turns the wrong way first, then overshoots. A push that takes 10 bends is another story: the far end is never more than 0.37 % away. The rod still bends while it is pushed, but by now the bend changes so slowly that it hardly adds to the turning.
 
-![The same push all at once, and spread over 3 bends](../figures/two_pushes_t480.png)
+[![The same push all at once, and spread over 3 bends](../figures/two_pushes_t480.png)](../videos/two_pushes.mp4)
+
+▶ [Watch the video](../videos/two_pushes.mp4)
 
 The same thing in pictures, with weak dashpots, so the bending shows. Both rods get the same total push. The left one is hit; the right one is pushed gently, and turns almost like a solid stick.
 
@@ -43,4 +45,4 @@ One equation holds at every moment, however hard the push: the torque is exactly
 - **The figures:** dashpots c = 50, pushes of 0.1 to 10 bends, each followed for one bend more. The far end and its spin are measured as in [simulation 2](ROD.md). The numbers are in `out/05_slow_and_fast/`.
 - **The predictions** come from the rod's modes, its natural ways of wobbling, with no time steps. Beyond 10 bends the lines are prediction only, as those runs would take too long.
 - **What τ = Iα gives** is the torque added up so far, over I. The torque is taken where the corner is at each moment: on the longest push the rod turns by about half a degree while it is being pushed, enough to blur an error this small.
-- **The animation:** dashpots c = 0.5, the slow push lasting 3 bends, the motion drawn 100 times larger. It is `out/05_slow_and_fast/two_pushes.mp4`.
+- **The animation:** dashpots c = 0.5, the slow push lasting 3 bends, the motion drawn 100 times larger.

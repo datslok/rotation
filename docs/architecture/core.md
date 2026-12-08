@@ -93,13 +93,13 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 
 ## The output
 
-`rotation/output.py` is what a run leaves behind, in `out/<simulation>/` (git-ignored); the figures the README shows also go to docs/figures/, made by the first run that saves one ([SHOWING.md](../SHOWING.md), "Figures").
+`rotation/output.py` is what a run leaves behind, in `out/<simulation>/` (git-ignored); the figures the README shows also go to docs/figures/, and every `.mp4` to `docs/videos/` ([SHOWING.md](../SHOWING.md), "Figures" and "Videos").
 
 - **Off screen:** the module sets matplotlib's `Agg` backend before importing pyplot, and simulations take pyplot from it (`from rotation.output import pyplot`), so no window opens and blocks a run.
 - **`write_csv(path, columns)`:** columns as (name, unit, values); the header reads `t [sqrt(m/k)]`. Numbers in `%.17g`, which always read back as the same float and which C's printf writes the same way, so a Caracal run compares value by value. LF endings everywhere, so the same numbers give the same bytes. Columns of different lengths are refused.
 - **`run_folder(simulation)`:** makes `out/<simulation>/`.
 - **`save_figure(figure, simulation, name, for_readme=False)`:** a PNG in the run folder, copied to docs/figures/ when `for_readme`; the figure is closed after, so a long run doesn't pile them up.
-- **`save_animation(movie, figure, simulation, name, fps, for_readme=False)`:** `.mp4` through ffmpeg when matplotlib finds it on `PATH`, else `.gif` through Pillow (`animation_writer` makes the choice, so a test can take the fallback). With `for_readme`, `save_readme_gif` also puts a small looping `.gif` in docs/figures/.
+- **`save_animation(movie, figure, simulation, name, fps, for_readme=False)`:** `.mp4` through ffmpeg when matplotlib finds it on `PATH`, else `.gif` through Pillow (`animation_writer` makes the choice, so a test can take the fallback). An `.mp4` is also copied to `docs/videos/`; a fallback `.gif` isn't, as the links name an `.mp4`. With `for_readme`, `save_readme_gif` also puts a small looping `.gif` in docs/figures/.
 - **The figures' look, in one place:** `SERIES`, the first colours of a validated colour-blind-safe palette in its fixed order (a series keeps its slot in every figure), grey text and grid, and the styles for measured (solid) and predicted (dashed) lines. `new_figure()` gives one plot with quiet axes; `add_settings_note(figure, text)` puts the run's settings in grey under it, as the figure's own x label so the layout makes room.
 - **Strain colours:** `strain_colormap()`, squeezed blue, unstrained grey, stretched red, the palette's diverging pair.
 - **`magnified_positions(rest, positions, masses, factor)`:** where to draw a body whose motion is too small to see. The best-fit slide (`measure.best_fit_turn`) is magnified as a slide and the turn as a turn, so a rod doesn't look stretched by its own rotation; the deformation left over is magnified in the body's own frame. A factor of 1 draws the body where it is.
