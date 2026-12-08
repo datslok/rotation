@@ -11,6 +11,8 @@ Research for phase 8 (`ROADMAP.md`, branch `relativity-research`), started early
 - **Particles with relativistic springs between them are not an honest shortcut.** A force delayed by the light travel time between two particles breaks energy conservation: "The pair of particles by themselves no longer constitute an isolated system" (Clark, Franklin & Mann 2012). It needs a field to carry the energy. And a chain of instant forces between neighbours has a sound speed a√(k/m) that nothing caps at c *(Claude's reading)*.
 - **A full relativistic elastic solver exists but is not seconds-cheap.** Gundlach, Hawke & Erickson recast relativistic elasticity as conservation laws for numerical relativity; Jadoo's thesis models elastic bodies in general relativity. Both are research codes on large, nonlinear systems (not read beyond search snippets).
 
+**Since then, simulation 7 has shown that αR² / 2v_L² is not a floor for a wheel pushed gently** ([MINIMUM_STRAIN.md](MINIMUM_STRAIN.md), "What it means for simulation 7"). What a gentle push round the rim needs is αR² / 8v_T². For our lattice with v_L = c, so v_T² = c² / 3, that is ⅜ αR² / c², a little below the ½ used on this page *(derived here, for a smooth disc)*. The wall is still there; its height depends on the body and the push. Along a line the causal bound is strict: aℓ / c² for a steady push.
+
 ## The sources
 
 - **Natário, "Rigid elastic solids in relativity",** [arXiv:1912.08221](https://arxiv.org/abs/1912.08221) (2019, revised 2020; the arXiv page gives DOI 10.1088/1361-6382/abbd10, *Class. Quantum Grav.*, journal not opened). Read on ar5iv through a reader agent, equations to be checked against the PDF before quoting in print.

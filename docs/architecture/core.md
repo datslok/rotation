@@ -93,7 +93,7 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 
 ## The output
 
-`rotation/output.py` is what a run leaves behind, in `out/<simulation>/` (git-ignored); the figures the README shows also go to docs/figures/, and every `.mp4` to `docs/videos/` ([SHOWING.md](../SHOWING.md), "Figures" and "Videos").
+`rotation/output.py` is what a run leaves behind, in `out/<simulation>/` (git-ignored); the figures the README and the simulations' pages show also go to docs/figures/, and every `.mp4` to `docs/videos/` ([SHOWING.md](../SHOWING.md), "Figures" and "Videos").
 
 - **Off screen:** the module sets matplotlib's `Agg` backend before importing pyplot, and simulations take pyplot from it (`from rotation.output import pyplot`), so no window opens and blocks a run.
 - **`write_csv(path, columns)`:** columns as (name, unit, values); the header reads `t [sqrt(m/k)]`. Numbers in `%.17g`, which always read back as the same float and which C's printf writes the same way, so a Caracal run compares value by value. LF endings everywhere, so the same numbers give the same bytes. Columns of different lengths are refused.

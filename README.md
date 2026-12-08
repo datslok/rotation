@@ -146,7 +146,7 @@ The middle of the train has to move, and the front can't. So the train gets shor
 
 The orange lines are the two centres of mass, and they move together. In Newton's rigid train, above, every wagon knows at once. The train of springs has to bunch up to keep pace.
 
-This argument never asks what the train is made of. All it needs is that news takes time. The simulation confirms that from the other side: let the news run ahead of the sound, through very strong dashpots, and the train gets away with a sixth of the squeeze. **It is the speed limit that forces things to give.**
+This argument never asks what the train is made of. All it needs is that news takes time. The simulation confirms that from the other side: let the news run ahead of the sound, through very strong dashpots, and the train gets away with a sixth of what was the least possible squeeze. **It is the speed limit that forces things to give.**
 
 **The full story:** [docs/simulations/TRAIN.md](docs/simulations/TRAIN.md), with how much a train must give at the very least, and what the speed of light has to say about it.
 
