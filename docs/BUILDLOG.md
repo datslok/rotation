@@ -14,6 +14,12 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 7: The write-up
 
+### `honest-limits` (Dec 8 2026)
+
+- From a review the user passed on: the train's page now names the rigid rod's c² / ℓ, the Rindler horizon and Medina (2006), so nobody takes aℓ / c² itself for new.
+- Not taken over: that our bound is "the linear version" of the rod's limit. That one caps the acceleration of a rod with no strain, every part pushed; ours is a least strain at any acceleration, pushed from one end.
+- `docs/MEASURED.md` opens with where theory and simulation differ by about 1 % or more. The review named two, the dumbbell and the train's worst spring; the largest are the small wheel's, −33 % and +52 %.
+
 ### `readme-hook` (Dec 8 2026)
 
 - The user's idea: the README opens on the big question, why things can turn and keep turning, before the stick. The closing questions and "my attempt" are the user's too, and so is the new title, "The origin of rotation" (was "Rotation from deformation").
