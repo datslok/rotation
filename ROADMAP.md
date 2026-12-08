@@ -124,6 +124,7 @@ Milestone ✔: the README tells the whole story, figure by figure, in the user's
 - [x] The repo public (the user's switch), Pages turned on from `docs/`, every video link tried: `repo-public`
 - [x] Docs review closes the phase and the Python part (`docs-review` skill): `docs-review-phase7`
 - [x] README opens on the question behind it all, why things can turn: `readme-hook`
+- [x] The train's known relatives named; where theory and simulation differ, listed first: `honest-limits`
 
 ## Phase 8: The relativistic limit (stretch, only with the user's go)
 

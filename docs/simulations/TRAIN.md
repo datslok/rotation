@@ -68,7 +68,14 @@ Take a rod one metre long and push one end so that it accelerates at 10 m/s², a
 | the speed of sound in diamond, about 18 km/s | 3 parts in 100 million |
 | the speed of light | 1 part in 10 million billion |
 
-The second row holds for any material whatsoever, however stiff, as long as its mass is spread evenly, and to leading order for slow motion. It is derived, not simulated, and a bound of this form was not found in the sources checked. It is absurdly small, but it isn't zero, and that is the point: nothing in our universe can be pushed from one end without giving a little.
+The second row holds for any material whatsoever, however stiff, as long as its mass is spread evenly, and to leading order for slow motion. It is derived, not simulated. It is absurdly small, but it isn't zero, and that is the point: nothing in our universe can be pushed from one end without giving a little.
+
+**The number itself is well known.** With light, the squeeze is at least aℓ / c², and relativity has met aℓ / c² before:
+
+- **The perfectly rigid rod.** It can speed up along its own length only while its front accelerates by less than c² / ℓ, which says that aℓ / c² is below 1. At that limit its rear end reaches the *Rindler horizon*, a distance c² / a behind the front, where it would need an infinite acceleration to keep up.
+- **Medina (2006)** used the same crossing time as we do: a body stays nearly rigid only if its speed hardly changes while the news crosses it. That too gives an acceleration well below c² / ℓ, but no squeeze.
+
+The rod's limit answers another question, though. It is a ceiling on the acceleration, and below it the rod isn't squeezed at all, because every part of it is pushed along in just the right way from the start. Our train is pushed from one end only, and its front has to wait for the news. That gives a floor under the squeeze, at any acceleration. A floor of this form was not found in the sources checked, but the argument is so short that it may well be in a book we haven't read ([PRIOR_WORK.md](../research/PRIOR_WORK.md), "The straight-line twin").
 
 The train goes in a straight line because there the argument is strict. For a turning body the same idea holds only on average, and how little a wheel can bend is [a story of its own](WHEEL.md).
 

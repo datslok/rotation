@@ -2,6 +2,22 @@
 
 What the derivation predicts, and what the simulations gave, side by side, even where they disagree.
 
+## Where they differ
+
+Every prediction that was off by about 1 % or more, and why. The rest agree more closely, and all of them are in [the full table](#each-prediction-and-its-result).
+
+| Sim | What was predicted | Off by | Why |
+|---|---|---|---|
+| 1 | The dumbbell's final spin, J·d / I | −1 % | The spinning spring stretches, so I grows. With the stretch counted, they agree to 3 parts in a million |
+| 2 | When the push's first signal reaches the rod's far end | −20 % to +27 % | The signal has no sharp edge, so it depends on how small a movement counts. At 1 % of a rigid rod's motion it is −0.8 % |
+| 6 | How fast sideways dampers eat the angular momentum | up to 5.4 % of the push's | The estimate takes the rod to turn as one, and just after the push it is still bending |
+| 7 | How much a gently pushed wheel must bend, and how that grows with size | −33 % (radius 5), +5 % (radius 16); power 2.38, not 2 | The formula is for a smooth disc, and the wheel is made of particles. Each wheel's own exact solution agrees to 0.12 % |
+| 7 | The spin-up that snaps a wheel's first spring | +52 % (radius 5), −5 % (radius 16) | The same. Each wheel's own exact solution agrees to 1.3 % |
+| 7 | The train's average squeeze, 10 particles | +3 % | A short row; within 0.3 % from 40 particles up |
+| 7 | The train's most squeezed spring | +27 % to +35 % | A row of particles can't carry a sharp front, so it rings behind it |
+
+One more looks like a disagreement and isn't. With very strong dashpots, the train is squeezed by only 16 % of the "least possible" amount. That minimum assumes that no news outruns the sound, and those dashpots were put in to break exactly that.
+
 ## The seven simulations
 
 Each builds on the one before. The physics they test is in [THEORY.md](THEORY.md).
