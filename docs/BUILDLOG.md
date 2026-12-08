@@ -14,6 +14,10 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 7: The write-up
 
+### `repo-public` (Dec 8 2026)
+
+- The user made the repo public; Pages serves `docs/` from `main`. All 11 video links answer as `video/mp4`, each the same size as the file here.
+
 ### `pages-videos` (Dec 8 2026)
 
 - The user clicked a video on GitHub and got "View raw", no player: GitHub doesn't play an `.mp4` kept in a repo, and sends the raw file as `application/octet-stream`, a download. A file on GitHub Pages came as `video/mp4`. So the links now go through Pages.
