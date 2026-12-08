@@ -76,7 +76,7 @@ F = ma holds and momentum is kept, yet the pair spins itself up, faster and fast
 - **Space has no preferred direction,** so turning a whole body changes nothing about its energy.
 - **The force comes from an energy,** as a spring's comes from its length. Turning the body changes no lengths, so it costs no energy, so the springs have no torque to give.
 
-The symmetry isn't enough alone: the sideways pair looks the same from every direction too. What it lacks is an energy. Each turn would hand out more work for free, so it would be a free energy machine, which is usually a sign that the universe is about to say no. That symmetries give conservation laws, for any system whose motion comes from such an energy function (a Lagrangian), is Emmy Noether's theorem of 1918. She is the Noether of Herglotz–Noether, too.
+The symmetry isn't enough alone: the sideways pair looks the same from every direction too. What it lacks is an energy. Each turn would hand out more work for free, so it would be a free energy machine, which is usually a sign that the universe is about to say no. That symmetries give conservation laws, for any system whose motion comes from such an energy function (a Lagrangian), is Emmy Noether's theorem of 1918. (The Noether of Herglotz–Noether is her brother Fritz.)
 
 The chain ends there, as far as we know today: why space has no preferred direction, nobody can say.
 

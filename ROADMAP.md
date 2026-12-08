@@ -119,6 +119,7 @@ Milestone: the README tells the whole story, figure by figure, in the user's voi
 
 - [x] The videos in the repo, each linked from its still: `videos` ([SHOWING](docs/SHOWING.md))
 - [ ] README: the claim, the derivation in short, each figure, the derived-and-measured table
+- [ ] README: where the invented law comes from, what it stands for, what full rigidity means (the user's, Dec 8 2026)
 - [ ] Docs review closes the project's Python part
 
 ## Phase 8: The relativistic limit (stretch, only with the user's go)
