@@ -16,7 +16,7 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ### `docs-review-phase7` (Dec 8 2026)
 
-- The phase closed, and the Python part with it: marked done in the roadmap and CLAUDE.md. No phase is current.
+- The phase closed, and the Python part with it: marked done in the roadmap and CLAUDE.md. No phase is current. The user then paused the project until Caracal is done.
 - A gap found: `docs/research/RELATIVITY.md`, older than simulation 7, called αR² / 2c² the least a turning body must bend. A wheel pushed gently needs less, ⅜ αR² / c² for our lattice with its sound at c; now said there, and the old value is out of phase 8's line.
 - The README's train "gets away with a sixth of the squeeze": it is a sixth of the least possible one (0.164), and an eighth of what the same train without dashpots gets (1.353). Now says which.
 - Stale: the dumbbell's page pointed to the README's table, now `docs/MEASURED.md`; `.gitignore` to THEORY for the figures. Dropped: that Pages needs a public repo on a free account, unchecked and moot now.
