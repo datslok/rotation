@@ -1,6 +1,12 @@
-# Rotation from deformation
+# The origin of rotation
 
-Push one end of a stick and the whole stick turns. It looks as if the far end knows at once. It doesn't.
+Have you ever wondered why things can turn at all, and why they keep turning once they've started? Newton's three laws don't quite say. "Equal and opposite" isn't enough.
+
+The answer has a twist. Our universe has a speed limit, the speed of light, and in a universe like that, a perfectly rigid thing could never start to turn. **Things can turn because they can give a little.**
+
+So what does it mean to be perfectly rigid? And can such a thing exist? This is my attempt at finding out, and at explaining why.
+
+Let's start with a stick. Push one end and the whole stick turns. It looks as if the far end knows at once. It doesn't.
 
 [![The wave crossing the rod](docs/figures/rod_wave_magnified.gif)](https://datslok.github.io/rotation/videos/rod_wave_magnified.mp4)
 

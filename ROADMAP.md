@@ -1,6 +1,6 @@
 # Roadmap
 
-Rotation from deformation: simulations showing that rigid-body rotation is what's left once deformation has settled. A push reaches the far side of a body only as a wave at the sound speed; steady rotation needs only a fixed stretch, but every change of rotation needs a deformation that travels. Python first, then ported to Caracal.
+The origin of rotation: simulations showing that rigid-body rotation is what's left once deformation has settled. A push reaches the far side of a body only as a wave at the sound speed; steady rotation needs only a fixed stretch, but every change of rotation needs a deformation that travels. Python first, then ported to Caracal.
 
 Each phase ends with a **milestone**: a figure or a test you can look at. A phase is done when its milestone works, has tests, and the user has looked at it. Each phase closes with the `docs-review` skill.
 
@@ -123,6 +123,7 @@ Milestone ✔: the README tells the whole story, figure by figure, in the user's
 - [x] The history checked for personal details; the videos' links through GitHub Pages: `pages-videos`
 - [x] The repo public (the user's switch), Pages turned on from `docs/`, every video link tried: `repo-public`
 - [x] Docs review closes the phase and the Python part (`docs-review` skill): `docs-review-phase7`
+- [x] README opens on the question behind it all, why things can turn: `readme-hook`
 
 ## Phase 8: The relativistic limit (stretch, only with the user's go)
 
