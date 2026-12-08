@@ -14,6 +14,11 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 7: The write-up
 
+### `invented-law-origin` (Dec 8 2026)
+
+- The user asked for the README to explain where the invented law comes from; planned as a step, not written yet.
+- Fixed: `docs/LIMIT.md` credited Emmy Noether with Herglotz–Noether; it was her brother Fritz.
+
 ### `videos` (Dec 8 2026)
 
 - All 11 animations, 20 MB, in `docs/videos/`, so they can be watched without running anything; the README's stills link to them. `save_animation` copies each `.mp4` there, so a rerun refreshes it.
