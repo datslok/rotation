@@ -29,7 +29,7 @@ What the sources say, read Dec 6 2026: [research/PRIOR_WORK.md](research/PRIOR_W
 - **Known:** a Born-rigid body can't be set rotating (Herglotz and Noether, 1910); the strain this forces is computed only for programs imposed from outside, and depends on the final rim speed, not on α (Grøn 1979: "independent of the angular acceleration").
 - **The straight-line twin is known:** a pushed body stays near-rigid only for a well below c² / 2R (Medina 2006, by the same crossing-time argument); a Born-rigid rod's front below c² / L.
 - **The Newtonian twin's scaling is known:** angular acceleration strains a disc by about αR² / v_s² quasi-statically (Reid 1972, "acceleration stresses"); simulation 7 measures the prefactor.
-- **Not found in the sources checked:** the strain bound αR² / 2c² for every material, and α_max ≈ c² / R². The elastic treatments (Cavalleri 1968, McCrea 1971, Dewan & Beran 1959) solve steady rotation or assume the acceleration away; McCrea: setting a body in motion "cannot be investigated here".
+- **Not found in the sources checked:** the strain bound αR² / 2c² for every material, its twin along a line, aℓ / c², and α_max ≈ c² / R². The elastic treatments (Cavalleri 1968, McCrea 1971, Dewan & Beran 1959) solve steady rotation or assume the acceleration away; McCrea: setting a body in motion "cannot be investigated here".
 - **The swap of v_s for c rests on causality:** no signal outruns light, a requirement on every viable model of matter (Ellis et al. 2007), and the argument needs only the first signal. Trachenko et al.'s 36 km/s is an order-of-magnitude scale for ordinary solids and liquids, not a law; real sound peaks at about 18 km/s, in diamond ([research/SOUND_SPEED.md](research/SOUND_SPEED.md)).
 
 ## The lattice, derived
@@ -82,4 +82,5 @@ Each is derived here, then measured; the README reports both, even when they dis
 
 ## Still open
 
+- **The causal bound awaits the user's check:** the counting argument for 2X / ℓ, and, for its version with the speed of light, that the centre of mass may be read as the centre of energy to leading order ([research/MINIMUM_STRAIN.md](research/MINIMUM_STRAIN.md), route A). The train's page states both.
 - **Facts from memory not yet checked,** none of them behind a prediction yet: short bending waves levelling off near the shear speed (Timoshenko, [research/LATTICE.md](research/LATTICE.md)); bond dashpots as a "Kelvin–Voigt" solid, by that name, and any local damping that keeps L acting as a viscosity, as in DPD ([research/DAMPING.md](research/DAMPING.md)); "order reduction" as the name for a split step losing its order when one part is stiff, which the measured ratios at c = 50 show ([research/INTEGRATOR.md](research/INTEGRATOR.md)); "standard linear solid" as the name for a dashpot behind a spring of its own, beside the main one ([SHOWING.md](SHOWING.md)).

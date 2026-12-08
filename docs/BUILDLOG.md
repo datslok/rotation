@@ -14,6 +14,15 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 6: The least a body must bend to start turning
 
+### `docs-review-phase6` (Dec 8 2026)
+
+- The phase closed: marked done, phase 7 current in the roadmap and CLAUDE.md.
+- Fixed: `docs/research/MINIMUM_STRAIN.md` still opened with the causal bound half as strong, and called the wheel's comparison with the brief's line "not simulated yet"; `docs/SHOWING.md` named only one of the three animations with switching dashpots.
+- A gap found: the wheel's page said only a gentle push slips under the brief's line. With weak dashpots a sudden one does too, 1.25 against 1.33 of ⅓ αR², as its figure shows.
+- "Still open" in THEORY now lists what the user has yet to check in the causal bound.
+- Simulation 7's numbers on its pages and in the README checked against the CSVs; every figure in `docs/figures/` that is also in `out/` is byte for byte the same.
+- No simulation rerun: of the old code, only `predict.steady_spin_forces` changed its method, and on the 40 × 6 rod it agrees with the old one to 2e-13.
+
 ### `train` (Dec 7–8 2026)
 
 - Simulation 7's train; the user chose a third figure with stronger and stronger dashpots (`docs/SHOWING.md`).

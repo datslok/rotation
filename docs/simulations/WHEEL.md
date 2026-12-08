@@ -28,7 +28,7 @@ The formula is for a smooth disc, and the wheel follows it: fitted between 0.3 a
 
 A push that grows slowly bends the wheel least, and dashpots make no difference to it. A sudden one bends it more, and here dashpots do matter: 25 % above ⅓ αR² with weak ones, 69 % with none. Without them the worst moment comes after 2 crossings, about when the wave has run in to the centre and back out to the rim. The wheel is hit by its own echo.
 
-The grey line is this project's first guess for the minimum, αR² / 2v² with the fastest sound. It rests on a good argument: the far side can't move before the news has reached it. But that argument only bites when the push is sudden. A gentle push slips under the line, so for the wheel it is no minimum. Along a straight line the argument is strict, and [the train](TRAIN.md) puts it to the test.
+The grey line is this project's first guess for the minimum, αR² / 2v² with the fastest sound. It rests on a good argument: the far side can't move before the news has reached it. But for a turning body it holds only on average, not for the worst spring, and it has little to say about a gentle push. A gentle push slips under the line, and with weak dashpots even a sudden one does, so for the wheel it is no minimum. Along a straight line the argument is strict, and [the train](TRAIN.md) puts it to the test.
 
 ## Small wheels cheat a little
 
