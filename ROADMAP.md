@@ -13,7 +13,7 @@ Each step is one short line: what it builds, its branch names (for `git log`) an
 - Caracal-ready: plain functions on arrays, every number also written to CSV.
 - Measure before optimising.
 
-**Status:** phases 0 to 6 done; **phase 7, the write-up, is current.**
+**Status:** phases 0 to 7 done, and with them the Python part. Phase 8 needs the user's go; phase 9 waits on Caracal.
 
 ---
 
@@ -113,23 +113,21 @@ Milestone ✔: the peak strain against αR² / v_s², measured against both pred
 - [x] Simulation 7, the train: a row pushed lengthwise, its strain against the causal bound aℓ / v²: `train` ([minimum-strain](docs/architecture/minimum-strain.md))
 - [x] Docs review closes the phase (`docs-review` skill): `docs-review-phase6`
 
-## Phase 7: The write-up ← current
+## Phase 7: The write-up (done, Dec 8 2026)
 
-Milestone: the README tells the whole story, figure by figure, in the user's voice.
+Milestone ✔: the README tells the whole story, figure by figure, in the user's voice.
 
 - [x] The videos in the repo, each linked from its still: `videos` ([SHOWING](docs/SHOWING.md))
 - [x] README rewritten as one story, a person explaining: `readme-story` ([SHOWING](docs/SHOWING.md))
-  - [x] The opening, the two balls, the rod; the big table moved to [MEASURED](docs/MEASURED.md)
-  - [x] The voice checked by the user, then the rest: simulations 3 to 7, stiffer towards Newton
 - [x] README: where the invented law comes from, what it stands for: `readme-story` ([LIMIT](docs/LIMIT.md))
 - [x] The history checked for personal details; the videos' links through GitHub Pages: `pages-videos`
 - [x] The repo public (the user's switch), Pages turned on from `docs/`, every video link tried: `repo-public`
-- [ ] Docs review closes the project's Python part
+- [x] Docs review closes the phase and the Python part (`docs-review` skill): `docs-review-phase7`
 
 ## Phase 8: The relativistic limit (stretch, only with the user's go)
 
 - [x] Research first: honest relativistic models, started early: `relativity-research` ([RELATIVITY](docs/research/RELATIVITY.md))
-- [ ] The minimum strain with c for v_s (about αR² / 2c²; aℓ / c² along a line): new only if the prior work doesn't have it
+- [ ] The minimum strain with c for v_s (aℓ / c² along a line): new only if the prior work doesn't have it
 - [ ] The user decides whether and how; no wave-speed clamp passed off as relativity
 
 ## Phase 9: Port to Caracal
