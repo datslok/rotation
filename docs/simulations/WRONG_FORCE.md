@@ -6,7 +6,7 @@ Time is in units of √(m/k).
 
 ## First try: share the push evenly
 
-Invent a law: push one corner of the rod, and every particle gets an equal share of the push at once. The rod slides off and never turns. Its momentum is right, and the angular momentum the push should have given it is missing.
+Invent a law: push one corner of the rod, and every particle gets an equal share of the push at once. The rod slides off and never turns. Its momentum is right, and the angular momentum the push should have given it is missing. The law is less arbitrary than it looks: it is what relativity and perfect rigidity leave you with ([LIMIT.md](../LIMIT.md#where-the-even-split-comes-from)).
 
 `sims/06_wrong_force.py` draws this beside the real rod and Newton's rigid body, as three universes given the same push.
 

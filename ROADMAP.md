@@ -20,7 +20,7 @@ Each step is one short line: what it builds, its branch names (for `git log`) an
 ## Through every phase
 
 - **Each simulation:** a short script in `sims/`, a page in `docs/simulations/` (what it shows and why first, then how), a short README section, its figures and CSVs in `out/`.
-- **Derived and measured, side by side:** a table in the README grows with each simulation: the prediction, its formula, what came out.
+- **Derived and measured, side by side:** a table (`docs/MEASURED.md`) grows with each simulation: the prediction, its formula, what came out.
 - **Tests first:** each check in `project.md` ("Checks") becomes a test before the code it guards.
 - Each phase gets its detailed steps when it starts.
 
@@ -118,8 +118,10 @@ Milestone ✔: the peak strain against αR² / v_s², measured against both pred
 Milestone: the README tells the whole story, figure by figure, in the user's voice.
 
 - [x] The videos in the repo, each linked from its still: `videos` ([SHOWING](docs/SHOWING.md))
-- [ ] README: the claim, the derivation in short, each figure, the derived-and-measured table
-- [ ] README: where the invented law comes from, what it stands for, what full rigidity means (the user's, Dec 8 2026)
+- [ ] README rewritten as one story, a person explaining: `readme-story` ([SHOWING](docs/SHOWING.md))
+  - [x] The opening, the two balls, the rod; the big table moved to [MEASURED](docs/MEASURED.md)
+  - [ ] The user checks the voice, then the rest: simulations 3 to 7, stiffer towards Newton
+- [x] README: where the invented law comes from, what it stands for: `readme-story` ([LIMIT](docs/LIMIT.md))
 - [ ] Docs review closes the project's Python part
 
 ## Phase 8: The relativistic limit (stretch, only with the user's go)

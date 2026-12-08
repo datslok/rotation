@@ -93,11 +93,11 @@ It is tempting to say that Newton's body turns *because* it is only a limit, and
 | Real, made of springs | some | along the bonds | bends, then turns |
 | Newton's, as a limit | towards 0 | along the bonds | turns, L = J·d |
 | Exactly rigid | exactly 0 | along the lines between particles | turns, L = J·d |
-| Exactly rigid, invented | exactly 0 | evenly, by decree | slides, L = 0 |
+| Exactly rigid, invented | exactly 0 | evenly | slides, L = 0 |
 
 The third row decides it: it is truly instant, and it still turns. Forces along those lines keep momentum and L, and the one rigid motion with both is the turn above.
 
-There is a real difference underneath, though. **"Exactly instant" doesn't say who gets what.** In a body of springs, the stretch decides the forces. In an exactly rigid one nothing stretches, so a rule for sharing the push has to be added. The limit brings its rule with it, from the bonds. The invented law brings another.
+There is a real difference underneath, though. **"Exactly instant" doesn't say who gets what.** In a body of springs, the stretch decides the forces. In an exactly rigid one nothing stretches, so a rule for sharing the push has to be added. The limit brings its rule with it, from the bonds. The invented law brings another, and where that one comes from is [further down](#where-the-even-split-comes-from).
 
 The limit also hides a moment. Ask how fast the far end of the thin rod moves at a time t after the push:
 
@@ -122,9 +122,29 @@ With no top speed, a push may cross a body in no time, so a body can be rigid, k
 
 Put the speed limit back, and rigidity has to go. Push one end of a rod, and the far end can't know for at least its length / c. Until then one end moves and the other doesn't, so the rod deforms. L never enters that argument, so giving up L wouldn't save rigidity.
 
-**In relativity, almost rigid and exactly rigid really do part ways.** A real body can be set turning, because it deforms a little. An exactly rigid one, in Born's sense, can't go from rest to turning at all (Herglotz and Noether, 1910, [PRIOR_WORK.md](research/PRIOR_WORK.md)). No limit joins them, as no body's stiffness can carry a signal past c ([RELATIVITY.md](research/RELATIVITY.md)). The theorem says the turn is impossible, not that the body slides and loses its L: that part is the invented law.
+**In relativity, almost rigid and exactly rigid really do part ways.** A real body can be set turning, because it deforms a little. An exactly rigid one, in Born's sense, can't go from rest to turning at all (Herglotz and Noether, 1910, [PRIOR_WORK.md](research/PRIOR_WORK.md)). No limit joins them, as no body's stiffness can carry a signal past c ([RELATIVITY.md](research/RELATIVITY.md)). The theorem says the turn is impossible, not that the body slides and loses its L. That part takes one more demand, as follows.
 
 Real matter falls short of rigid long before light matters. Sound crosses a metre of stainless steel, at 5.9 km/s ([SOUND_SPEED.md](research/SOUND_SPEED.md)), in about 0.17 milliseconds. Light needs 3.3 nanoseconds, some 50,000 times less. So the rigid body is first an approximation of matter, and relativity adds that no better matter could make it exact.
+
+## Where the even split comes from
+
+The invented law isn't an arbitrary one. It is forced, once you ask for three things together. (That the README should say so is the user's choice, Dec 8 2026.)
+
+1. **Relativity, and a body that is exactly rigid,** in Born's sense: neighbouring bits keep their distance, as measured by someone moving along with them.
+2. **The body starts at rest.** Then by Herglotz–Noether it can't start turning, so it can only slide. Ehrenfest's wheel shows why: the spinning rim would contract along its motion and the spokes wouldn't ([PRIOR_WORK.md](research/PRIOR_WORK.md)).
+3. **Momentum is kept.** For a push that leaves the body slow next to light, sliding means one velocity V for every particle, so
+
+```
+Σ mᵢ V = J,     V = J / M
+```
+
+Every particle gets J / M per unit of mass, which is the even split *(derived here)*. Faster, or under a hard push, a rigid slide needs the back to accelerate a little more than the front, and the shares are no longer quite equal.
+
+**Rigidity alone doesn't force it.** Without step 1's relativity, a rigid body may turn, and keeping L as well as momentum gives Newton's motion instead.
+
+**The result breaks what it was built from.** Every particle gets its share at once, so the news outruns light. And relativity keeps angular momentum, where the even split loses J·d. Ask for that as well, and no motion is left: the body may not turn, and must. So the law doesn't describe a possible universe. It shows what asking for perfect rigidity costs, and why nothing has it.
+
+**The sideways dampers are not forced by anything.** They are an experiment, to see whether the forces' direction matters when nothing is instant ([WRONG_FORCE.md](simulations/WRONG_FORCE.md)).
 
 In short: Newton's rigid body turns because his world has no speed limit. Ours has one, so nothing is exactly rigid, and real things turn by deforming a little. The rigid body is what that looks like when the deformation is too small and too quick to notice.
 

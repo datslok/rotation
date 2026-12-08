@@ -1,6 +1,6 @@
 # Simulation 2: the rod
 
-One unit of time is √(m/k) ([README](../../README.md)).
+One unit of time is √(m/k) ([MEASURED.md](../MEASURED.md)).
 
 A body with something in the middle: 240 particles in a long thin lattice, 40 along and 6 across, each joined to its neighbours by springs. Push one corner, and the far end can only find out through the springs in between.
 

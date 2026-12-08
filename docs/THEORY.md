@@ -59,7 +59,7 @@ From the brief (the user's, Dec 6 2026), open to change, since the brief is a st
 
 ## Predictions the simulations test
 
-Each is derived here, then measured; the README reports both, even when they disagree.
+Each is derived here, then measured; [MEASURED.md](MEASURED.md) reports both, even when they disagree.
 
 | Prediction | Formula | Simulation |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Simulation 3: the stiffness sweep
 
-One unit of time is √(m/k) of the softest rod, k = 1 ([README](../../README.md)).
+One unit of time is √(m/k) of the softest rod, k = 1 ([MEASURED.md](../MEASURED.md)).
 
 Newton's rigid body starts turning the instant it is pushed. Real ones don't. So take simulation 2's rod, make its springs stiffer and stiffer, up to 10,000 times, and see where that leads.
 

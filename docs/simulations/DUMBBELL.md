@@ -1,6 +1,6 @@
 # Simulation 1: the dumbbell
 
-One unit of time is √(m/k) ([README](../../README.md)).
+One unit of time is √(m/k) ([MEASURED.md](../MEASURED.md)).
 
 The simplest body that can turn: two masses joined by one spring. Push one of them sideways, sharply, and watch what the other one knows.
 
