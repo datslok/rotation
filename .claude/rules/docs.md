@@ -15,7 +15,7 @@ Pick the narrowest home. One home per fact; elsewhere, link to it.
 | Research and sources | `docs/research/<TOPIC>.md`, listed in `docs/INDEX.md` | When looked up |
 | How the code and its tools work now | `docs/architecture/<system>.md`, its `Covers:` line naming its files | When looked up |
 | Why, what was tried and measured (at most 10 bullets a branch) | `docs/BUILDLOG.md` | When looked up |
-| What a simulation shows and why, its figures | `docs/simulations/<NAME>.md` in full; `README.md` a short version, its main figure and the derived-and-measured table | When looked up |
+| What a simulation shows and why, its figures | `docs/simulations/<NAME>.md` in full; `README.md` its part of the story, told plainly (`docs/SHOWING.md`); its numbers in `docs/MEASURED.md` | When looked up |
 | A mistake in Claude's work, and how often | `docs/MISTAKES.md`, its count raised when it happens again | When looked up |
 | A rule for almost every task | root `CLAUDE.md` | Every session, in full |
 | A rule across folders | `.claude/rules/<name>.md` with `paths:` | Only when matching files are touched |

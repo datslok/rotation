@@ -14,6 +14,12 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 7: The write-up
 
+### `readme-story` (Dec 8 2026)
+
+- The README becomes one story in the user's voice; the overview table, the units and the derived-and-measured table moved to `docs/MEASURED.md`. First part written: the opening, the two balls, the rod, and "So what if something were perfectly rigid?".
+- The user read that part ("looks good"), and the rest followed: simulations 3 to 7 and the road to Newton, each under a question. Of the graphs, the README keeps the far end's spin and the rods' final spins; the others are on their pages.
+- The user's point: the even split is forced by full rigidity. Derived: by full rigidity with relativity (no start of turning) and momentum kept. Rigidity alone isn't enough, as Newton's body shows.
+
 ### `invented-law-origin` (Dec 8 2026)
 
 - The user asked for the README to explain where the invented law comes from; planned as a step, not written yet.

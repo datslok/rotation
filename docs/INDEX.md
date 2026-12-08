@@ -4,7 +4,8 @@
 |---|---|
 | [THEORY.md](THEORY.md) | The physics as decided: the claim, the model, each prediction with its formula, what's still open |
 | [METHOD.md](METHOD.md) | How the model is stepped, damped and measured, as the user chose: the dashpots' schemes and strength, "settled", the two times, the far end's ω |
-| [LIMIT.md](LIMIT.md) | Why Newton's rigid body turns and an evenly shared push doesn't: the limit against exactly instant, and what relativity changes |
+| [MEASURED.md](MEASURED.md) | The seven simulations in a table, the units, and every prediction beside what came out |
+| [LIMIT.md](LIMIT.md) | Why Newton's rigid body turns and an evenly shared push doesn't: the limit against exactly instant, what relativity changes, and what forces the even split |
 | [SHOWING.md](SHOWING.md) | How each simulation shows the physics, as the user chose: pushes, figures, animations, simulation 6's two invented laws |
 | [simulations/DUMBBELL.md](simulations/DUMBBELL.md) | Simulation 1's full story: L at once, the far mass's force, the breathing spring |
 | [simulations/ROD.md](simulations/ROD.md) | Simulation 2's full story: the two waves, the late turning, the settling, the heat |
