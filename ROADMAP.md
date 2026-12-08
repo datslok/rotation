@@ -13,7 +13,7 @@ Each step is one short line: what it builds, its branch names (for `git log`) an
 - Caracal-ready: plain functions on arrays, every number also written to CSV.
 - Measure before optimising.
 
-**Status:** phases 0 to 7 done, and with them the Python part. Phase 8 needs the user's go; phase 9 waits on Caracal.
+**Status:** phases 0 to 7 done, and with them the Python part. **Paused until Caracal is done** (the user's choice, Dec 8 2026): then phase 9, the port. Phase 8 still needs the user's go.
 
 ---
 
