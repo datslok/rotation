@@ -26,7 +26,7 @@ A 2D body made of particles joined by springs that push or pull only along the l
 | 6 | The wrong force law | Share the push evenly, or let forces point across the bonds, and the turning disappears: its angular momentum is gone |
 | 7 | The least a body must bend | Spinning up faster needs more strain, with a floor set by the sound speed, and a limit where bonds break |
 
-Simulations 1 to 6 are built. Of 7, the wheel is measured and broken; a test of the sound-speed argument is still to come. The work order is in [ROADMAP.md](ROADMAP.md), the physics in [docs/THEORY.md](docs/THEORY.md). Every figure draws what the derivation predicts (dashed or dotted) beside what the simulation gave (solid), both labelled, even where they disagree.
+All seven are built. The work order is in [ROADMAP.md](ROADMAP.md), the physics in [docs/THEORY.md](docs/THEORY.md). Every figure draws what the derivation predicts (dashed or dotted) beside what the simulation gave (solid), both labelled, even where they disagree.
 
 Units throughout: each mass is 1, the springs are 1 long at rest with stiffness k = 1 (where stiffer ones join in, k = 1 is the softest), so one unit of time is √(m/k), the time a mass on a spring takes to swing through one radian of its oscillation.
 
@@ -122,6 +122,18 @@ And if springs snap when stretched too far, every wheel has a fastest spin-up. T
 
 **The full story:** [docs/simulations/WHEEL.md](docs/simulations/WHEEL.md), with gentle and sudden pushes, small wheels that cheat, how hard is too hard, and how to turn a wheel without bending it.
 
+### Why anything has to give at all
+
+Push the last wagon of a long train. The front wagon can't move before the news reaches it, at the speed of sound. But the train's centre of mass starts moving at once, as Newton's second law says it must. So the train has to get shorter.
+
+![Newton's rigid train above a train of springs, squeezed, their centres level](docs/figures/train_t0.9.png)
+
+For a steady push, some spring must be squeezed by at least aℓ / v²: a is the train's acceleration, ℓ its length and v the speed of sound. The average spring lands on that line, to 0.3 % for trains of 40 particles or more.
+
+Let the news outrun the sound, through strong dashpots, and the squeeze drops to 16 % of that. It is the speed limit that forces a body to give.
+
+**The full story:** [docs/simulations/TRAIN.md](docs/simulations/TRAIN.md), with the argument step by step, four ways to push, and what the speed of light demands.
+
 ## Stiffer and stiffer, towards Newton
 
 Newton's rigid body turns the instant it is pushed. Is that because the push reaches every part at once? No: a push can reach every part at once and turn nothing. What matters is how it is shared.
@@ -175,6 +187,10 @@ Each prediction, its formula from [docs/THEORY.md](docs/THEORY.md), and what the
 | 7 | It grows as R², radius 5 to 16 | power 2; 2.379 solved exactly | 2.378 | +19 %, −0.04 % |
 | 7 | The spin-up that snaps the first spring, at 0.1 % stretch, radius 16 | 8v² / R² × 0.1 % = 1.169e-5 for a smooth disc; 1.111e-5 solved exactly | 1.115e-5 | −4.7 %, +0.3 % |
 | 7 | The same at radius 5 | 1.197e-4; 1.801e-4 solved exactly | 1.825e-4 | +52 %, +1.3 % |
+| 7 | A train's average squeeze when the news arrives, sudden steady push, 10 and 160 particles | aℓ / v² | 1.027 and 0.998 of it | +2.7 %, −0.2 % |
+| 7 | Its most squeezed spring, the same trains | at least aℓ / v²; exactly that in a smooth row | 1.353 and 1.275 of it | +35 %, +27 %: the lattice rings |
+| 7 | The same for a push growing all the way, 40 particles | at least 2X / ℓ; 3 times that in a smooth row | 2.998 times | −0.07 % |
+| 7 | Dashpots that outrun the sound break the minimum, c = 50, 10 particles | below aℓ / v² | 0.164 of it | none: no value predicted |
 
 ## Running it
 

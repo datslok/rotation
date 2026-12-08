@@ -1,4 +1,4 @@
-"""The bodies every simulation starts from: the dumbbell, the triangular rod and the wheel.
+"""The bodies every simulation starts from: the dumbbell, the triangular rod, the wheel and the straight row.
 
 Each builder returns positions (N, 2), masses (N,) and bonds (B, 2), the bonds as index pairs, lower index first.
 Units are the dimensionless ones of docs/THEORY.md: mass 1, spacing 1.
@@ -17,6 +17,16 @@ def dumbbell(length):
     positions = np.array([[0.0, 0.0], [length, 0.0]], dtype=np.float64)
     masses = np.ones(2, dtype=np.float64)
     bonds = np.array([[0, 1]], dtype=np.int64)
+    return positions, masses, bonds
+
+
+# One straight row along x, each particle tied to the next: simulation 7's train. Nothing holds it straight, so it is
+# for pushes along the row only.
+def straight_row(n_particles):
+    positions = np.zeros((n_particles, 2), dtype=np.float64)
+    positions[:, 0] = np.arange(n_particles)
+    masses = np.ones(n_particles, dtype=np.float64)
+    bonds = np.array([[p, p + 1] for p in range(n_particles - 1)], dtype=np.int64)
     return positions, masses, bonds
 
 

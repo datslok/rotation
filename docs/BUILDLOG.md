@@ -14,6 +14,15 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 6: The least a body must bend to start turning
 
+### `train` (Dec 7–8 2026)
+
+- Simulation 7's train; the user chose a third figure with stronger and stronger dashpots (`docs/SHOWING.md`).
+- Measured, sudden push, no dashpots, 10 to 160 particles: the average spring at 1.027 to 0.998 of aℓ / v², the most squeezed one at 1.353 to 1.275. All numbers: `docs/architecture/minimum-strain.md`.
+- Strong dashpots under a push that lasts need shorter steps: at c = 50 and dt = 0.05 the spring beside the push came out 60 % too squeezed, and 0.1 % at dt = 0.002.
+- THEORY's prediction still had the brief's aℓ / 2v²; now the sharper aℓ / v².
+- `docs/architecture/simulations.md` was nearly full, so simulation 7 moved to a file of its own, word for word.
+- Tests: 9 new. Plants caught, 8 of 8.
+
 ### `train-research` (Dec 7 2026)
 
 - The tail ahead of a lattice's front falls faster than exponentially, checked against DLMF: a row without dashpots is close to causal.
@@ -39,7 +48,7 @@ When each roadmap item was built, why, what was measured, and what was tried and
 ### `wheel-strain` (Dec 7 2026)
 
 - Claude recommended measuring with no dashpots; the user doubted it, as none had looked bad in simulation 2. Drawn side by side, a sudden push without them was all spikes, so they chose weak ones (`docs/SHOWING.md`).
-- Measured: inside the wheel the bend is 0.1257 αr² / v_T², ⅛ predicted; a gentle push's largest stretch within 0.12 % of the exact solution at four sizes (`docs/architecture/simulations.md`).
+- Measured: inside the wheel the bend is 0.1257 αr² / v_T², ⅛ predicted; a gentle push's largest stretch within 0.12 % of the exact solution at four sizes (`docs/architecture/minimum-strain.md`).
 - The brief's line lies between: a sudden push without dashpots passes it, a gentle one stays below. The roadmap's "every run above the predicted line" became "measured against both lines", as small wheels fall below the smooth one.
 - Tests: 10 new. Plants caught, 8 of 8: the push growing too fast, not turning along, the turn's speed forgotten, the wrong sound speed twice, a ring's I, the bend without its √2, a global drag.
 

@@ -106,11 +106,12 @@ Milestone: the peak strain against αR² / v_s², measured against both predicte
 - [x] A hook: slow simulations ask the user first, in the visible window too: `slow-run-hook`
 - [x] The plan: a wheel, a train, bonds that break; the user's choices: `minimum-strain-plan` ([SHOWING](docs/SHOWING.md))
 - [x] The wheel, cut from the triangular lattice, and its rim's even push: `wheel` ([core](docs/architecture/core.md))
-- [x] Simulation 7, the wheel's bend: inside it, gentle and sudden, by size: `wheel-strain` ([simulations](docs/architecture/simulations.md))
-- [x] Breaking the wheel: springs gone past 0.1 % stretch: `breaking-wheel`, `breaking-turn` ([simulations](docs/architecture/simulations.md))
+- [x] Simulation 7, the wheel's bend: inside it, gentle and sudden, by size: `wheel-strain` ([minimum-strain](docs/architecture/minimum-strain.md))
+- [x] Breaking the wheel: springs gone past 0.1 % stretch: `breaking-wheel`, `breaking-turn` ([minimum-strain](docs/architecture/minimum-strain.md))
 - [x] The α at which the wheel starts to break, by size, against α_max: `breaking-wheel`
 - [x] The lattice's tail ahead of the front checked; the causal bound made twice as strong: `train-research` ([MINIMUM_STRAIN](docs/research/MINIMUM_STRAIN.md))
-- [ ] Simulation 7, the train: a row pushed lengthwise, its strain against the causal bound aℓ / 2v²
+- [x] Simulation 7, the train: a row pushed lengthwise, its strain against the causal bound aℓ / v²: `train` ([minimum-strain](docs/architecture/minimum-strain.md))
+- [ ] Docs review closes the phase (`docs-review` skill)
 
 ## Phase 7: The write-up
 

@@ -77,7 +77,7 @@ Each is derived here, then measured; the README reports both, even when they dis
 | A push shared evenly by decree (the brief's "copy the force", made to keep momentum) loses the push's L | L = 0, not J·d ([LIMIT.md](LIMIT.md)) | 6 |
 | Dampers across the bonds kill the turning, and momentum is kept | once the body turns as one, L dies at the rate c Σ ℓ² / I *(derived here)*, ℓ the bonds' lengths | 6 |
 | The least a body must bend to start turning: a lower bound, not an equality; α = τ / I, the push through the surface | peak strain ≥ K·αR² / v², K and v set by the route ([research/MINIMUM_STRAIN.md](research/MINIMUM_STRAIN.md)): for the wheel pushed evenly round its rim, ⅛ with the shear speed, ⅓ αR² with the lattice's v_T, though small lattice wheels fall below it; the brief's ½ with the fastest wave is drawn beside it, not a floor for slow pushes | 7 |
-| The least a row pushed lengthwise must strain while its far end can't know yet | peak strain ≥ x_rigid(ℓ / v) / ℓ, aℓ / 2v² for a steady push (the causal route, strict along a line; a lattice's faint tail makes it approximate) | 7 |
+| The least a row pushed lengthwise must strain while its far end can't know yet | peak strain ≥ 2·x_rigid(ℓ / v) / ℓ, aℓ / v² for a steady push: twice the brief's *(derived here, to be checked by the user; [research/MINIMUM_STRAIN.md](research/MINIMUM_STRAIN.md), "Route A made sharp")*. Strict along a line; a lattice's faint tail makes it approximate, and strong dashpots break it | 7 |
 | The fastest spin-up before bonds break | α_max ≈ ε_break v² / (K·R²), with the same K and v | 7 |
 
 ## Still open

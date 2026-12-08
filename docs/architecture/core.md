@@ -11,7 +11,7 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 
 ## The lattices
 
-`rotation/lattice.py` builds the brief's two bodies, and simulation 7's wheel.
+`rotation/lattice.py` builds the brief's two bodies, and simulation 7's wheel and train.
 
 - **`dumbbell(length)`:** two unit masses on the x axis, `length` apart, joined by one bond.
 - **`triangular_rod(n_along, n_across)`:** `n_across` rows of `n_along` unit masses. Particle p sits at row p // n_along and column p % n_along; a row is √3/2 above the one below, and odd rows are shifted half a spacing right, so every neighbour is one spacing away. Particle 0 is at the origin; the measurements find the centre of mass, so nothing is centred here.
@@ -20,6 +20,7 @@ The package `rotation/` holds the physics every simulation shares, as plain func
 
 - **`triangular_wheel(radius)`:** every lattice point within `radius` of one particle at the origin, listed row by row, its bonds in the rod's order. Squared distances on this lattice are whole numbers, so rounding never decides which points are in. It looks the same after a sixth of a turn. Radius 16 has 931 particles.
 - **`edge_particles(n_particles, bonds)`:** those with fewer than 6 neighbours, the wheel's rim.
+- **`straight_row(n_particles)`:** unit masses along x, one apart, each tied to the next. Nothing holds it straight, so it is for pushes along the row only.
 
 ## The forces
 

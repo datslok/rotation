@@ -13,6 +13,7 @@
 | [simulations/SLOW_AND_FAST.md](simulations/SLOW_AND_FAST.md) | Simulation 5's full story: when τ = Iα holds, a smooth push against a switched one |
 | [simulations/WRONG_FORCE.md](simulations/WRONG_FORCE.md) | Simulation 6's full story: two invented laws, the even split and the sideways dampers, and why the turning disappears |
 | [simulations/WHEEL.md](simulations/WHEEL.md) | Simulation 7's wheel: how little it can bend and still start turning, gentle and sudden pushes, small wheels, and the push that breaks it |
+| [simulations/TRAIN.md](simulations/TRAIN.md) | Simulation 7's train: why a speed limit forces a body to give, how much at least, and what happens when the news cheats |
 | [research/PRIOR_WORK.md](research/PRIOR_WORK.md) | The prior work on spin-up and rigidity: Born, Herglotz–Noether, Ehrenfest, Grøn, the rigid rod; whether simulation 7's bound is known |
 | [research/SOUND_SPEED.md](research/SOUND_SPEED.md) | How fast a push can travel: the causal limit c, Trachenko's 36 km/s, real materials' sound speeds |
 | [research/MINIMUM_STRAIN.md](research/MINIMUM_STRAIN.md) | Simulation 7's bound derived three ways (causality, the wave, the contact), checked in a 1D chain |
@@ -28,7 +29,8 @@
 | [MISTAKES.md](MISTAKES.md) | Mistakes in Claude's work, each counted; at 3, a rule, skill or hook against it |
 | [architecture/core.md](architecture/core.md) | The shared package `rotation/`: the arrays, lattices, forces, integrator, measurements, modes, output and panels |
 | [architecture/core-tests.md](architecture/core-tests.md) | What each test of the shared package checks |
-| [architecture/simulations.md](architecture/simulations.md) | How a simulation script is laid out, and each one's run, figures and tests |
+| [architecture/simulations.md](architecture/simulations.md) | How a simulation script is laid out, and the run, figures and tests of simulations 1 to 6 |
+| [architecture/minimum-strain.md](architecture/minimum-strain.md) | The same for simulation 7: the wheel, the breaking wheel and the train |
 | [architecture/testing.md](architecture/testing.md) | The suite's runner and how tests are written |
 | [architecture/visible-runs.md](architecture/visible-runs.md) | A run in a window of its own, with a progress bar, so the user can watch it |
 | [architecture/docs-check.md](architecture/docs-check.md) | The docs check: budgets, roadmap lines, paths, the index, coverage, repeats |
