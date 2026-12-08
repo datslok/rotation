@@ -14,6 +14,14 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 7: The write-up
 
+### `pages-videos` (Dec 8 2026)
+
+- The user clicked a video on GitHub and got "View raw", no player: GitHub doesn't play an `.mp4` kept in a repo, and sends the raw file as `application/octet-stream`, a download. A file on GitHub Pages came as `video/mp4`. So the links now go through Pages.
+- Before going public, privacy compared with Caracal's and ClowderOS's, both public: the same check, the same private words, GitHub's noreply address on every commit, no licence file.
+- All 160 commits scanned, 701 file versions, images and videos included: no personal details. The one match was four letters by chance in a video's compressed bytes.
+- `.claude/settings.local.json` is now git-ignored, as it can hold local paths.
+- The docs check read links' addresses as prose, so two docs linking to one video counted as a repeat; addresses are now left out. Two tests, seen to fail first.
+
 ### `readme-story` (Dec 8 2026)
 
 - The README becomes one story in the user's voice; the overview table, the units and the derived-and-measured table moved to `docs/MEASURED.md`. First part written: the opening, the two balls, the rod, and "So what if something were perfectly rigid?".

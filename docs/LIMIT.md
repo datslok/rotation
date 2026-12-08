@@ -150,9 +150,9 @@ In short: Newton's rigid body turns because his world has no speed limit. Ours h
 
 ## The simulation
 
-[![Springs, stiffer springs, Newton's rigid body and the even split, at t = 150](figures/stiffer_to_newton_t150.png)](videos/stiffer_to_newton.mp4)
+[![Springs, stiffer springs, Newton's rigid body and the even split, at t = 150](figures/stiffer_to_newton_t150.png)](https://datslok.github.io/rotation/videos/stiffer_to_newton.mp4)
 
-▶ [Watch the video](videos/stiffer_to_newton.mp4)
+▶ [Watch the video](https://datslok.github.io/rotation/videos/stiffer_to_newton.mp4)
 
 `sims/06_stiffer_to_newton.py` gives the same small push to four bodies: simulation 2's rod, the same rod with springs 100 times stiffer, Newton's rigid body (from its formula), and the invented even split. Time is in units of √(m/k) of the softer rod; the motion is drawn 100 times larger.
 

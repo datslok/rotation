@@ -122,6 +122,8 @@ Milestone: the README tells the whole story, figure by figure, in the user's voi
   - [x] The opening, the two balls, the rod; the big table moved to [MEASURED](docs/MEASURED.md)
   - [x] The voice checked by the user, then the rest: simulations 3 to 7, stiffer towards Newton
 - [x] README: where the invented law comes from, what it stands for: `readme-story` ([LIMIT](docs/LIMIT.md))
+- [x] The history checked for personal details; the videos' links through GitHub Pages: `pages-videos`
+- [ ] The repo public (the user's switch), Pages turned on from `docs/`, every video link tried
 - [ ] Docs review closes the project's Python part
 
 ## Phase 8: The relativistic limit (stretch, only with the user's go)

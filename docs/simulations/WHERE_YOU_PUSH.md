@@ -16,9 +16,9 @@ What is left is the last trace of the bending, which turns the two ends opposite
 
 ## Through the centre
 
-[![Three rods, pushed at the end, halfway out and through the centre](../figures/three_places_t150.png)](../videos/three_places.mp4)
+[![Three rods, pushed at the end, halfway out and through the centre](../figures/three_places_t150.png)](https://datslok.github.io/rotation/videos/three_places.mp4)
 
-▶ [Watch the video](../videos/three_places.mp4)
+▶ [Watch the video](https://datslok.github.io/rotation/videos/three_places.mp4)
 
 The rod pushed through its centre gets just as hard a push as the others. It bends like a bow, as its middle leaves before its ends have heard about it. But the bend is the same on both sides, the two ends' turning cancels, and the rod slides off without turning.
 
