@@ -13,7 +13,7 @@ Each step is one short line: what it builds, its branch names (for `git log`) an
 - Caracal-ready: plain functions on arrays, every number also written to CSV.
 - Measure before optimising.
 
-**Status:** phases 0 to 5 done; **phase 6, the least a body must bend to start turning, is current.**
+**Status:** phases 0 to 6 done; **phase 7, the write-up, is current.**
 
 ---
 
@@ -99,9 +99,9 @@ Milestone ✔: the error of τ = Iα against T / t_force, its slope measured and
 - [x] Simulation 6, the sideways dampers: `sideways-law` ([SHOWING](docs/SHOWING.md))
 - [x] Docs review closes the phase (`docs-review` skill): `docs-review-phase5`
 
-## Phase 6: The least a body must bend to start turning ← current
+## Phase 6: The least a body must bend to start turning (done, Dec 7–8 2026)
 
-Milestone: the peak strain against αR² / v_s², measured against both predicted lines, its prefactor fitted.
+Milestone ✔: the peak strain against αR² / v_s², measured against both predicted lines, its prefactor fitted.
 
 - [x] A hook: slow simulations ask the user first, in the visible window too: `slow-run-hook`
 - [x] The plan: a wheel, a train, bonds that break; the user's choices: `minimum-strain-plan` ([SHOWING](docs/SHOWING.md))
@@ -111,9 +111,9 @@ Milestone: the peak strain against αR² / v_s², measured against both predicte
 - [x] The α at which the wheel starts to break, by size, against α_max: `breaking-wheel`
 - [x] The lattice's tail ahead of the front checked; the causal bound made twice as strong: `train-research` ([MINIMUM_STRAIN](docs/research/MINIMUM_STRAIN.md))
 - [x] Simulation 7, the train: a row pushed lengthwise, its strain against the causal bound aℓ / v²: `train` ([minimum-strain](docs/architecture/minimum-strain.md))
-- [ ] Docs review closes the phase (`docs-review` skill)
+- [x] Docs review closes the phase (`docs-review` skill): `docs-review-phase6`
 
-## Phase 7: The write-up
+## Phase 7: The write-up ← current
 
 Milestone: the README tells the whole story, figure by figure, in the user's voice.
 
@@ -123,7 +123,7 @@ Milestone: the README tells the whole story, figure by figure, in the user's voi
 ## Phase 8: The relativistic limit (stretch, only with the user's go)
 
 - [x] Research first: honest relativistic models, started early: `relativity-research` ([RELATIVITY](docs/research/RELATIVITY.md))
-- [ ] The minimum strain with c in place of v_s (about αR² / 2c²): new only if the prior work doesn't have it
+- [ ] The minimum strain with c for v_s (about αR² / 2c²; aℓ / c² along a line): new only if the prior work doesn't have it
 - [ ] The user decides whether and how; no wave-speed clamp passed off as relativity
 
 ## Phase 9: Port to Caracal
