@@ -1,8 +1,8 @@
 # The simulations
 
-Covers: `sims/`, `tests/test_dumbbell.py`, `tests/test_wrong_force.py`, `tests/test_stiffer.py`, `tests/test_stiffness.py`, `tests/test_where_you_push.py`, `tests/test_slow_and_fast.py`, `tests/test_sideways.py`, `tests/test_wheel_strain.py`, `tests/test_breaking.py`
+Covers: `sims/`, `tests/test_dumbbell.py`, `tests/test_wrong_force.py`, `tests/test_stiffer.py`, `tests/test_stiffness.py`, `tests/test_where_you_push.py`, `tests/test_slow_and_fast.py`, `tests/test_sideways.py`
 
-Each simulation is a short script in `sims/`, numbered as in the brief, built on the shared package ([core.md](core.md)). What each one shows is on its page in `docs/simulations/`, its results against the derivation in the README; the physics as decided is in [THEORY.md](../THEORY.md).
+Each simulation is a short script in `sims/`, numbered as in the brief, built on the shared package ([core.md](core.md)). What each one shows is on its page in `docs/simulations/`, its results against the derivation in the README; the physics as decided is in [THEORY.md](../THEORY.md). Simulation 7 has a file of its own: [minimum-strain.md](minimum-strain.md).
 
 ## How a script is laid out
 
@@ -130,49 +130,7 @@ Each simulation is a short script in `sims/`, numbered as in the brief, built on
 - **`run_sideways`** has its own stepping loop, as the invented law stays out of the shared package: half a sideways kick before and after each ordinary step. At strength 0 it gives `runs.run_frames` bit for bit.
 - **`braking_rate`**, c Σ ℓ² / I, is the estimate's: exact for a body turning as one. The rod is still bending, so L strays from it by up to 5.35 points of J·d, at t = 12; by t = 500 the two are 14.46 % and 14.45 %.
 
-## Simulation 7, the wheel's bend
-
-`sims/07_wheel_strain.py` ([SHOWING.md](../SHOWING.md), "Simulation 7"), about two minutes (`python -I tools/visible_run.py --timeout 300 sims/07_wheel_strain.py`): three figures, their CSVs and an animation.
-
-- **`growth`** is the push's strength, up as sin² and then steady; **`turned`** is how far a rigid wheel has turned by then, so the push turns along.
-- **Times are in crossings,** R / v_T, rim to centre; R is the smooth disc's with the same mass and I. Tiny pushes only, α = 1e-10: the bend grows in step with α, and the stretch from spinning stays out of it.
-- **`measure.local_bend`** gives each particle's shear strain from its own bonds, for the figure inside the wheel and the animation's colours; the other figures take the most stretched spring.
-- **The animation** draws the particles as dots and the lattice's straight rows through the centre as spokes.
-
-| | Predicted | Simulated |
-|---|---|---|
-| Inside, 0.3 R to 0.8 R: K in K α r² / v_T² | ⅛ for a smooth disc, 0.1258 solved exactly | 0.1257 |
-| Inside, the power of r | 2, 1.988 | 1.991 |
-| Largest stretch over ⅓ αR², growing over 10 crossings, R = 16 | 1, 1.0519 | 1.0526 (no dashpots 1.0529) |
-| The same at R = 5, 8, 12 | 1, 0.6649, 0.9122, 0.9592 | 0.6657, 0.9132, 0.9598 |
-| Its power of R, 5 to 16 | 2, 2.379 | 2.378 |
-
-Growing over 0, 0.3, 1 and 3 crossings it is 1.251, 1.230, 1.150 and 1.057 with weak dashpots, and 1.686, 1.560, 1.160 and 1.056 with none.
-
-## Simulation 7, breaking the wheel
-
-`sims/07_breaking.py`, a little over two minutes (`python -I tools/visible_run.py --timeout 300 sims/07_breaking.py`): a figure, three CSVs and an animation. The wheel, its push and c = 0.5 come from `sims/07_wheel_strain.py`.
-
-- **`spin_up`** has its own loop, as the breaking rule stays out of the shared package. `whole`, true or false per bond, says which springs are left; their dashpots go with them.
-- **The push** grows steadily (`strength`), reaching bending's limit after 3 crossings, and is held from the first snap on. α is read at that snap.
-- **`turned_further`** draws the whole body's best-fit turn 20 times larger, rigidly, so cracks and gaps stay true.
-- **`predicted_snap`** adds the stretch from spinning, which grows as ω², to the bending's.
-
-| α at the first snap | Bending alone, solved exactly | Smooth disc, 8 v_T² / R² × 0.1 % | Simulated |
-|---|---|---|---|
-| R = 5 | 1.801e-4 | 1.197e-4 | 1.825e-4 |
-| R = 8 | 4.951e-5 | 4.517e-5 | 4.985e-5 |
-| R = 12 | 2.195e-5 | 2.105e-5 | 2.201e-5 |
-| R = 16 | 1.111e-5 | 1.169e-5 | 1.115e-5 |
-| Its power of R | −2.379 | −2 | −2.388 |
-
-Growing over 0.3, 1, 2, 3, 5 and 10 crossings at R = 16, as a share of bending alone: 1.166, 1.000, 0.999, 1.003, 0.988, 0.946 (with spinning, predicted 1.000, 0.999, 0.997, 0.994, 0.983, 0.944).
-
 ## Tests
-
-`tests/test_breaking.py`, on a wheel of radius 5: only a stretched spring snaps, and for good; the push grows, then is held, and its turn is that added up twice; the first snap at the slow solution's α, the same with half the time step; spinning bringing it forward; L equal to what the push gave while the wheel tears; a weaker push leaving it whole.
-
-`tests/test_wheel_strain.py`, on a wheel of radius 5: the push's growth, and the turn as that added up twice; L following the torque while the wheel turns, with no slide; an even shear giving its own strain in every direction; a crossing; the radius by mass; twice the push, twice the bend; a gentle push at the exact solution and a sudden one above it, dashpots or not; the brief's line by hand.
 
 `tests/test_sideways.py`, on an 8 × 4 rod: a body turning as one braked at the derived rate, by one short kick; that rate by hand; stretching along a bond left alone; momentum kept and L lost on purpose; with no sideways dampers, the real rod exactly.
 
