@@ -118,9 +118,9 @@ Milestone ✔: the peak strain against αR² / v_s², measured against both pred
 Milestone: the README tells the whole story, figure by figure, in the user's voice.
 
 - [x] The videos in the repo, each linked from its still: `videos` ([SHOWING](docs/SHOWING.md))
-- [ ] README rewritten as one story, a person explaining: `readme-story` ([SHOWING](docs/SHOWING.md))
+- [x] README rewritten as one story, a person explaining: `readme-story` ([SHOWING](docs/SHOWING.md))
   - [x] The opening, the two balls, the rod; the big table moved to [MEASURED](docs/MEASURED.md)
-  - [ ] The user checks the voice, then the rest: simulations 3 to 7, stiffer towards Newton
+  - [x] The voice checked by the user, then the rest: simulations 3 to 7, stiffer towards Newton
 - [x] README: where the invented law comes from, what it stands for: `readme-story` ([LIMIT](docs/LIMIT.md))
 - [ ] Docs review closes the project's Python part
 

@@ -14,7 +14,7 @@ So a stick can't just start to turn. It has to bend first. You never see it, bec
 
 This project simulates that part. Its bodies are made of particles joined by springs, with a small damper along each spring, a *dashpot*, like the one that stops a door from slamming. A spring knows only the two particles it joins. Nothing in it says "turn".
 
-In the pictures, red springs are stretched and blue ones squeezed. In the graphs, what the theory predicts is dashed or dotted and what the simulation gave is solid, even where they disagree. A ▶ means there is a video to watch.
+In the pictures of rods, red springs are stretched and blue ones squeezed. In the graphs, what the theory predicts is dashed or dotted and what the simulation gave is solid, even where they disagree. A ▶ means there is a video to watch.
 
 ## What does the other end feel?
 
@@ -54,113 +54,117 @@ It's an expensive agreement, though. Only 1.6 % of the push's energy ends up as 
 
 **The full story:** [docs/simulations/ROD.md](docs/simulations/ROD.md), with how late the turning is, and where all that energy went.
 
-## Simulation 3: the stiffness sweep
+## What if the stick were stiffer?
 
-The same rod and push, on springs up to 10,000 times stiffer.
+Then the news travels faster. With springs 100 times stiffer, sound crosses the rod in a tenth of the time, and the far end hears about the push ten times sooner.
 
-![Stiffer rods feel the push sooner; calming down takes dashpots too](docs/figures/stiffness_times.png)
+So does a stiffer rod end up turning differently? Here are rods with springs up to 10,000 times stiffer:
 
-The push reaches the far end sooner, exactly in step with the speed of sound (green). The far end also calms down sooner, as long as the dashpots grow with the springs (blue); if they don't, stiffness hardly helps (orange).
+![However stiff, every rod ends at the same spin](docs/figures/stiffness_omega.png)
 
-Where it ends never changes: all seven rods run to the end settled at J·d / I, to 0.055 %. Stiffness decides when a body turns, never whether.
+As graphs go it isn't much to look at, and that is the point. Every rod ends at the same spin. The stiffness decides *when* a body turns, never *whether*, and never how fast it ends up turning.
 
-**The full story:** [docs/simulations/STIFFNESS.md](docs/simulations/STIFFNESS.md), with the final spins, and why the orange line is nearly flat.
+**The full story:** [docs/simulations/STIFFNESS.md](docs/simulations/STIFFNESS.md), with why stiff springs alone can't calm the far end down.
 
-## Simulation 4: where you push
+## Does it matter where you push?
 
-Flick a pencil at its tip and it spins; flick it in the middle and it only slides. The same rod and push again, at six places along the rod.
-
-![The final spin against the lever arm](docs/figures/where_you_push.png)
-
-The spin follows J·d / I at both ends of the rod, a straight line through zero: twice as far from the centre, twice the spin. Pushed through the centre, the rod bends like a bow and slides off without turning.
-
-The slide is equally fast every time. A push at the end doesn't spend any of it on turning; it just leaves less for heat.
+Flick a pencil at its tip and it spins. Flick it in the middle and it only slides.
 
 [![The nearer the centre the push lands, the less the rod turns](docs/figures/three_places_t150.png)](docs/videos/three_places.mp4)
 
 ▶ [Watch the video](docs/videos/three_places.mp4)
 
-**The full story:** [docs/simulations/WHERE_YOU_PUSH.md](docs/simulations/WHERE_YOU_PUSH.md), with where the energy for the turning comes from.
+The springs get this right without being told. Push twice as far from the centre, and the rod ends up turning twice as fast. Push through the centre, and it bends like a bow, its middle leaving before its ends have heard, and then slides off without turning at all.
 
-## Simulation 5: slow and fast forces
+Now for the strange part: all of them slide equally fast. You might expect a push at the end to slide the rod more slowly, since it has to pay for the turning too. It doesn't. Sliding and turning are separate accounts, and the push pays in full to both. The energy for the turning comes out of what would have become heat.
 
-Push a door gently and it swings; hit it with a hammer and it shudders first. The same rod and the same total push, given quickly or slowly.
+**The full story:** [docs/simulations/WHERE_YOU_PUSH.md](docs/simulations/WHERE_YOU_PUSH.md), with how to push a rod through its centre when no particle sits there.
 
-![The far end's spin against what τ = Iα gives, for a fast, a medium and a slow push](docs/figures/torque_spins.png)
+## So when is the textbook right?
 
-τ = Iα, the textbook rule for how a push changes a body's spin, is badly wrong about the far end when the push is quick. Spread the push over ten of the rod's own bending swings, and the far end follows the rule to 0.37 %.
-
-But lasting long isn't enough. A smooth push given 10 times more slowly is followed 100 times better; one switched on and off only 10 times better, because it still starts with a jolt. What the rule needs is a force that *changes* slowly.
+Textbooks have one rule for how a push sets a body turning, τ = Iα. It says that the turning effect of the push, τ, is the moment of inertia, I, times how quickly the spin grows, α. There is no bending in it anywhere. So when can you trust it?
 
 [![The same push all at once, and spread over 3 bends](docs/figures/two_pushes_t480.png)](docs/videos/two_pushes.mp4)
 
 ▶ [Watch the video](docs/videos/two_pushes.mp4)
 
-**The full story:** [docs/simulations/SLOW_AND_FAST.md](docs/simulations/SLOW_AND_FAST.md), with both kinds of push, and why nobody notices.
+Both rods get the same push in total. The left one gets it all at once, like a blow from a hammer, and whips about: at this moment its far end turns more than five times as fast as the rule says. The right one is pushed slowly and smoothly, and follows the rule so closely that it could pass for a solid stick.
 
-## Simulation 6: the wrong force law
+Pushing for a long time isn't enough, though. A push that is switched on in an instant starts with a jolt, however long it lasts. What the rule needs is a force that *changes* slowly, so that the bend has time to keep up.
 
-What lets a thing turn? Here is the real rod beside one with a single thing changed: an invented damper on every bond, whose forces point sideways, across the bond.
+Most pushes in daily life are slow in that sense. That is why you can open doors without thinking about sound waves.
+
+**The full story:** [docs/simulations/SLOW_AND_FAST.md](docs/simulations/SLOW_AND_FAST.md), with how quickly the rule gets better as the push gets slower.
+
+## What lets a thing turn at all?
+
+The springs do one thing that is easy to miss: they pull *along* the line between two particles, never across it. To see how much hangs on that, let's break it.
+
+Both rods below are the same, with the same push. But the right one has an extra damper on every spring, an invented one, whose forces point sideways.
 
 [![Two rods after the same push: only the one with real forces is still turning](docs/figures/giving_up_t1100.png)](docs/videos/giving_up.mp4)
 
 ▶ [Watch the video](docs/videos/giving_up.mp4)
 
-Same push, same springs, nothing instant. The real rod keeps turning. The other one starts to, and then gives up, with nobody touching it. It still slides just as fast, but its angular momentum has vanished.
+The left rod turns and keeps turning. The right one starts to turn, and then gives up. Nobody touched it. It still slides as fast as the other one, but its angular momentum has vanished into nowhere, which angular momentum is not supposed to do.
 
-So what lets a body turn is the direction of the forces inside it, not their speed.
+So a thing can keep turning because the forces inside it point the right way.
 
-**The full story:** [docs/simulations/WRONG_FORCE.md](docs/simulations/WRONG_FORCE.md), with the first invented law, how fast the turning dies, and what real friction does instead.
+**The full story:** [docs/simulations/WRONG_FORCE.md](docs/simulations/WRONG_FORCE.md), with how fast the turning dies, and why real friction, which does act sideways, gets away with it.
 
-## Simulation 7: the least a body must bend
+## How little can a thing bend?
 
-You spin up a merry-go-round by its edge, and its middle comes along. The material in between has to drag it along, and it can only do that by bending. How little bending can you get away with?
+Spin up a merry-go-round by its edge, and its middle comes along. Something has to drag it along, and that something is the bending of everything in between.
 
 [![A suddenly pushed wheel beside a gently pushed one](docs/figures/two_wheels_t0.5.png)](docs/videos/two_wheels.mp4)
 
 ▶ [Watch the video](docs/videos/two_wheels.mp4)
 
-The left wheel was pushed suddenly. Its rim is turning already, and its spokes, straight a moment ago, show that the middle still knows nothing of it.
+The left wheel has just been pushed suddenly, all around its rim. The orange spokes were straight a moment ago. Now their outer ends have moved, and the middle still knows nothing about it. The darker the blue, the more bent the wheel is there. (The motion is drawn 30 million times larger. It was a very polite push.)
 
-![The bend inside the wheel, growing as r²](docs/figures/bend_inside.png)
+A gentle push bends the wheel less, but never by nothing. Every ring has to drag along all that is inside it, so there is an amount of bending you can't get below by being gentle. It grows with how quickly you spin the wheel up, and with the *square* of its size.
 
-Each ring of the wheel drags along everything inside it, so the rim bends most: by αr² / 8v² at distance r, where α is how quickly the spin grows and v the speed of the sideways wave. A gentle push needs just that much. A sudden one bends the wheel more.
+And if it can only bear so much bending, there is a fastest way to spin it up:
 
 [![A whole wheel beside a cracked one](docs/figures/breaking_t4.0.png)](docs/videos/breaking.mp4)
 
 ▶ [Watch the video](docs/videos/breaking.mp4)
 
-And if springs snap when stretched too far, every wheel has a fastest spin-up. The right wheel is held at the push that snapped its first spring, and it tears itself apart. The left one gets 10 % less, and the bending doesn't break it.
+Here a spring snaps when it is stretched too far. The right wheel is pushed just hard enough to snap one. Its neighbours must then carry its load as well, so they snap too, and the wheel tears itself apart. The left wheel got 10 % less push, and it survives the bending. Make the wheel twice as big, and you have to be about four times as gentle.
 
-**The full story:** [docs/simulations/WHEEL.md](docs/simulations/WHEEL.md), with gentle and sudden pushes, small wheels that cheat, how hard is too hard, and how to turn a wheel without bending it.
+**The full story:** [docs/simulations/WHEEL.md](docs/simulations/WHEEL.md), with the formula, small wheels that cheat, and how to turn a wheel without bending it.
 
-### Why anything has to give at all
+## Why does anything have to give at all?
 
-Push the last wagon of a long train. The front wagon can't move before the news reaches it, at the speed of sound. But the train's centre of mass starts moving at once, as Newton's second law says it must. So the train has to get shorter.
+Push a long train from behind. The wagon at the front can't move yet, because the news hasn't reached it. But Newton's second law says that the train's centre of mass starts moving at once.
+
+The middle of the train has to move, and the front can't. So the train gets shorter:
 
 [![Newton's rigid train above a train of springs, squeezed, their centres level](docs/figures/train_t0.9.png)](docs/videos/train.mp4)
 
 ▶ [Watch the video](docs/videos/train.mp4)
 
-For a steady push, some spring must be squeezed by at least aℓ / v²: a is the train's acceleration, ℓ its length and v the speed of sound. The average spring lands on that line, to 0.3 % for trains of 40 particles or more.
+The orange lines are the two centres of mass, and they move together. In Newton's rigid train, above, every wagon knows at once. The train of springs has to bunch up to keep pace.
 
-Let the news outrun the sound, through strong dashpots, and the squeeze drops to 16 % of that. It is the speed limit that forces a body to give.
+This argument never asks what the train is made of. All it needs is that news takes time. The simulation confirms that from the other side: let the news run ahead of the sound, through very strong dashpots, and the train gets away with a sixth of the squeeze. **It is the speed limit that forces things to give.**
 
-**The full story:** [docs/simulations/TRAIN.md](docs/simulations/TRAIN.md), with the argument step by step, four ways to push, and what the speed of light demands.
+**The full story:** [docs/simulations/TRAIN.md](docs/simulations/TRAIN.md), with how much a train must give at the very least, and what the speed of light has to say about it.
 
-## Stiffer and stiffer, towards Newton
+## Do you ever get to Newton's rigid body?
 
-Newton's rigid body turns the instant it is pushed. Is that because the push reaches every part at once? No: a push can reach every part at once and turn nothing. What matters is how it is shared.
+Newton's rigid body turns the instant it is pushed. Real things can't do that, but stiffer ones come closer. So keep going, and see where it leads.
 
 [![Springs, stiffer springs, Newton's rigid body and the even split, at t = 150](docs/figures/stiffer_to_newton_t150.png)](docs/videos/stiffer_to_newton.mp4)
 
 ▶ [Watch the video](docs/videos/stiffer_to_newton.mp4)
 
-The same push, up on the lower left corner, on four bodies. The first two are simulated rods, the second with springs 100 times stiffer: it does the same bending, ten times smaller and ten times sooner. The third is where they are heading, Newton's rigid body, drawn from its formula. All three have the push's angular momentum, J·d, because springs pull only along the line between two particles, and that can't change it, however stiff they are.
+All four get the same push, up on the lower left corner. The first two are simulated. The second has springs 100 times stiffer, and does the same bending, ten times smaller and ten times sooner. Keep making it stiffer, and you get as close as you like to the third: Newton's rigid body, drawn here from its formula.
 
-The fourth follows an invented law: every particle gets an equal share of the push. It is as rigid and as instant as Newton's, and it only slides. Stiffer springs never lead there. So where does it come from? That is the next question.
+All three have the same angular momentum, the push's. Springs can't change it, however stiff they are, so nothing gets lost on the way.
 
-Made by `sims/06_stiffer_to_newton.py`, in about a minute and a half. The motion is drawn 100 times larger, and time is in units of √(m/k) of the softer rod.
+The fourth one is different. It follows an invented law, where every particle gets an equal share of the push. It is as rigid as Newton's body and just as instant, and it only slides. So being instant isn't what makes Newton's body turn. What matters is how the push is shared, and stiffer springs never lead to sharing it evenly.
+
+Then where does that law come from?
 
 ## So what if something were perfectly rigid?
 
