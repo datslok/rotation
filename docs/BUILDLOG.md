@@ -14,6 +14,11 @@ When each roadmap item was built, why, what was measured, and what was tried and
 
 ## Phase 7: The write-up
 
+### `readme-hook` (Dec 8 2026)
+
+- The user's idea: the README opens on the big question, why things can turn and keep turning, before the stick. The closing questions and "my attempt" are the user's too, and so is the new title, "The origin of rotation" (was "Rotation from deformation").
+- Changed from the first wording: the speed limit isn't where the conservation of L comes from, as Newton's world keeps L without one (`docs/LIMIT.md`). It is why nothing can be perfectly rigid.
+
 ### `docs-review-phase7` (Dec 8 2026)
 
 - The phase closed, and the Python part with it: marked done in the roadmap and CLAUDE.md. No phase is current. The user then paused the project until Caracal is done.
